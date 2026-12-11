@@ -3,6 +3,13 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — Phase 5 order: what the buyer sees first
+
+- **Decision:** stories 41 and 45 come before 43 and 40. The `listing_events` table and illustrative events (labelled "Illustrative data") are built with story 41, so 41 and 45 do not wait for story 40. Q9 answered: disconnecting OnPlan cancels all the seller's active events (`docs/assignment-3/prep-proposal.md`).
+- **Why:** owner's choice, 11 Dec 2026. 41 and 45 are what the buyer sees in the 18 Dec demo; 45 already has an approved design and 41 uses its event card. Story 40 needs story 43 (a connected account).
+- **Consequence:** until story 40 is built, events in the demo are illustrative; a seller cannot create one live.
+- **Links:** SPEC.md build phase 5; stories 40, 41, 43, 45; `docs/design/events-approved.html`.
+
 ## 2026-12-11 — End-to-end tests start from the seed's listings
 
 - **Decision:** before every end-to-end run, a setup step puts every seed listing (ids `40000000-…`) back to its status in `supabase/seed.sql`, and sets any order on those listings that is not cancelled to `cancelled`. It only updates rows: nothing is deleted, and listings created by tests or by hand are left as they are.

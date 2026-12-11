@@ -84,7 +84,7 @@ Acceptance criteria (draft)
 - [ ] An empty or badly formed code is refused with a message
 - [ ] After connecting: "Connected as @[username]"; the OnPlan id and username are saved for my account only
 - [ ] Disconnect → back to "Connect OnPlan"; creating events explains again that I must connect
-- [ ] What happens to my existing events when I disconnect: [Q9]
+- [ ] Disconnect cancels all my active events ([Q9], answered); the confirmation says how many events will be cancelled
 - [ ] Shared LoadingMask and ErrorScreen; 375 px and 1280 px
 
 ### Story 44 · Shops (optional) — not written until [Q10].
@@ -171,7 +171,7 @@ Regression: all 43 unit files and every existing e2e spec green before each comm
 - **[Q6]** Which traffic light does OnPlan get? (No longer depends on [Q11]: a listing's actual version never changes.) — **answered 11 Dec 2026:** none. The API sends no traffic light; OnPlan shows the link to `/listings/{id}`, and the light (always with its word) stays in Spindle. Why: a moved listing has two colours, and only Spindle's page can explain them.
 - **[Q7]** What does point 3 build now? — **answered 11 Dec 2026:** only the rule `partnerListing.ts` and its tests, no endpoint. The endpoint `GET /api/v1/listings/{id}` comes in the API phase (12–16 Dec). Why: the format is fixed and tested before OnPlan calls it.
 - **[Q8]** Where do "My events" live, and are there designs? — **answered 11 Dec 2026:** a new "Events" tab in Your account (`/account/events`), beside For sale, Orders and Details, listing all my events; cancelled ones stay greyed. The tab count shows only published, upcoming events (cancelled and past events are not counted). After saving an event, the seller stays on the listing page with the event visible, and a confirmation with the link "See all your events" opens the Events tab. Why: events Spindle cancels on its own (Q4) stay visible; on a sold listing's page the seller would never see them. Design: still to be drawn and approved (story 40 does not start without it).
-- **[Q9]** Disconnecting OnPlan with events still published?
+- **[Q9]** Disconnecting OnPlan with events still published? — **answered 11 Dec 2026:** disconnecting cancels all my active events (status `cancelled`, as in [Q4]); the confirmation says how many will be cancelled. Why: once disconnected, Spindle can no longer cancel them on OnPlan, so a record sold later would keep a live event there (breaks [Q4] and "a sold record cancels its events" agreed with OnPlan). (First answered "events stay published", changed the same day.)
 - **[Q10]** Shops: keep as optional, or cut now?
 - **[Q11]** (story 40) A listing with an active event is moved to another version: the event stays as it is / the seller is warned / Spindle cancels it? — **closed 11 Dec 2026: does not apply.** A listing's version cannot be changed after it is created (story 8), and new listings have claimed = actual version; "moved" listings exist only in the seed. Reopen only if a future story lets a listing's version change.
 - **[Q12]** (story 42) Does the listing OnPlan reads include the traffic light? — **answered 11 Dec 2026:** no (confirms [Q6]). Why: the purchase always happens in Spindle, and the listing page shows the light, with its word, before "Buy". Sofia's contract draft (11 Dec) has `verification`: to be dropped.

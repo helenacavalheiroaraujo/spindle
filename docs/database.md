@@ -17,6 +17,7 @@
 | 2 · Purchase | `user_preferences` (story 2), `orders` (story 7); story 9 adds no table, the app fills `profiles.user_id` at sign-up | 9, 7, 2 | `0002_orders.sql` (story 7), `0004_preferences.sql` (story 2) |
 | 3 · Seller | no new tables: a price limit on `listings`, the `listing-photos` bucket in Storage and `create_listing(...)` | 8 | `0003_sell.sql` |
 | 4 · If time allows | `reviews` (story 18); `albums.genre` (story 12, with Classical added in story 24); `cart_items` (story 20); `addresses` (bug 9); `order_messages` (bug 8); no new table for story 39: a `cancelled` status and `cancel_order(...)` | 18, 12, 20, 24, 39 | `0007_reviews.sql` (story 18), `0006_genres.sql` (story 12), `0012_classical_genre.sql` (story 24), `0009_cart.sql` (story 20), `0010_addresses.sql` (bug 9), `0011_order_messages.sql` (bug 8), `0013_cancel_order.sql` (story 39) |
+| 5 · OnPlan integration | `listing_events` (story 41; created and cancelled from story 40) | 41 | `0014_listing_events.sql` |
 
 ## Diagram (phase 1)
 
@@ -218,3 +219,22 @@ No new tables. Story 8 writes to `listings`, `check_results` and `profiles` (cit
 - **Bug 11 (`0008_listing_place.sql`):** adds `listings.seller_city` and `listings.seller_shop_name` (nullable, additive) and replaces `create_listing(...)` with the same arguments. The listing now stores the city and shop name it was published with; if `p_city` is empty it takes the profile's. The profile still keeps only the first city and shop name. Same errors as before.
 - **Bug 10 (no migration):** editing a listing on sale updates `price`, `condition_code` and the photo links in one update, only if it is still `on_sale`; the version never changes.
 - **Edit price, remove, undo:** single-row updates in `lib/db/listings.ts`, each only if the listing is in the expected status (edit and remove: `on_sale`; undo: `removed`). If the listing was sold meanwhile, nothing changes and the app shows "This record was just sold".
+
+## Phase 5 tables
+
+### `listing_events` (created: `0014_listing_events.sql`, story 41)
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, primary key | |
+| `listing_id` | → `listings` | the copy the event is about |
+| `kind` | `demonstration` / `listening_session` | |
+| `title` | text | not empty, at most 80 characters |
+| `starts_at` | timestamp | shown in Lisbon time |
+| `place` | text | not empty, at most 120 characters |
+| `description` | text, optional | at most 500 characters |
+| `onplan_event_id` | text, optional | empty until OnPlan has the event (API phase) |
+| `going_count` | integer ≥ 0 | local placeholder until OnPlan gives the real number; illustrative |
+| `status` | `published` / `cancelled` | no draft (Q3) |
+| `created_at`, `cancelled_at` | timestamp | `cancelled_at` is set exactly when the status is `cancelled` |
+
+Story 41 reads the published events that have not started, soonest first. Creating and cancelling them is story 40.
