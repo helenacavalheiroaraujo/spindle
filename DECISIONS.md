@@ -3,6 +3,13 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — "All genres and formats" leaves the menu
+
+- **Decision:** the "All genres and formats" item is removed from the desktop menu and the phone drawer (story 46). Artists stays as a "Soon" item.
+- **Why:** owner's decision, 11 Dec 2026. Filters by genre and format (story 10) will not be built, so the item promised a feature that will not exist.
+- **Consequence:** replaces that item in stories 15 and 19; their files are not changed. The genre crates on the home page (story 24) stay.
+- **Links:** stories 10, 15, 19, 24, 46.
+
 ## 2026-12-11 — Events page: one list with filters, cover beside the description
 
 - **Decision:** the Events page (story 45) follows `docs/design/events-page-approved.html`: a headline, the next event, text filters by type (All, Listening sessions, Swap nights, Fairs), then event cells with the cover on the left and the description on the right (type, title, date and time, place, "[n] going", OnPlan link). One column on phone, two on desktop. An event about a record keeps "See the record", which opens that record's version page. The OnPlan link is underlined grey text; "Joining opens once Spindle and OnPlan are connected." appears once, under the list.
