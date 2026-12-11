@@ -286,3 +286,6 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 42 | `seller.name` is the shop name or "Private seller", never a personal name | `lib/rules/partnerListing.ts`, `lib/rules/seller.ts` | `tests/unit/partnerListing.test.ts` |
 | 42 | `cover_url` is the seller's photo, or the album cover when there is none | `lib/rules/partnerListing.ts` | `tests/unit/partnerListing.test.ts` |
 | 42 | `pressing` from the actual version; no traffic light, check results or claimed version | `lib/rules/partnerListing.ts` | `tests/unit/partnerListing.test.ts` |
+| 41 | Published events not started yet, no limit, soonest first; cancelled and past never show | `lib/rules/listingEvents.ts` | `tests/unit/listingEvents.test.ts`, `tests/e2e/listingEvents.spec.ts` |
+| 41 | Card: type, title, date and time (Lisbon), place, "[n] going"; join off with its line | `lib/rules/listingEvents.ts`, `components/ListingEvents.tsx` | `tests/unit/listingEvents.test.ts`, `tests/e2e/listingEvents.spec.ts` |
+| 41 | Empty state "Nothing coming up yet"; error only in this area, Buy keeps working | `components/ListingEvents.tsx`, `app/actions.ts` | `tests/e2e/listingEvents.spec.ts` |

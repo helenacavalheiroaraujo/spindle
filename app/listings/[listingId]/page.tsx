@@ -19,6 +19,7 @@ import { loginRecord } from "@/lib/rules/loginWindow";
 import { SellerLine } from "@/components/SellerLine";
 import { SellerRating } from "@/components/SellerRating";
 import { PhotoGallery } from "@/components/PhotoGallery";
+import { ListingEvents } from "@/components/ListingEvents";
 
 const one = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
 
@@ -106,7 +107,10 @@ export default async function ListingCheckPage({
         </ul>
       </section>
 
-      <div className="lg:col-start-1 lg:row-span-3 lg:row-start-1">
+      {/* Story 41: after the Checklist; before the photos on phone, before price and Buy on desktop (option B). */}
+      <ListingEvents listingId={l.id} className="mt-6 lg:col-start-2" />
+
+      <div className="lg:col-start-1 lg:row-span-4 lg:row-start-1">
       <section aria-labelledby="photos" className="mt-6 lg:mt-4">
         <h2 id="photos" className="font-heading text-2xl">The seller&apos;s photos</h2>
         <PhotoGallery photos={l.photos} />
