@@ -86,6 +86,254 @@ insert into tracks (version_id, position, title, is_extra) values
   ('20000000-0000-0000-0000-000000000002', 'C1', 'John, I''m Only Dancing', true),
   ('20000000-0000-0000-0000-000000000002', 'C2', 'Velvet Goldmine', true);
 
+-- Reason texts (albums that open: story 1 · finding #50) ------------------
+insert into reason_texts (version_id, criterion, sentence) values
+  ('20000000-0000-0000-0000-000000000001', 'sound',     'Cut from the original master tapes: warm and full, the way the album first sounded.'),
+  ('20000000-0000-0000-0000-000000000001', 'price',     'A first pressing costs {lowest_price}.'),
+  ('20000000-0000-0000-0000-000000000001', 'original',  'The first pressing, made in 1972 on the RCA Victor label.'),
+  ('20000000-0000-0000-0000-000000000001', 'condition', 'Copies are over 50 years old, so most show signs of wear.'),
+  ('20000000-0000-0000-0000-000000000002', 'sound',     'Made from a copy of the master tapes, so it sounds flatter than the original.'),
+  ('20000000-0000-0000-0000-000000000002', 'price',     'The cheapest way to own this album: from {lowest_price}.'),
+  ('20000000-0000-0000-0000-000000000002', 'original',  'A reissue made in 1990, not a first pressing.'),
+  ('20000000-0000-0000-0000-000000000002', 'condition', 'Copies are often in good shape: many were kept by collectors.'),
+  ('20000000-0000-0000-0000-000000000003', 'sound',     'A careful remaster: clear and detailed, with less background noise.'),
+  ('20000000-0000-0000-0000-000000000003', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
+  ('20000000-0000-0000-0000-000000000003', 'original',  'A modern pressing that keeps the original artwork and track list.'),
+  ('20000000-0000-0000-0000-000000000003', 'condition', 'A recent pressing, so copies are usually clean and quiet.'),
+  -- Let's Dance
+  ('20000000-0000-0000-0000-000000000006', 'sound',     'Cut in 1983 from the original tapes: punchy and bright, made for dancing.'),
+  ('20000000-0000-0000-0000-000000000006', 'price',     'A first pressing costs {lowest_price}.'),
+  ('20000000-0000-0000-0000-000000000006', 'original',  'The first pressing, made in 1983 on the EMI America label.'),
+  ('20000000-0000-0000-0000-000000000006', 'condition', 'Many copies were played often at parties, so check for wear.'),
+  ('20000000-0000-0000-0000-000000000011', 'sound',     'A careful remaster: clearer bass and less background noise.'),
+  ('20000000-0000-0000-0000-000000000011', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
+  ('20000000-0000-0000-0000-000000000011', 'original',  'A modern pressing that keeps the original artwork and track list.'),
+  ('20000000-0000-0000-0000-000000000011', 'condition', 'A recent pressing, so copies are usually clean and quiet.'),
+  -- Homogenic
+  ('20000000-0000-0000-0000-000000000009', 'sound',     'The original 1997 cut: deep beats and strings, as first released.'),
+  ('20000000-0000-0000-0000-000000000009', 'price',     'A first pressing costs {lowest_price}.'),
+  ('20000000-0000-0000-0000-000000000009', 'original',  'The first pressing, made in 1997 on the One Little Indian label.'),
+  ('20000000-0000-0000-0000-000000000009', 'condition', 'Fewer copies were made, so clean ones are hard to find.'),
+  ('20000000-0000-0000-0000-000000000010', 'sound',     'Cut again from the original tapes: close to the first pressing.'),
+  ('20000000-0000-0000-0000-000000000010', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
+  ('20000000-0000-0000-0000-000000000010', 'original',  'A reissue made in 2017, not a first pressing.'),
+  ('20000000-0000-0000-0000-000000000010', 'condition', 'A recent pressing, so copies are usually clean and quiet.'),
+  -- The Dark Side of the Moon
+  ('20000000-0000-0000-0000-000000000012', 'sound',     'Cut from the original master tapes in 1973: the sound many fans still prefer.'),
+  ('20000000-0000-0000-0000-000000000012', 'price',     'A first pressing costs {lowest_price}.'),
+  ('20000000-0000-0000-0000-000000000012', 'original',  'The first pressing, made in 1973 on the Harvest label.'),
+  ('20000000-0000-0000-0000-000000000012', 'condition', 'Copies are 50 years old, so most show signs of wear.'),
+  ('20000000-0000-0000-0000-000000000013', 'sound',     'A careful remaster from the original tapes: clear and quiet.'),
+  ('20000000-0000-0000-0000-000000000013', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
+  ('20000000-0000-0000-0000-000000000013', 'original',  'A modern pressing with the original gatefold and posters.'),
+  ('20000000-0000-0000-0000-000000000013', 'condition', 'A recent pressing, so copies are usually clean.'),
+  -- Megalithic Symphony
+  ('20000000-0000-0000-0000-000000000014', 'sound',     'The original double LP: more room per side, so a fuller sound.'),
+  ('20000000-0000-0000-0000-000000000014', 'price',     'A first pressing costs {lowest_price}.'),
+  ('20000000-0000-0000-0000-000000000014', 'original',  'The first pressing, made in 2011 on the Red Bull Records label.'),
+  ('20000000-0000-0000-0000-000000000014', 'condition', 'A young record, but some copies were played a lot.'),
+  ('20000000-0000-0000-0000-000000000015', 'sound',     'Remastered for its 10th anniversary: clean and loud.'),
+  ('20000000-0000-0000-0000-000000000015', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
+  ('20000000-0000-0000-0000-000000000015', 'original',  'An anniversary edition from 2021, not a first pressing.'),
+  ('20000000-0000-0000-0000-000000000015', 'condition', 'A recent pressing, so copies are usually clean and quiet.');
+
+-- Glossary -----------------------------------------------------------------
+insert into glossary_terms (term, explanation) values
+  ('pressing',       'One batch of records made at a factory, with its own label, country and year.'),
+  ('first pressing', 'The very first batch of a record, made when the album came out.'),
+  ('reissue',        'A new batch of the same album, made years later.'),
+  ('remaster',       'A new version of the sound, cleaned up from the original recordings.'),
+  ('matrix',         'A code scratched near the label of the record; it tells which pressing a copy is.');
+
+-- Sellers (name and city only; they cannot log in: DECISIONS.md) -----------
+insert into profiles (id, user_id, name, city, shop_name) values
+  ('30000000-0000-0000-0000-000000000001', null, 'Ana Sousa',    'Porto',   null),
+  ('30000000-0000-0000-0000-000000000002', null, 'Rui Ferreira', 'Lisboa',  'Discos do Rui'),
+  ('30000000-0000-0000-0000-000000000003', null, 'Marta Lopes',  'Braga',   null),
+  ('30000000-0000-0000-0000-000000000004', null, 'João Pinto',   'Coimbra', null);
+
+-- Listings -----------------------------------------------------------------
+insert into listings (id, seller_id, claimed_version_id, actual_version_id, condition_code, price, status, cover_photo_url, record_photo_url, matrix_photo_url) values
+  -- 1990 Reissue
+  ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'VG+', 24.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'VG',  30.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
+  ('40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'NM',  20.00,  'sold',    '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- sold: never counts
+  -- Claimed as 1972 UK original, actually a 1990 Reissue
+  ('40000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002', 'VG+', 185.00, 'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- red
+  -- 2012 Remaster
+  ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', 'NM',  32.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000006', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', 'VG+', 36.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- yellow: matrix photo not sharp
+  -- Claimed as 2012 Remaster, actually a 1990 Reissue (VG keeps the 1990 condition score at VG+)
+  ('40000000-0000-0000-0000-000000000008', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000002', 'VG',  29.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- red
+  -- Let's Dance: sold only, so the album shows "No listings"
+  ('40000000-0000-0000-0000-000000000007', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000006', '20000000-0000-0000-0000-000000000006', 'VG',  18.00,  'sold',    '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),
+  -- Hunky Dory 2015 Remaster: a version with no typical range (story 6)
+  ('40000000-0000-0000-0000-000000000009', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000005', '20000000-0000-0000-0000-000000000005', 'NM',  30.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  -- Blackstar: sold only, so the album shows "No listings"
+  ('40000000-0000-0000-0000-000000000010', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000007', '20000000-0000-0000-0000-000000000007', 'NM',  40.00,  'sold',    '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),
+  -- Let's Dance (story 12)
+  ('40000000-0000-0000-0000-000000000011', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000006', '20000000-0000-0000-0000-000000000006', 'VG+', 19.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000012', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000011', '20000000-0000-0000-0000-000000000011', 'NM',  28.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000013', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000011', '20000000-0000-0000-0000-000000000011', 'VG+', 26.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
+  -- Homogenic 2017 Reissue (story 12)
+  ('40000000-0000-0000-0000-000000000014', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000010', 'NM',  34.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000015', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000010', 'VG+', 31.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- yellow: matrix photo not sharp
+  -- The Dark Side of the Moon (story 12)
+  ('40000000-0000-0000-0000-000000000016', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000012', '20000000-0000-0000-0000-000000000012', 'VG+', 160.00, 'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000017', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000013', '20000000-0000-0000-0000-000000000013', 'NM',  30.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  ('40000000-0000-0000-0000-000000000018', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000013', '20000000-0000-0000-0000-000000000013', 'VG',  27.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
+  -- Megalithic Symphony (story 12)
+  ('40000000-0000-0000-0000-000000000019', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000014', '20000000-0000-0000-0000-000000000014', 'VG+', 48.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
+  ('40000000-0000-0000-0000-000000000020', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000015', '20000000-0000-0000-0000-000000000015', 'NM',  29.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg');  -- green
+
+-- Check results (mock data) ------------------------------------------------
+insert into check_results (listing_id, item, result) values
+  ('40000000-0000-0000-0000-000000000001', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000001', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000001', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000002', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000002', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000002', 'matrix', 'uncertain'),
+  ('40000000-0000-0000-0000-000000000003', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000003', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000003', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000004', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000004', 'country_year', 'no_match'),
+  ('40000000-0000-0000-0000-000000000004', 'matrix', 'no_match'),
+  ('40000000-0000-0000-0000-000000000005', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000005', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000005', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000006', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000006', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000006', 'matrix', 'uncertain'),
+  ('40000000-0000-0000-0000-000000000007', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000007', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000007', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000008', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000008', 'country_year', 'no_match'),
+  ('40000000-0000-0000-0000-000000000008', 'matrix', 'no_match'),
+  ('40000000-0000-0000-0000-000000000009', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000009', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000009', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000010', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000010', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000010', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000011', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000011', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000011', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000012', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000012', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000012', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000013', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000013', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000013', 'matrix', 'uncertain'),
+  ('40000000-0000-0000-0000-000000000014', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000014', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000014', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000015', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000015', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000015', 'matrix', 'uncertain'),
+  ('40000000-0000-0000-0000-000000000016', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000016', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000016', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000017', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000017', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000017', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000018', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000018', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000018', 'matrix', 'uncertain'),
+  ('40000000-0000-0000-0000-000000000019', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000019', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000019', 'matrix', 'uncertain'),
+  ('40000000-0000-0000-0000-000000000020', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000020', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000020', 'matrix', 'match');
+
+-- Reviews of sellers (story 18): illustrative, no order behind them -------------
+insert into reviews (seller_id, rating)
+select '30000000-0000-0000-0000-000000000001', r from unnest(array[5, 4, 5, 4, 4]) as r;
+insert into reviews (seller_id, rating)
+select '30000000-0000-0000-0000-000000000002', r from unnest(array[5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4]) as r;
+insert into reviews (seller_id, rating)
+select '30000000-0000-0000-0000-000000000004', r from unnest(array[5]) as r;
+-- Marta Lopes has none: "No reviews yet".
+
+-- Story 24 · More genres: Classical (Einaudi) and Rock (Kaleo, Pink Floyd, Arctic Monkeys, Radiohead).
+-- Illustrative data with full demo data, like the rest of this file. Covers are placeholders
+-- (/photos/cover.svg) until the real Cover Art Archive links are checked.
+insert into albums (id, title, artist, release_year, cover_url, genre) values
+  ('10000000-0000-0000-0000-000000000011', 'Eden Roc', 'Ludovico Einaudi', 1999, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000012', 'I Giorni', 'Ludovico Einaudi', 2001, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000013', 'Una Mattina', 'Ludovico Einaudi', 2004, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000014', 'Divenire', 'Ludovico Einaudi', 2006, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000015', 'In A Time Lapse', 'Ludovico Einaudi', 2013, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000016', 'Elements', 'Ludovico Einaudi', 2015, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000017', 'Seven Days Walking', 'Ludovico Einaudi', 2019, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000018', 'Underwater', 'Ludovico Einaudi', 2022, '/photos/cover.svg', 'Classical'),
+  ('10000000-0000-0000-0000-000000000019', 'Kaleo', 'Kaleo', 2013, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000020', 'A/B', 'Kaleo', 2016, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000021', 'Surface Sounds', 'Kaleo', 2021, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000022', 'Mixed Emotions', 'Kaleo', 2025, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000023', 'The Wall', 'Pink Floyd', 1979, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000024', 'Wish You Were Here', 'Pink Floyd', 1975, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000025', 'Animals', 'Pink Floyd', 1977, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000026', 'Whatever People Say I Am, That''s What I''m Not', 'Arctic Monkeys', 2006, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000027', 'Favourite Worst Nightmare', 'Arctic Monkeys', 2007, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000028', 'AM', 'Arctic Monkeys', 2013, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000029', 'Tranquility Base Hotel & Casino', 'Arctic Monkeys', 2018, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000030', 'The Bends', 'Radiohead', 1995, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000031', 'OK Computer', 'Radiohead', 1997, 'https://coverartarchive.org/release-group/b1392450-e666-3926-a536-22c65f834433/front-500', 'Rock'),
+  ('10000000-0000-0000-0000-000000000032', 'Kid A', 'Radiohead', 2000, '/photos/cover.svg', 'Rock'),
+  ('10000000-0000-0000-0000-000000000033', 'In Rainbows', 'Radiohead', 2007, '/photos/cover.svg', 'Rock');
+
+insert into versions (id, album_id, name, release_year, country, label, format, sound_score, original_score, rating_count, typical_price_min, typical_price_max) values
+  ('20000000-0000-0000-0000-000000000022', '10000000-0000-0000-0000-000000000011', 'First pressing', 1999, 'UK', 'Decca', 'LP', 5, 5, 133, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000023', '10000000-0000-0000-0000-000000000011', 'Reissue', 2014, 'EU', 'Decca', 'LP, 180 g', 5, 3, 51, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000024', '10000000-0000-0000-0000-000000000012', 'First pressing', 2001, 'UK', 'Decca', 'LP', 5, 5, 136, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000025', '10000000-0000-0000-0000-000000000012', 'Reissue', 2016, 'EU', 'Decca', 'LP, 180 g', 5, 3, 52, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000026', '10000000-0000-0000-0000-000000000013', 'First pressing', 2004, 'UK', 'Decca', 'LP', 5, 5, 139, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000027', '10000000-0000-0000-0000-000000000013', 'Reissue', 2019, 'EU', 'Decca', 'LP, 180 g', 5, 3, 53, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000028', '10000000-0000-0000-0000-000000000014', 'First pressing', 2006, 'UK', 'Decca', 'LP', 5, 5, 142, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000029', '10000000-0000-0000-0000-000000000014', 'Reissue', 2021, 'EU', 'Decca', 'LP, 180 g', 5, 3, 54, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000030', '10000000-0000-0000-0000-000000000015', 'First pressing', 2013, 'UK', 'Decca', 'LP', 5, 5, 145, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000031', '10000000-0000-0000-0000-000000000015', 'Reissue', 2016, 'EU', 'Decca', 'LP, 180 g', 5, 3, 55, null, null),
+  ('20000000-0000-0000-0000-000000000032', '10000000-0000-0000-0000-000000000016', 'First pressing', 2015, 'UK', 'Decca', 'LP', 5, 5, 148, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000033', '10000000-0000-0000-0000-000000000016', 'Reissue', 2018, 'EU', 'Decca', 'LP, 180 g', 5, 3, 56, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000034', '10000000-0000-0000-0000-000000000017', 'First pressing', 2019, 'UK', 'Decca', 'LP', 5, 5, 151, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000035', '10000000-0000-0000-0000-000000000017', 'Reissue', 2022, 'EU', 'Decca', 'LP, 180 g', 5, 3, 57, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000036', '10000000-0000-0000-0000-000000000018', 'First pressing', 2022, 'UK', 'Decca', 'LP', 5, 5, 154, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000037', '10000000-0000-0000-0000-000000000018', 'Reissue', 2025, 'EU', 'Decca', 'LP, 180 g', 5, 3, 58, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000038', '10000000-0000-0000-0000-000000000019', 'First pressing', 2013, 'UK', 'Sena', 'LP', 5, 5, 157, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000039', '10000000-0000-0000-0000-000000000019', 'Reissue', 2016, 'EU', 'Sena', 'LP, 180 g', 5, 3, 59, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000040', '10000000-0000-0000-0000-000000000020', 'First pressing', 2016, 'UK', 'Sena', 'LP', 5, 5, 160, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000041', '10000000-0000-0000-0000-000000000020', 'Reissue', 2019, 'EU', 'Sena', 'LP, 180 g', 5, 3, 60, null, null),
+  ('20000000-0000-0000-0000-000000000042', '10000000-0000-0000-0000-000000000021', 'First pressing', 2021, 'UK', 'Sena', 'LP', 5, 5, 163, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000043', '10000000-0000-0000-0000-000000000021', 'Reissue', 2024, 'EU', 'Sena', 'LP, 180 g', 5, 3, 61, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000044', '10000000-0000-0000-0000-000000000022', 'First pressing', 2025, 'UK', 'Sena', 'LP', 5, 5, 166, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000045', '10000000-0000-0000-0000-000000000022', 'Reissue', 2026, 'EU', 'Sena', 'LP, 180 g', 5, 3, 62, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000046', '10000000-0000-0000-0000-000000000023', 'First pressing', 1979, 'UK', 'Harvest', 'LP', 5, 5, 169, 60.00, 120.00),
+  ('20000000-0000-0000-0000-000000000047', '10000000-0000-0000-0000-000000000023', 'Reissue', 1994, 'EU', 'Harvest', 'LP, 180 g', 5, 3, 63, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000048', '10000000-0000-0000-0000-000000000024', 'First pressing', 1975, 'UK', 'Harvest', 'LP', 5, 5, 172, 60.00, 120.00),
+  ('20000000-0000-0000-0000-000000000049', '10000000-0000-0000-0000-000000000024', 'Reissue', 1990, 'EU', 'Harvest', 'LP, 180 g', 5, 3, 64, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000050', '10000000-0000-0000-0000-000000000025', 'First pressing', 1977, 'UK', 'Harvest', 'LP', 5, 5, 175, 60.00, 120.00),
+  ('20000000-0000-0000-0000-000000000051', '10000000-0000-0000-0000-000000000025', 'Reissue', 1992, 'EU', 'Harvest', 'LP, 180 g', 5, 3, 65, null, null),
+  ('20000000-0000-0000-0000-000000000052', '10000000-0000-0000-0000-000000000026', 'First pressing', 2006, 'UK', 'Domino', 'LP', 5, 5, 178, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000053', '10000000-0000-0000-0000-000000000026', 'Reissue', 2021, 'EU', 'Domino', 'LP, 180 g', 5, 3, 66, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000054', '10000000-0000-0000-0000-000000000027', 'First pressing', 2007, 'UK', 'Domino', 'LP', 5, 5, 181, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000055', '10000000-0000-0000-0000-000000000027', 'Reissue', 2022, 'EU', 'Domino', 'LP, 180 g', 5, 3, 67, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000056', '10000000-0000-0000-0000-000000000028', 'First pressing', 2013, 'UK', 'Domino', 'LP', 5, 5, 184, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000057', '10000000-0000-0000-0000-000000000028', 'Reissue', 2016, 'EU', 'Domino', 'LP, 180 g', 5, 3, 68, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000058', '10000000-0000-0000-0000-000000000029', 'First pressing', 2018, 'UK', 'Domino', 'LP', 5, 5, 187, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000059', '10000000-0000-0000-0000-000000000029', 'Reissue', 2021, 'EU', 'Domino', 'LP, 180 g', 5, 3, 69, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000060', '10000000-0000-0000-0000-000000000030', 'First pressing', 1995, 'UK', 'Parlophone', 'LP', 5, 5, 190, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000061', '10000000-0000-0000-0000-000000000030', 'Reissue', 2010, 'EU', 'Parlophone', 'LP, 180 g', 5, 3, 70, null, null),
+  ('20000000-0000-0000-0000-000000000062', '10000000-0000-0000-0000-000000000031', 'First pressing', 1997, 'UK', 'Parlophone', 'LP', 5, 5, 193, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000063', '10000000-0000-0000-0000-000000000031', 'Reissue', 2012, 'EU', 'Parlophone', 'LP, 180 g', 5, 3, 71, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000064', '10000000-0000-0000-0000-000000000032', 'First pressing', 2000, 'UK', 'Parlophone', 'LP', 5, 5, 196, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000065', '10000000-0000-0000-0000-000000000032', 'Reissue', 2015, 'EU', 'Parlophone', 'LP, 180 g', 5, 3, 72, 20.00, 32.00),
+  ('20000000-0000-0000-0000-000000000066', '10000000-0000-0000-0000-000000000033', 'First pressing', 2007, 'UK', 'XL Recordings', 'LP', 5, 5, 199, 45.00, 75.00),
+  ('20000000-0000-0000-0000-000000000067', '10000000-0000-0000-0000-000000000033', 'Reissue', 2022, 'EU', 'XL Recordings', 'LP, 180 g', 5, 3, 73, 20.00, 32.00);
+
 -- Tracks of the versions that had none, from MusicBrainz (illustrative data; the same track list for each version of an album) ----
 insert into tracks (version_id, position, title, is_extra) values
   ('20000000-0000-0000-0000-000000000004', '1.1', 'Changes', false),
@@ -110,28 +358,6 @@ insert into tracks (version_id, position, title, is_extra) values
   ('20000000-0000-0000-0000-000000000005', '1.9', 'Song for Bob Dylan', false),
   ('20000000-0000-0000-0000-000000000005', '1.10', 'Queen Bitch', false),
   ('20000000-0000-0000-0000-000000000005', '1.11', 'The Bewlay Brothers', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.1', 'Changes', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.2', 'Oh! You Pretty Things', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.3', 'Eight Line Poem', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.4', 'Life on Mars?', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.5', 'Kooks', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.6', 'Quicksand', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.7', 'Fill Your Heart', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.8', 'Andy Warhol', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.9', 'Song for Bob Dylan', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.10', 'Queen Bitch', false),
-  ('fcabc387-38d6-453b-8cf8-b3cb9a8bee99', '1.11', 'The Bewlay Brothers', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.1', 'Changes', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.2', 'Oh! You Pretty Things', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.3', 'Eight Line Poem', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.4', 'Life on Mars?', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.5', 'Kooks', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.6', 'Quicksand', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.7', 'Fill Your Heart', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.8', 'Andy Warhol', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.9', 'Song for Bob Dylan', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.10', 'Queen Bitch', false),
-  ('ce926018-b064-4fe9-bd78-e285be2c160f', '1.11', 'The Bewlay Brothers', false),
   ('20000000-0000-0000-0000-000000000006', '1.1', 'Modern Love', false),
   ('20000000-0000-0000-0000-000000000006', '1.2', 'China Girl', false),
   ('20000000-0000-0000-0000-000000000006', '1.3', 'Let’s Dance', false),
@@ -781,254 +1007,6 @@ insert into tracks (version_id, position, title, is_extra) values
   ('20000000-0000-0000-0000-000000000067', '2.9', 'Jigsaw Falling Into Place', false),
   ('20000000-0000-0000-0000-000000000067', '2.10', 'Videotape', false);
 
--- Reason texts (albums that open: story 1 · finding #50) ------------------
-insert into reason_texts (version_id, criterion, sentence) values
-  ('20000000-0000-0000-0000-000000000001', 'sound',     'Cut from the original master tapes: warm and full, the way the album first sounded.'),
-  ('20000000-0000-0000-0000-000000000001', 'price',     'A first pressing costs {lowest_price}.'),
-  ('20000000-0000-0000-0000-000000000001', 'original',  'The first pressing, made in 1972 on the RCA Victor label.'),
-  ('20000000-0000-0000-0000-000000000001', 'condition', 'Copies are over 50 years old, so most show signs of wear.'),
-  ('20000000-0000-0000-0000-000000000002', 'sound',     'Made from a copy of the master tapes, so it sounds flatter than the original.'),
-  ('20000000-0000-0000-0000-000000000002', 'price',     'The cheapest way to own this album: from {lowest_price}.'),
-  ('20000000-0000-0000-0000-000000000002', 'original',  'A reissue made in 1990, not a first pressing.'),
-  ('20000000-0000-0000-0000-000000000002', 'condition', 'Copies are often in good shape: many were kept by collectors.'),
-  ('20000000-0000-0000-0000-000000000003', 'sound',     'A careful remaster: clear and detailed, with less background noise.'),
-  ('20000000-0000-0000-0000-000000000003', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
-  ('20000000-0000-0000-0000-000000000003', 'original',  'A modern pressing that keeps the original artwork and track list.'),
-  ('20000000-0000-0000-0000-000000000003', 'condition', 'A recent pressing, so copies are usually clean and quiet.'),
-  -- Let's Dance
-  ('20000000-0000-0000-0000-000000000006', 'sound',     'Cut in 1983 from the original tapes: punchy and bright, made for dancing.'),
-  ('20000000-0000-0000-0000-000000000006', 'price',     'A first pressing costs {lowest_price}.'),
-  ('20000000-0000-0000-0000-000000000006', 'original',  'The first pressing, made in 1983 on the EMI America label.'),
-  ('20000000-0000-0000-0000-000000000006', 'condition', 'Many copies were played often at parties, so check for wear.'),
-  ('20000000-0000-0000-0000-000000000011', 'sound',     'A careful remaster: clearer bass and less background noise.'),
-  ('20000000-0000-0000-0000-000000000011', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
-  ('20000000-0000-0000-0000-000000000011', 'original',  'A modern pressing that keeps the original artwork and track list.'),
-  ('20000000-0000-0000-0000-000000000011', 'condition', 'A recent pressing, so copies are usually clean and quiet.'),
-  -- Homogenic
-  ('20000000-0000-0000-0000-000000000009', 'sound',     'The original 1997 cut: deep beats and strings, as first released.'),
-  ('20000000-0000-0000-0000-000000000009', 'price',     'A first pressing costs {lowest_price}.'),
-  ('20000000-0000-0000-0000-000000000009', 'original',  'The first pressing, made in 1997 on the One Little Indian label.'),
-  ('20000000-0000-0000-0000-000000000009', 'condition', 'Fewer copies were made, so clean ones are hard to find.'),
-  ('20000000-0000-0000-0000-000000000010', 'sound',     'Cut again from the original tapes: close to the first pressing.'),
-  ('20000000-0000-0000-0000-000000000010', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
-  ('20000000-0000-0000-0000-000000000010', 'original',  'A reissue made in 2017, not a first pressing.'),
-  ('20000000-0000-0000-0000-000000000010', 'condition', 'A recent pressing, so copies are usually clean and quiet.'),
-  -- The Dark Side of the Moon
-  ('20000000-0000-0000-0000-000000000012', 'sound',     'Cut from the original master tapes in 1973: the sound many fans still prefer.'),
-  ('20000000-0000-0000-0000-000000000012', 'price',     'A first pressing costs {lowest_price}.'),
-  ('20000000-0000-0000-0000-000000000012', 'original',  'The first pressing, made in 1973 on the Harvest label.'),
-  ('20000000-0000-0000-0000-000000000012', 'condition', 'Copies are 50 years old, so most show signs of wear.'),
-  ('20000000-0000-0000-0000-000000000013', 'sound',     'A careful remaster from the original tapes: clear and quiet.'),
-  ('20000000-0000-0000-0000-000000000013', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
-  ('20000000-0000-0000-0000-000000000013', 'original',  'A modern pressing with the original gatefold and posters.'),
-  ('20000000-0000-0000-0000-000000000013', 'condition', 'A recent pressing, so copies are usually clean.'),
-  -- Megalithic Symphony
-  ('20000000-0000-0000-0000-000000000014', 'sound',     'The original double LP: more room per side, so a fuller sound.'),
-  ('20000000-0000-0000-0000-000000000014', 'price',     'A first pressing costs {lowest_price}.'),
-  ('20000000-0000-0000-0000-000000000014', 'original',  'The first pressing, made in 2011 on the Red Bull Records label.'),
-  ('20000000-0000-0000-0000-000000000014', 'condition', 'A young record, but some copies were played a lot.'),
-  ('20000000-0000-0000-0000-000000000015', 'sound',     'Remastered for its 10th anniversary: clean and loud.'),
-  ('20000000-0000-0000-0000-000000000015', 'price',     'Costs {lowest_price}, vs {first_pressing_price} for a first pressing.'),
-  ('20000000-0000-0000-0000-000000000015', 'original',  'An anniversary edition from 2021, not a first pressing.'),
-  ('20000000-0000-0000-0000-000000000015', 'condition', 'A recent pressing, so copies are usually clean and quiet.');
-
--- Glossary -----------------------------------------------------------------
-insert into glossary_terms (term, explanation) values
-  ('pressing',       'One batch of records made at a factory, with its own label, country and year.'),
-  ('first pressing', 'The very first batch of a record, made when the album came out.'),
-  ('reissue',        'A new batch of the same album, made years later.'),
-  ('remaster',       'A new version of the sound, cleaned up from the original recordings.'),
-  ('matrix',         'A code scratched near the label of the record; it tells which pressing a copy is.');
-
--- Sellers (name and city only; they cannot log in: DECISIONS.md) -----------
-insert into profiles (id, user_id, name, city, shop_name) values
-  ('30000000-0000-0000-0000-000000000001', null, 'Ana Sousa',    'Porto',   null),
-  ('30000000-0000-0000-0000-000000000002', null, 'Rui Ferreira', 'Lisboa',  'Discos do Rui'),
-  ('30000000-0000-0000-0000-000000000003', null, 'Marta Lopes',  'Braga',   null),
-  ('30000000-0000-0000-0000-000000000004', null, 'João Pinto',   'Coimbra', null);
-
--- Listings -----------------------------------------------------------------
-insert into listings (id, seller_id, claimed_version_id, actual_version_id, condition_code, price, status, cover_photo_url, record_photo_url, matrix_photo_url) values
-  -- 1990 Reissue
-  ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'VG+', 24.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'VG',  30.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
-  ('40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'NM',  20.00,  'sold',    '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- sold: never counts
-  -- Claimed as 1972 UK original, actually a 1990 Reissue
-  ('40000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002', 'VG+', 185.00, 'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- red
-  -- 2012 Remaster
-  ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', 'NM',  32.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000006', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', 'VG+', 36.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- yellow: matrix photo not sharp
-  -- Claimed as 2012 Remaster, actually a 1990 Reissue (VG keeps the 1990 condition score at VG+)
-  ('40000000-0000-0000-0000-000000000008', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000002', 'VG',  29.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- red
-  -- Let's Dance: sold only, so the album shows "No listings"
-  ('40000000-0000-0000-0000-000000000007', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000006', '20000000-0000-0000-0000-000000000006', 'VG',  18.00,  'sold',    '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),
-  -- Hunky Dory 2015 Remaster: a version with no typical range (story 6)
-  ('40000000-0000-0000-0000-000000000009', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000005', '20000000-0000-0000-0000-000000000005', 'NM',  30.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  -- Blackstar: sold only, so the album shows "No listings"
-  ('40000000-0000-0000-0000-000000000010', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000007', '20000000-0000-0000-0000-000000000007', 'NM',  40.00,  'sold',    '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),
-  -- Let's Dance (story 12)
-  ('40000000-0000-0000-0000-000000000011', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000006', '20000000-0000-0000-0000-000000000006', 'VG+', 19.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000012', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000011', '20000000-0000-0000-0000-000000000011', 'NM',  28.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000013', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000011', '20000000-0000-0000-0000-000000000011', 'VG+', 26.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
-  -- Homogenic 2017 Reissue (story 12)
-  ('40000000-0000-0000-0000-000000000014', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000010', 'NM',  34.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000015', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000010', '20000000-0000-0000-0000-000000000010', 'VG+', 31.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- yellow: matrix photo not sharp
-  -- The Dark Side of the Moon (story 12)
-  ('40000000-0000-0000-0000-000000000016', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000012', '20000000-0000-0000-0000-000000000012', 'VG+', 160.00, 'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000017', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000013', '20000000-0000-0000-0000-000000000013', 'NM',  30.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
-  ('40000000-0000-0000-0000-000000000018', '30000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000013', '20000000-0000-0000-0000-000000000013', 'VG',  27.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
-  -- Megalithic Symphony (story 12)
-  ('40000000-0000-0000-0000-000000000019', '30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000014', '20000000-0000-0000-0000-000000000014', 'VG+', 48.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', null),                  -- yellow: no matrix photo
-  ('40000000-0000-0000-0000-000000000020', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000015', '20000000-0000-0000-0000-000000000015', 'NM',  29.00,  'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg');  -- green
-
--- Check results (mock data) ------------------------------------------------
-insert into check_results (listing_id, item, result) values
-  ('40000000-0000-0000-0000-000000000001', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000001', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000001', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000002', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000002', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000002', 'matrix', 'uncertain'),
-  ('40000000-0000-0000-0000-000000000003', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000003', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000003', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000004', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000004', 'country_year', 'no_match'),
-  ('40000000-0000-0000-0000-000000000004', 'matrix', 'no_match'),
-  ('40000000-0000-0000-0000-000000000005', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000005', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000005', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000006', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000006', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000006', 'matrix', 'uncertain'),
-  ('40000000-0000-0000-0000-000000000007', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000007', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000007', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000008', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000008', 'country_year', 'no_match'),
-  ('40000000-0000-0000-0000-000000000008', 'matrix', 'no_match'),
-  ('40000000-0000-0000-0000-000000000009', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000009', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000009', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000010', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000010', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000010', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000011', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000011', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000011', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000012', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000012', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000012', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000013', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000013', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000013', 'matrix', 'uncertain'),
-  ('40000000-0000-0000-0000-000000000014', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000014', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000014', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000015', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000015', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000015', 'matrix', 'uncertain'),
-  ('40000000-0000-0000-0000-000000000016', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000016', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000016', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000017', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000017', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000017', 'matrix', 'match'),
-  ('40000000-0000-0000-0000-000000000018', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000018', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000018', 'matrix', 'uncertain'),
-  ('40000000-0000-0000-0000-000000000019', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000019', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000019', 'matrix', 'uncertain'),
-  ('40000000-0000-0000-0000-000000000020', 'cover_label', 'match'),
-  ('40000000-0000-0000-0000-000000000020', 'country_year', 'match'),
-  ('40000000-0000-0000-0000-000000000020', 'matrix', 'match');
-
--- Reviews of sellers (story 18): illustrative, no order behind them -------------
-insert into reviews (seller_id, rating)
-select '30000000-0000-0000-0000-000000000001', r from unnest(array[5, 4, 5, 4, 4]) as r;
-insert into reviews (seller_id, rating)
-select '30000000-0000-0000-0000-000000000002', r from unnest(array[5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4]) as r;
-insert into reviews (seller_id, rating)
-select '30000000-0000-0000-0000-000000000004', r from unnest(array[5]) as r;
--- Marta Lopes has none: "No reviews yet".
-
--- Story 24 · More genres: Classical (Einaudi) and Rock (Kaleo, Pink Floyd, Arctic Monkeys, Radiohead).
--- Illustrative data with full demo data, like the rest of this file. Covers are placeholders
--- (/photos/cover.svg) until the real Cover Art Archive links are checked.
-insert into albums (id, title, artist, release_year, cover_url, genre) values
-  ('10000000-0000-0000-0000-000000000011', 'Eden Roc', 'Ludovico Einaudi', 1999, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000012', 'I Giorni', 'Ludovico Einaudi', 2001, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000013', 'Una Mattina', 'Ludovico Einaudi', 2004, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000014', 'Divenire', 'Ludovico Einaudi', 2006, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000015', 'In A Time Lapse', 'Ludovico Einaudi', 2013, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000016', 'Elements', 'Ludovico Einaudi', 2015, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000017', 'Seven Days Walking', 'Ludovico Einaudi', 2019, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000018', 'Underwater', 'Ludovico Einaudi', 2022, '/photos/cover.svg', 'Classical'),
-  ('10000000-0000-0000-0000-000000000019', 'Kaleo', 'Kaleo', 2013, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000020', 'A/B', 'Kaleo', 2016, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000021', 'Surface Sounds', 'Kaleo', 2021, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000022', 'Mixed Emotions', 'Kaleo', 2025, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000023', 'The Wall', 'Pink Floyd', 1979, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000024', 'Wish You Were Here', 'Pink Floyd', 1975, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000025', 'Animals', 'Pink Floyd', 1977, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000026', 'Whatever People Say I Am, That''s What I''m Not', 'Arctic Monkeys', 2006, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000027', 'Favourite Worst Nightmare', 'Arctic Monkeys', 2007, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000028', 'AM', 'Arctic Monkeys', 2013, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000029', 'Tranquility Base Hotel & Casino', 'Arctic Monkeys', 2018, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000030', 'The Bends', 'Radiohead', 1995, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000031', 'OK Computer', 'Radiohead', 1997, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000032', 'Kid A', 'Radiohead', 2000, '/photos/cover.svg', 'Rock'),
-  ('10000000-0000-0000-0000-000000000033', 'In Rainbows', 'Radiohead', 2007, '/photos/cover.svg', 'Rock');
-
-insert into versions (id, album_id, name, release_year, country, label, format, sound_score, original_score, rating_count, typical_price_min, typical_price_max) values
-  ('20000000-0000-0000-0000-000000000022', '10000000-0000-0000-0000-000000000011', 'First pressing', 1999, 'UK', 'Decca', 'LP', 5, 5, 133, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000023', '10000000-0000-0000-0000-000000000011', 'Reissue', 2014, 'EU', 'Decca', 'LP, 180 g', 5, 3, 51, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000024', '10000000-0000-0000-0000-000000000012', 'First pressing', 2001, 'UK', 'Decca', 'LP', 5, 5, 136, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000025', '10000000-0000-0000-0000-000000000012', 'Reissue', 2016, 'EU', 'Decca', 'LP, 180 g', 5, 3, 52, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000026', '10000000-0000-0000-0000-000000000013', 'First pressing', 2004, 'UK', 'Decca', 'LP', 5, 5, 139, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000027', '10000000-0000-0000-0000-000000000013', 'Reissue', 2019, 'EU', 'Decca', 'LP, 180 g', 5, 3, 53, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000028', '10000000-0000-0000-0000-000000000014', 'First pressing', 2006, 'UK', 'Decca', 'LP', 5, 5, 142, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000029', '10000000-0000-0000-0000-000000000014', 'Reissue', 2021, 'EU', 'Decca', 'LP, 180 g', 5, 3, 54, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000030', '10000000-0000-0000-0000-000000000015', 'First pressing', 2013, 'UK', 'Decca', 'LP', 5, 5, 145, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000031', '10000000-0000-0000-0000-000000000015', 'Reissue', 2016, 'EU', 'Decca', 'LP, 180 g', 5, 3, 55, null, null),
-  ('20000000-0000-0000-0000-000000000032', '10000000-0000-0000-0000-000000000016', 'First pressing', 2015, 'UK', 'Decca', 'LP', 5, 5, 148, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000033', '10000000-0000-0000-0000-000000000016', 'Reissue', 2018, 'EU', 'Decca', 'LP, 180 g', 5, 3, 56, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000034', '10000000-0000-0000-0000-000000000017', 'First pressing', 2019, 'UK', 'Decca', 'LP', 5, 5, 151, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000035', '10000000-0000-0000-0000-000000000017', 'Reissue', 2022, 'EU', 'Decca', 'LP, 180 g', 5, 3, 57, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000036', '10000000-0000-0000-0000-000000000018', 'First pressing', 2022, 'UK', 'Decca', 'LP', 5, 5, 154, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000037', '10000000-0000-0000-0000-000000000018', 'Reissue', 2025, 'EU', 'Decca', 'LP, 180 g', 5, 3, 58, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000038', '10000000-0000-0000-0000-000000000019', 'First pressing', 2013, 'UK', 'Sena', 'LP', 5, 5, 157, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000039', '10000000-0000-0000-0000-000000000019', 'Reissue', 2016, 'EU', 'Sena', 'LP, 180 g', 5, 3, 59, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000040', '10000000-0000-0000-0000-000000000020', 'First pressing', 2016, 'UK', 'Sena', 'LP', 5, 5, 160, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000041', '10000000-0000-0000-0000-000000000020', 'Reissue', 2019, 'EU', 'Sena', 'LP, 180 g', 5, 3, 60, null, null),
-  ('20000000-0000-0000-0000-000000000042', '10000000-0000-0000-0000-000000000021', 'First pressing', 2021, 'UK', 'Sena', 'LP', 5, 5, 163, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000043', '10000000-0000-0000-0000-000000000021', 'Reissue', 2024, 'EU', 'Sena', 'LP, 180 g', 5, 3, 61, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000044', '10000000-0000-0000-0000-000000000022', 'First pressing', 2025, 'UK', 'Sena', 'LP', 5, 5, 166, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000045', '10000000-0000-0000-0000-000000000022', 'Reissue', 2026, 'EU', 'Sena', 'LP, 180 g', 5, 3, 62, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000046', '10000000-0000-0000-0000-000000000023', 'First pressing', 1979, 'UK', 'Harvest', 'LP', 5, 5, 169, 60.00, 120.00),
-  ('20000000-0000-0000-0000-000000000047', '10000000-0000-0000-0000-000000000023', 'Reissue', 1994, 'EU', 'Harvest', 'LP, 180 g', 5, 3, 63, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000048', '10000000-0000-0000-0000-000000000024', 'First pressing', 1975, 'UK', 'Harvest', 'LP', 5, 5, 172, 60.00, 120.00),
-  ('20000000-0000-0000-0000-000000000049', '10000000-0000-0000-0000-000000000024', 'Reissue', 1990, 'EU', 'Harvest', 'LP, 180 g', 5, 3, 64, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000050', '10000000-0000-0000-0000-000000000025', 'First pressing', 1977, 'UK', 'Harvest', 'LP', 5, 5, 175, 60.00, 120.00),
-  ('20000000-0000-0000-0000-000000000051', '10000000-0000-0000-0000-000000000025', 'Reissue', 1992, 'EU', 'Harvest', 'LP, 180 g', 5, 3, 65, null, null),
-  ('20000000-0000-0000-0000-000000000052', '10000000-0000-0000-0000-000000000026', 'First pressing', 2006, 'UK', 'Domino', 'LP', 5, 5, 178, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000053', '10000000-0000-0000-0000-000000000026', 'Reissue', 2021, 'EU', 'Domino', 'LP, 180 g', 5, 3, 66, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000054', '10000000-0000-0000-0000-000000000027', 'First pressing', 2007, 'UK', 'Domino', 'LP', 5, 5, 181, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000055', '10000000-0000-0000-0000-000000000027', 'Reissue', 2022, 'EU', 'Domino', 'LP, 180 g', 5, 3, 67, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000056', '10000000-0000-0000-0000-000000000028', 'First pressing', 2013, 'UK', 'Domino', 'LP', 5, 5, 184, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000057', '10000000-0000-0000-0000-000000000028', 'Reissue', 2016, 'EU', 'Domino', 'LP, 180 g', 5, 3, 68, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000058', '10000000-0000-0000-0000-000000000029', 'First pressing', 2018, 'UK', 'Domino', 'LP', 5, 5, 187, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000059', '10000000-0000-0000-0000-000000000029', 'Reissue', 2021, 'EU', 'Domino', 'LP, 180 g', 5, 3, 69, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000060', '10000000-0000-0000-0000-000000000030', 'First pressing', 1995, 'UK', 'Parlophone', 'LP', 5, 5, 190, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000061', '10000000-0000-0000-0000-000000000030', 'Reissue', 2010, 'EU', 'Parlophone', 'LP, 180 g', 5, 3, 70, null, null),
-  ('20000000-0000-0000-0000-000000000062', '10000000-0000-0000-0000-000000000031', 'First pressing', 1997, 'UK', 'Parlophone', 'LP', 5, 5, 193, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000063', '10000000-0000-0000-0000-000000000031', 'Reissue', 2012, 'EU', 'Parlophone', 'LP, 180 g', 5, 3, 71, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000064', '10000000-0000-0000-0000-000000000032', 'First pressing', 2000, 'UK', 'Parlophone', 'LP', 5, 5, 196, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000065', '10000000-0000-0000-0000-000000000032', 'Reissue', 2015, 'EU', 'Parlophone', 'LP, 180 g', 5, 3, 72, 20.00, 32.00),
-  ('20000000-0000-0000-0000-000000000066', '10000000-0000-0000-0000-000000000033', 'First pressing', 2007, 'UK', 'XL Recordings', 'LP', 5, 5, 199, 45.00, 75.00),
-  ('20000000-0000-0000-0000-000000000067', '10000000-0000-0000-0000-000000000033', 'Reissue', 2022, 'EU', 'XL Recordings', 'LP, 180 g', 5, 3, 73, 20.00, 32.00);
-
 insert into reason_texts (version_id, criterion, sentence) values
   ('20000000-0000-0000-0000-000000000022', 'sound', 'Cut from the original master tapes: the sound fans know.'),
   ('20000000-0000-0000-0000-000000000022', 'price', 'A first pressing costs {lowest_price}.'),
@@ -1402,3 +1380,17 @@ insert into check_results (listing_id, item, result) values
   ('40000000-0000-0000-0000-000000000066', 'cover_label', 'match'),
   ('40000000-0000-0000-0000-000000000066', 'country_year', 'match'),
   ('40000000-0000-0000-0000-000000000066', 'matrix', 'uncertain');
+
+-- OK Computer demo set (22 Nov 2026): the 2012 Reissue gets a green and a red listing next to the yellow one (listing ...062), the same three lights as Ziggy Stardust 2012 Remaster, so the live demo can use this album.
+insert into listings (id, seller_id, claimed_version_id, actual_version_id, condition_code, price, status, cover_photo_url, record_photo_url, matrix_photo_url) values
+  ('40000000-0000-0000-0000-000000000067', '30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000063', '20000000-0000-0000-0000-000000000063', 'VG+', 27.00, 'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg'),  -- green
+  -- Claimed as 2012 Reissue, actually a 1997 First pressing
+  ('40000000-0000-0000-0000-000000000068', '30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000063', '20000000-0000-0000-0000-000000000062', 'VG',  29.00, 'on_sale', '/photos/cover.svg', '/photos/record.svg', '/photos/matrix.svg');  -- red
+
+insert into check_results (listing_id, item, result) values
+  ('40000000-0000-0000-0000-000000000067', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000067', 'country_year', 'match'),
+  ('40000000-0000-0000-0000-000000000067', 'matrix', 'match'),
+  ('40000000-0000-0000-0000-000000000068', 'cover_label', 'match'),
+  ('40000000-0000-0000-0000-000000000068', 'country_year', 'no_match'),
+  ('40000000-0000-0000-0000-000000000068', 'matrix', 'no_match');
