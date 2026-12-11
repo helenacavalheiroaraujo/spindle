@@ -1,6 +1,6 @@
-# Assignment 2 brief — checklist
+# Assignment 3 brief — checklist
 
-Paraphrased from the Assignment 2 brief (ASI, MESG/FEUP; due Sunday 15 Nov 2026, 23:59; live demo 16–20 Nov). The original PDF is not in the repo. Each line says what the brief asks and where to look for evidence.
+Paraphrased from the Assignment 3 brief, "The Merger" (ASI, MESG/FEUP): presentation and live demo on 18 Dec 2026; report due 23 Dec 2026, 23:59, on Moodle. Spindle took the **Integration** path with OnPlan (Sofia), so the merger lines of the brief (new data model) do not apply. Each line says what the brief asks and where to look for evidence.
 
 Status per line: **Done** / **Partly** / **Missing** / **Not checked** (say why it could not be checked).
 
@@ -8,20 +8,28 @@ Status per line: **Done** / **Partly** / **Missing** / **Not checked** (say why 
 
 | # | Criterion | Where to look |
 |---|---|---|
-| 1 | Core features work from start to finish | Demo happy path (search → priorities → recommendation → listings → checkout → confirmation); stories in phases 1–2 built; UX review Blocker findings |
-| 2 | Data tables: quality and coherence (attributes, primary and foreign keys) | `supabase/migrations/` committed; `docs/database.md` matches the migrations |
-| 3 | Testing evidence, automated **and** manual | Test runs of this report; rows "Not tested automatically"; a record of the manual check of every screen (`docs/manual-tests.md` if it exists) |
-| 4 | LLM good practices visible in the repo | SPEC.md, `specs/`, CLAUDE.md or AGENTS.md, ARCHITECTURE.md, DECISIONS.md, `docs/AI_USAGE.md`, tests — all committed |
-| 5 | UX and UI quality, reviewed with the LLM and compared with the Assignment 1 mockups | `docs/ux-review/findings.json`: open findings by severity |
-| 6 | App online and reachable at the address given | Open the Vercel address in the browser; the latest commit is pushed (`git log origin/main..main`) |
-| 7 | Live demo: clear and focused, 5 minutes, realistic data | A demo script exists and has been rehearsed |
+| 1 | Rationale and value created by the integration | DECISIONS.md (Assignment 3 entries); `docs/assignment-3/`; the "why stronger together" text for the report |
+| 2 | Clarity and quality of the REST APIs and of the decisions behind them | API contract (endpoints, formats, authentication, errors, versioning) agreed with OnPlan; endpoints under `app/api/v1/`; DECISIONS.md |
+| 3 | Testing strategy and evidence that it was carried out | Test runs of this report; contract tests, data on one side only, the other system slow or down, authentication between systems, regressions; tests designed with the LLM and checked by the owner |
+| 4 | Coherence of the user experience and of the final demonstration | The combined flow is visible in the interface (not only in the backend or Postman); designs approved; a demo script for 18 Dec, rehearsed with Sofia |
+| 5 | LLM good practices in the repository, and individual contribution | SPEC.md, `specs/`, CLAUDE.md, ARCHITECTURE.md, DECISIONS.md, `docs/AI_USAGE.md`, tests, all committed; who did what (Spindle vs OnPlan) is clear |
+| 6 | Originality of the solution and quality of the final presentation | Presentation focused on the added value, not on the history of each project; live demo |
 
-## What to submit on Moodle (brief, section 4)
+## Everything reachable (brief, section 2)
 
 | # | Item | Where to look |
 |---|---|---|
-| S1 | Link to the running app | The Vercel address, checked online |
-| S2 | PDF with the data tables and screenshots of the web app | The PDF file, or its source in `docs/` |
+| R1 | Both systems talk through REST APIs and are reachable from the internet | Open the Vercel address in the browser; the latest commit is pushed (`git log origin/main..main`); OnPlan's address answers |
 
-## Rule from the brief to apply when judging risk
-The brief says a small product that works and looks good is worth more than a large one half finished. When time is short, recommend cutting secondary stories before leaving the core flow, the PDF, the demo script or the manual check incomplete.
+## What to submit on Moodle (brief, section 5): one report per pair
+
+| # | Item | Where to look |
+|---|---|---|
+| S1 | Links to the app(s) and to the repository | Spindle's Vercel address and repository; OnPlan's address |
+| S2 | Rationale for choosing the partner, and why the products are stronger together | Report draft |
+| S3 | The APIs created: endpoints, formats, authentication, errors, versioning | API contract and its final version in the repo |
+| S4 | Testing strategy and its results | Test runs; contract test results; test plan |
+| S5 | Main problems met and decisions taken | DECISIONS.md; `docs/assignment-3/prep-proposal.md` |
+
+## Rule to apply when judging risk
+The combined flow must be visible to a user in the interface, and the testing strategy is "a central part" of the assignment. When time is short, cut optional stories (story 44, shops) and polish before the combined flow, the API, the testing evidence or the demo.

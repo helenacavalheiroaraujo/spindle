@@ -29,10 +29,14 @@ Give the user an honest overview of what is done and what is left for the MVP, f
    - Partial parts of a phase written in brackets (e.g. "2 (save to account)", "7 step 3", "9 (reviews)"): say whether that part is done, from the Traceability rows.
    - Open findings that block a story not yet built (they must be decided before it starts — CLAUDE.md step 1).
    - New screens a not-started story needs that still have no approved design (CLAUDE.md step 1b; check the story's "Designs" section).
-   - **Demo readiness:** can the 5-minute happy path (search → priorities → recommendation → listings → checkout) run end to end today? Name the first step that breaks.
+   - **Demo readiness:** can the Assignment 3 demo run end to end today: the Assignment 2 happy path (search → priorities → recommendation → listings → checkout) still passes, and the combined Spindle × OnPlan flow is visible in the interface? Name the first step that breaks.
    - **Next step:** one line: the next story in build order and what must happen before it starts.
-3b. **Check against the brief:** go through every line of `references/brief-checklist.md` (7 assessment criteria + 2 submission items) and give each a status with its evidence. Open the Vercel address in the browser to check criterion 6; if the address is not known, write "Not checked" and ask the user for it. Then list **what is missing for the brief**, ordered by impact on the grade (core flow first).
+3b. **Check against the brief:** go through every line of `references/brief-checklist.md` (6 assessment criteria, 1 reachability item, 5 report items) and give each a status with its evidence. Open the Vercel address in the browser to check item R1; if the address is not known, write "Not checked" and ask the user for it. Then list **what is missing for the brief**, ordered by impact on the grade (combined flow first).
    - **Risk:** compare days left with stories left. If they do not fit, say what would be cut first (phase 4 "If time allows" before anything else). Do not soften it.
 4. **Write `docs/PROGRESS.md`** using `references/template.md`. Overwrite the whole file each run (git keeps the history).
 5. **Build and publish the page** from the same content: copy `assets/progress-page.html` to the scratchpad, replace the `DATA` object at the top of its script with this run's figures, and publish it with the Artifact tool. Republish to the URL in the `<!-- page: … -->` line at the top of `docs/PROGRESS.md` when there is one (read it first); otherwise publish a new page and write its URL into that line.
 6. **Tell the user** in chat: 3–5 short lines (stories built / left, tests, demo readiness, the top missing brief items, next step, risk) plus the page link. Then propose the commit; wait for their yes.
+
+## History
+- 2026-12-11 · `references/brief-checklist.md` rewritten for the Assignment 3 brief ("The Merger", Integration path); step 3 (demo readiness) and step 3b updated to match · the old checklist was Assignment 2's, past its deadline (23 Nov)
+- 2026-12-11 · `scripts/progress.py`: deadline moved from 23 Nov 2026 to 18 Dec 2026 · Assignment 2 is past its deadline; Assignment 3 has its presentation and live demo on 18 Dec (report on 23 Dec)
