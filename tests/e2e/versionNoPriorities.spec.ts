@@ -12,6 +12,8 @@ const summary = (page: Page) => page.getByRole("heading", { level: 1 }).locator(
 test("no priorities: the version page opens as it is, with no fit and a link to tell what matters", async ({ page, isMobile }) => {
   // The same page with priorities, to compare against.
   await page.goto(`/versions/${V1990}?priorities=price,sound`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("1990 Reissue"); // wait for the page: allInnerTexts does not wait
+  await expect(page.getByRole("list", { name: "Fit with your priorities" })).toBeVisible();
   const withPriorities = await summary(page).locator("p").allInnerTexts();
   const tracksWith = await page.getByText(/^Track list \(\d+\)$/).count();
 
