@@ -1,34 +1,39 @@
 <!-- page: https://claude.ai/artifact/W2xGvu3nfNcfcuxAv3hYsn -->
 # MVP progress
 
-Updated 2026-11-21 on request, after story 39 (cancel order) · Deadline 23 Nov 2026 · **2 days left**
+Updated 2026-12-11 after story 42 (a listing others can read) · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **7 days left**
 
 ## Summary
-- **Stories:** 31 of 31 MVP stories built (15 with gaps), 0 in progress, 0 not started; user-test stories 35–39 also built, all rows tested; stories 35–39 and the 21 Nov changes are committed and pushed
-- **Tests:** Unit 852/852 · end-to-end 447 passed, 0 failed, 35 skipped (a full run of 17.8 min, the first clean one: earlier runs on 21 Nov had failures from a slow or dropped dev server, all green on re-run)
-- **Demo:** The happy path passes its end-to-end tests on phone and desktop. Not rehearsed live
-- **Next:** Brief items: review and attach the submission PDF (47 pages, built, kept out of git) and run the 35 manual checks
-- **Risk:** 2 days left. The code is done and the tests are green; the risk is the 35 manual checks (none run) and the review of the PDF. Nothing in the code is cut
-- **Brief:** 4 of 7 criteria done, 3 partly; S1 done, S2 (PDF) partly
+- **Stories:** 32 of 37 stories in the build order built (15 with gaps), 0 in progress, 5 not started (phase 5: 43, 40, 41, 45, and 44 only if time is left)
+- **Tests:** unit 868/868 (this run) · end-to-end from the last full run, 11 Dec 2026: 367 passed, **82 failed**, 35 skipped, 8 did not run (listings, cart, log-in, photos; phone and desktop). Story 42 has no screen, so only unit tests ran for it (DECISIONS 2026-12-11, tests by level)
+- **Demo:** the Assignment 2 happy path is not confirmed: the last full run has failures on listings, cart and log-in. The combined Spindle × OnPlan flow does not exist in the interface yet
+- **Next:** find the cause of the 82 failures (suspect: uncommitted `supabase/seed.sql` change of 22 Nov), then story 43 (connect OnPlan): story file, design and Q9 first
+- **Risk:** 7 days for 4 stories (43, 40, 41, 45), the endpoints, the calls to OnPlan, contract tests, the demo with Sofia and the presentation. As planned it does not fit. Cut first: story 44 (shops); then story 45 before 41. Never cut the combined flow, the API or the testing evidence
+- **Brief:** 0 of 6 criteria done, 4 partly, 2 missing; R1 partly; report items S1–S5 not started as a report
 
 ## Against the brief
 | Criterion | Status | Evidence / what is missing |
 |---|---|---|
-| 1 · Core features end to end | Done | Core flow passes end to end on phone and desktop (search, recommendation, listings, checkout, confirmation). Not rehearsed live |
-| 2 · Data tables | Done | Migrations 0001–0013 committed; 0013 confirmed in Supabase on 21 Nov (function cancel_order and value cancelled found); `docs/database.md` and the PDF describe all 15 tables and 13 migrations |
-| 3 · Testing, automated and manual | Partly | Unit 852/852; end-to-end 447 passed, 35 skipped, none failed (clean full run, 21 Nov); manual: all 35 entries in `docs/manual-tests.md` Not run |
-| 4 · LLM good practices in the repo | Done | SPEC, `specs/`, CLAUDE.md, ARCHITECTURE, DECISIONS, `docs/AI_USAGE.md`, use cases, flowchart, tests |
-| 5 · UX and UI quality | Partly | `docs/ux-review/findings.json`: 5 open (Medium #38, #39; Low #40, #42, #43), no High; story 25 covers them but they are still marked open |
-| 6 · App online and reachable | Done | https://spindle-three.vercel.app answers 200 (21 Nov) and serves the code of stories 36 and 39; all commits are pushed |
-| 7 · Live demo | Partly | `docs/demo-script.md` is a DRAFT, not rehearsed, no address |
-| S1 · Link to the app | Done | https://spindle-three.vercel.app, checked online |
-| S2 · PDF with tables and screenshots | Partly | PDF built: cover, contents, 15 tables with diagram, 89 figures, 47 pages. Kept out of git; not yet reviewed page by page by the owner; to attach on Moodle |
+| 1 · Rationale and value of the integration | Partly | DECISIONS 2026-12-11 (Spindle and OnPlan stay separate) and `docs/assignment-3/prep-proposal.md`; no "stronger together" text for the report yet |
+| 2 · REST APIs and the decisions behind them | Partly | The listing format OnPlan reads is fixed and tested (story 42, `lib/rules/partnerListing.ts`); no endpoint yet (`app/api/` does not exist); API contract v1 is not in the repo; authentication, errors and versioning not decided |
+| 3 · Testing strategy and evidence | Partly | Unit 868/868 incl. 16 for story 42; tests by level decided (DECISIONS 2026-12-11); last full end-to-end run has 82 failures; no contract tests, no tests for OnPlan slow or down |
+| 4 · Coherent UX and final demo | Missing | Combined flow not in the interface; no approved design for the Events tab (story 40) or "Hear it before you buy" (41); `docs/demo-script.md` is the Assignment 2 script; not rehearsed with Sofia |
+| 5 · LLM good practices, individual contribution | Partly | SPEC, `specs/`, CLAUDE.md, ARCHITECTURE, DECISIONS, `docs/AI_USAGE.md`, tests; story 42 and its decisions not committed yet; who did what (Spindle vs OnPlan) not written down |
+| 6 · Originality and final presentation | Missing | No presentation yet |
+| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app answers 200 (11 Dec); 1 commit not pushed (408c2a2); no API endpoint online; OnPlan's address not in the repo |
+| S1 · Links to the apps and repository | Partly | Spindle's address known; OnPlan's address and the repository link to confirm (Q: one or two repositories, ask the teacher) |
+| S2 · Partner choice and why stronger together | Missing | No report draft |
+| S3 · The APIs created | Missing | Only the listing format (story 42); no endpoints |
+| S4 · Testing strategy and results | Partly | Test runs exist; no test plan for the integration |
+| S5 · Main problems and decisions | Partly | DECISIONS.md and `prep-proposal.md` hold them; not written for the report |
 
 ### Missing for the brief, by impact on the grade
-1. Submission PDF (S2): review it page by page, then attach it on Moodle with the link (the file is docs/submission/spindle-submission.pdf; rebuild with python3 docs/submission/build/build.py).
-2. Manual test record: 35 entries "Not run" in `docs/manual-tests.md` (run them in the manual test plan page).
-3. Demo script: add the address and remove DRAFT (not part of the submission).
-4. Close the UX entries that story 25 already fixed (#38–#43), if the owner agrees.
+1. The combined flow visible in the interface: stories 43, 40, 41 (45 if time allows), with approved designs.
+2. The REST endpoints (`GET /api/v1/listings/{id}` first) with authentication, errors and versioning, and the calls to OnPlan; the API contract saved in the repo.
+3. Testing evidence: fix the 82 end-to-end failures; contract tests; OnPlan slow or down; authentication between systems.
+4. Demo script for 18 Dec, rehearsed with Sofia; the presentation.
+5. Report (23 Dec): S1–S5.
+6. Push the pending commits so the online app matches the repo.
 
 ## Build phases
 | Phase | Stories | Status |
@@ -37,6 +42,7 @@ Updated 2026-11-21 on request, after story 39 (cancel order) · Deadline 23 Nov 
 | 2 · Purchase | 9, 7, 2 (save to account) | Done with gaps |
 | 3 · Seller | Story 8 | Done with gaps |
 | 4 · If time allows | 7 step 3, 17, 4, 18, 16, 15, 19, 20, 14, 22, 24, 21, 23, 25, 26, 27, 28, 31, 30, 32, 33, 29, 34 | Done with gaps |
+| 5 · Assignment 3 · OnPlan integration (local data first) | 42, 43, 40, 41, 45; 44 only if time is left | In progress (1 of 6) |
 
 ## Stories
 | Story | Status | Requirements with automated test | Open findings |
@@ -44,12 +50,12 @@ Updated 2026-11-21 on request, after story 39 (cancel order) · Deadline 23 Nov 
 | 1 · Search for an album | Built | 6 of 6 | — |
 | 2 · Say what matters to me | Built with gaps | 6 of 7 | — |
 | 3 · Get one recommendation | Built with gaps | 8 of 9 | — |
-| 4 · Compare versions | Built with gaps | 6 of 7 | — |
+| 4 · Compare versions (phase 4) | Built with gaps | 6 of 7 | — |
 | 5 · See verified listings | Built with gaps | 10 of 11 | — |
 | 6 · Fair price | Built | 4 of 4 | — |
 | 7 · Buy with protection | Built with gaps | 10 of 12 | — |
-| 8 · Sell a record for free | Built with gaps | 13 of 14 | — |
-| 9 · Sign up, log in | Built | 4 of 4 | — |
+| 8 · Sell a record for free (phase 3) | Built with gaps | 13 of 14 | — |
+| 9 · Sign up, log in (reviews in phase 4) | Built | 4 of 4 | — |
 | 12 · Home page | Built with gaps | 4 of 5 | — |
 | 14 · Desktop footer | Built | 2 of 2 | — |
 | 15 · Menu | Built | 3 of 3 | — |
@@ -72,6 +78,12 @@ Updated 2026-11-21 on request, after story 39 (cancel order) · Deadline 23 Nov 
 | 32 · Account button and menu | Built | 4 of 4 | — |
 | 33 · "Pressing check" on every listing | Built | 4 of 4 | — |
 | 34 · Listen to the album | Built | 3 of 3 | — |
+| 42 · A listing others can read | Built | 5 of 5 | — |
+| 43 · Connect OnPlan | Not started | No story file yet | — |
+| 40 · Events about a record | Not started | No story file yet | — |
+| 41 · Hear it before you buy | Not started | No story file yet | — |
+| 45 · Vinyl events in one place | Not started | No story file yet | — |
+| 44 · Shops (only if time is left) | Not started | No story file yet | — |
 
 The spec-review register has 0 open findings.
 
@@ -115,9 +127,11 @@ Not counted in the figures above.
 - Story 34: previews from live iTunes (the automated tests use a local stub)
 - Bug 30: real browser or password-manager autofill (the test sets the value without an event; check on the device where it was seen)
 
-## Before the next step
-- Only one session at a time runs end-to-end tests (one shared database, port 3000); the 21 Nov full run broke when the dev server dropped
-- Feature freeze lifted on 21 Nov only for the user-test feedback (DECISIONS 2026-11-21): all four groups are built. Otherwise no new stories; a problem found in the manual checks becomes a bug (`/log-bug`)
-- Bug 29 fixed in part: dates wrong in MusicBrainz itself stay wrong
-- Next delivery notes are in ARCHITECTURE.md ("Next delivery")
-- Parked by the owner on 14 Nov, not logged yet: signed out, the buyer only learns at "Buy" that an account is needed
+## Before the next story can start
+- Find the cause of the 82 end-to-end failures of 11 Dec before story 43: run `tests/e2e/listings.spec.ts` with and without the uncommitted `supabase/seed.sql` change (OK Computer demo set, 22 Nov); the owner decides what to do with it
+- Stories 43, 40, 41, 45: no story files yet (drafts in `docs/assignment-3/prep-proposal.md`); no approved designs
+- Open questions: Q9 (disconnect OnPlan with events still published), Q10 (shops), the fields of `POST /events` (type, end time), a 60-second cache, one or two repositories (Sofia's OK; ask the teacher)
+- To send to Sofia (the owner sends): drop `verification`; `seller.name` is the shop name or "Private seller"; pressing and condition formats; ids are uuid; a sold record cancels its events; the connection-code format; a new date for phase 1 (was 11 Dec)
+- Decide whether story 41 moves ahead of 43 and 40 in the build order
+- The mvp-progress skill still says to run the full end-to-end suite: the approved change (tests by level) is not applied yet; this report already follows it
+- Only one session at a time runs end-to-end tests (one shared database, port 3000)

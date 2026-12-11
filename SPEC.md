@@ -8,6 +8,7 @@ Stack and hosting: see `DECISIONS.md`. Assignment 1 stated PHP; the MVP uses Nex
 2. **Purchase:** stories 9 (sign-up, log in), 7, 2 (save to account)
 3. **Seller:** story 8
 4. **If time allows:** story 7 step 3 (confirm receipt), story 17 (results page), story 4, story 18 (rate the seller, replaces the reviews of story 9). **Only if time is left, in this order:** story 16 (suggestions; opens story 17), story 15 (menu), then story 19 (menu with chevrons, replaces the desktop menu of story 15), then story 20 (cart), **story 14 (desktop footer), story 22 (navy header), story 24 (more genres and crate row), story 21 (album details), story 23 (buying priorities on the account page), story 25 (recommendation page polish), story 26 (change buying priorities), story 27 (log in in a window on the page), story 28 (one album page for every album), story 31 (account in tabs), story 30 (next steps after the order), story 32 (account button and menu), story 33 (pressing check on listings), story 29 (larger log-in window, every log-in in the window), story 34 (listen to the album)**
+5. **Assignment 3 · OnPlan integration (local data first):** story 42 (a listing others can read), story 43 (connect OnPlan), story 40 (events about a record), story 41 (hear it before you buy), story 45 (vinyl events in one place). **Only if time is left:** story 44 (shops).
 
 Not in this MVP: stories 10, 11 (except its 30-second previews, now story 34), 13
 
@@ -21,7 +22,6 @@ Not in this MVP: stories 10, 11 (except its 30-second previews, now story 34), 1
   - Google and Apple sign-in
   - Reviews from people who didn't buy
   - Real catalogue data
-  - Links to other platforms
 
 ## Shared rules
 - **Active listing:** a listing on sale (not sold, not removed) that is green or yellow.
@@ -75,6 +75,7 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 37 · The header stays on screen while scrolling (desktop) | [`specs/stories/story-37-fixed-header.md`](specs/stories/story-37-fixed-header.md) |
 | Story 38 · No search bar on the purchase and account pages | [`specs/stories/story-38-no-search-on-purchase-pages.md`](specs/stories/story-38-no-search-on-purchase-pages.md) |
 | Story 39 · Cancel an order while it is "Paid" | [`specs/stories/story-39-cancel-order.md`](specs/stories/story-39-cancel-order.md) |
+| Story 42 · A listing others can read | [`specs/stories/story-42-partner-listing.md`](specs/stories/story-42-partner-listing.md) |
 
 ---
 
@@ -280,3 +281,8 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 39 | An order no longer "Paid" cannot be cancelled: nothing changes, "This order can no longer be cancelled." | `supabase/migrations/0013_cancel_order.sql`, `app/account/actions.ts` | `tests/e2e/cancelOrder.spec.ts` |
 | 39 | "Cancelling…" mask; on failure the shared error with "Try again", order unchanged | `app/account/OrderCard.tsx` | `tests/e2e/cancelOrder.spec.ts` |
 | 39 | 375 px and 1280 px | `app/account/OrderCard.tsx` | `tests/e2e/cancelOrder.spec.ts` (both sizes) |
+| 42 | Every field with its type for a listing on sale and a sold listing; `availability` "available" or "sold"; a removed listing gives "not found" | `lib/rules/partnerListing.ts` | `tests/unit/partnerListing.test.ts` |
+| 42 | `url` is always the permanent listing address | `lib/rules/partnerListing.ts` | `tests/unit/partnerListing.test.ts` |
+| 42 | `seller.name` is the shop name or "Private seller", never a personal name | `lib/rules/partnerListing.ts`, `lib/rules/seller.ts` | `tests/unit/partnerListing.test.ts` |
+| 42 | `cover_url` is the seller's photo, or the album cover when there is none | `lib/rules/partnerListing.ts` | `tests/unit/partnerListing.test.ts` |
+| 42 | `pressing` from the actual version; no traffic light, check results or claimed version | `lib/rules/partnerListing.ts` | `tests/unit/partnerListing.test.ts` |

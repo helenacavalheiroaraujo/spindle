@@ -3,6 +3,21 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — Tests by level: which tests run when
+
+- **Decision:** a story with no screen runs only its unit tests. A story with a screen runs its unit tests and only the end-to-end tests of the area it changes (at 375 and 1280 px). The full end-to-end suite runs once before each push, in the background, without blocking work. `/mvp-progress` reports the result of the last full run and does not run the suite again.
+- **Why:** owner's choice, 11 Dec 2026. The full suite is slow and blocks work, and a story with no screen cannot break a screen.
+- **Consequence:** a failure outside the changed area shows up at the push, not during the story.
+- **Links:** CLAUDE.md, "How we build a story", step 4; the mvp-progress skill.
+
+## 2026-12-11 — Assignment 3: Spindle and OnPlan stay separate products; a listing OnPlan can read (story 42)
+
+- **Decision:** for Assignment 3, Spindle integrates with OnPlan (Sofia's social plans app) through REST APIs; the two products stay separate. "Links to other platforms" leaves the out-of-scope list; a new build phase 5 holds stories 42, 43, 40, 41, 45 (story 44, shops, only if time is left). The feature freeze of 14 Nov 2026 was for the Assignment 2 delivery and does not apply. First story: 42, the rule `lib/rules/partnerListing.ts` that turns a listing into the format OnPlan reads (API contract v1, 11 Dec 2026). No endpoint yet: it comes in the API phase.
+- **Why:** path agreed with Sofia on 7 Dec 2026 (Integration). Hearing a pressing before buying serves Spindle's buyer, who is not a specialist. The format is fixed and tested before OnPlan calls it.
+- **Format choices (owner, 11 Dec 2026):** no traffic light: the purchase always happens in Spindle, where the listing page shows the light with its word before "Buy"; `availability` is `available` or `sold`, and a removed listing is "not found", so why a seller removed it stays private; `seller.name` is the shop name or "Private seller", as on every Spindle page (story 9, finding #64); `cover_url` is the seller's photo, or the album cover when there is none; `pressing` comes from the actual version.
+- **Choices by the AI:** `pressing` as `{ name, label, year, country }` (Spindle has no catalogue number); `condition` as `{ code, name }`; `price` as `{ amount, currency }`. Approved by the owner.
+- **Links:** story 42; Assignment 3 brief; `docs/assignment-3/prep-proposal.md` (Q6, Q7, Q11–Q15); OnPlan × Spindle API contract v1.
+
 ## 2026-11-21 — Cancel an order while it is "Paid" (story 39)
 
 - **Decision:** a "Paid" order can be cancelled from "Your account → Orders" (design part 3, option A). Cancelling sets the order to `cancelled` and puts the record back on sale in one database step (`cancel_order`, migration 0013). A listing now has at most one order that is not cancelled, instead of one order in all. Cancelled orders sit in their own group, "Cancelled", under "Delivered"; the cancelled card keeps the buyer's message ("You wrote").

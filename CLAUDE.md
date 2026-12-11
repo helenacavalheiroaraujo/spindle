@@ -22,6 +22,7 @@ Spindle helps non-specialist buyers pick the right pressing of a vinyl record an
 2. Data tables before screens (`supabase/migrations/`, described in `docs/database.md`).
 3. One flow at a time, in small changes.
 4. Tests in every flow, written with the code: a Vitest decision table for each rule (from the SPEC's acceptance criteria and example data); a Playwright test for each critical flow.
+   Which tests run: a story with no screen → its unit tests only. A story with a screen → its unit tests + the end-to-end tests of the area it changes. The full end-to-end suite → once before each push, in the background.
 5. Fill in the story's rows in the SPEC's Traceability table.
 6. Run `/mvp-progress` and commit the updated `docs/PROGRESS.md` with the story.
 
