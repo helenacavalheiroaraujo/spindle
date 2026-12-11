@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event card: what "See more and join on OnPlan" does before the API</title>
+<!-- Assignment 3 · stories 41 and 45 · open question Q2 (button part only). Before the OnPlan API exists, events are local data.
+     Three options for the button. The card itself is a draft: its design is decided in the next step. Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0} body{font-family:Inter,sans-serif;background:#f4efe6;color:#1d2433;font-size:15px;line-height:1.35;padding:24px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.col{width:343px} .vt{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px} .why{color:#4a5163;margin:4px 0 12px;font-size:13px}
+.card{background:#fff;border:1px solid #e2dacb;border-radius:16px;padding:18px;display:grid;gap:10px}
+.kind{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:#f1e6d0;border:1px solid #e2dacb;justify-self:start}
+b.t{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:21px;line-height:1.15;display:block}
+.meta{font-size:14px;color:#1d2433} .meta span{display:block}
+.going{font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:999px;padding:0 20px;font-weight:600;background:#1d2433;color:#f4efe6;text-decoration:none}
+.btn.off{background:#e2dacb;color:#6b7180;cursor:not-allowed}
+.note{font-size:13px;color:#4a5163}
+.illus{font-size:12px;color:rgba(29,36,51,.7);margin-top:8px}
+.draft{font-size:12px;color:#a8403a;margin:0 auto 18px;text-align:center}
+</style></head><body>
+<p class="draft">Draft card: only the button changes between options. The card's own design is the next decision.</p>
+<div class="wrap">
+
+<section class="col"><h2 class="vt">Option 1 · Real OnPlan link</h2><p class="why">The button opens the event's public page on OnPlan in a new tab (Sofia's preview page already exists). Each local event keeps its OnPlan address.</p>
+<div class="card"><span class="kind">Listening session</span><b class="t">Ziggy Stardust, UK 1972 first pressing</b>
+<div class="meta"><span>Sat 19 Dec · 16:00</span><span>Porto · Rua das Flores 12</span><span class="going">8 going</span></div>
+<a class="btn" href="#">See more and join on OnPlan <span aria-hidden="true">↗</span></a></div>
+<p class="illus">Illustrative data</p></section>
+
+<section class="col"><h2 class="vt">Option 2 · Button off, with a note</h2><p class="why">The button is shown but cannot be pressed. A line under it says why. Both go away when the API arrives.</p>
+<div class="card"><span class="kind">Listening session</span><b class="t">Ziggy Stardust, UK 1972 first pressing</b>
+<div class="meta"><span>Sat 19 Dec · 16:00</span><span>Porto · Rua das Flores 12</span><span class="going">8 going</span></div>
+<span class="btn off" aria-disabled="true">See more and join on OnPlan</span>
+<p class="note">Joining opens once Spindle and OnPlan are connected.</p></div>
+<p class="illus">Illustrative data</p></section>
+
+<section class="col"><h2 class="vt">Option 3 · No button yet</h2><p class="why">The card shows the event only. The button is added when the API arrives.</p>
+<div class="card"><span class="kind">Listening session</span><b class="t">Ziggy Stardust, UK 1972 first pressing</b>
+<div class="meta"><span>Sat 19 Dec · 16:00</span><span>Porto · Rua das Flores 12</span><span class="going">8 going</span></div></div>
+<p class="illus">Illustrative data</p></section>
+
+</div></body></html>

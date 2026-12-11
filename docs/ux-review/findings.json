@@ -2,8 +2,8 @@
   "meta": {
     "project": "Spindle MVP",
     "report_url": "https://claude.ai/artifact/6inbbjVxsF4Hi7Q2cr2n28",
-    "iteration": 8,
-    "updated": "2026-11-11T09:45:58.785043+00:00"
+    "iteration": 9,
+    "updated": "2026-11-22T12:00:00+00:00"
   },
   "iterations": [
     {
@@ -45,6 +45,11 @@
       "n": 8,
       "date": "2026-11-11",
       "note": "Owner's suggestions on the recommendation page as tickets (findings 38–43)"
+    },
+    {
+      "n": 9,
+      "date": "2026-11-22",
+      "note": "Register tidy before submission: findings 38, 39, 40, 42, 43 marked resolved (already fixed by story 25)"
     }
   ],
   "screens": [
@@ -1902,9 +1907,13 @@
       ],
       "proposal": "Use the empty space under the cover in the left column (for example the track list, as in bug 20), or keep the left column in view while the right column scrolls. Changing the layout needs an approved design first.",
       "question": null,
-      "status": "open",
+      "status": "resolved",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-11-22",
+        "decision": "Fixed by story 25: at 1280 px the track list sits under the cover (option A4). Covered by tests/e2e/recommendationPolish.spec.ts. Register updated on 22 Nov 2026; the fix itself dates from story 25 (DECISIONS 2026-11-11)."
+      }
     },
     {
       "id": 39,
@@ -1931,9 +1940,13 @@
       ],
       "proposal": "Keep one of the two: the slider with a short hint, or the sentence 'Typical price for this pressing: €20–€32'. Explain the slider in one line if it stays.",
       "question": null,
-      "status": "open",
+      "status": "resolved",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-11-22",
+        "decision": "Fixed by story 25: no price slider; the sentence 'Typical price for this pressing' stays, labelled illustrative. Covered by recommendationPolish.spec.ts. Register updated on 22 Nov 2026; the fix itself dates from story 25 (DECISIONS 2026-11-11)."
+      }
     },
     {
       "id": 40,
@@ -1955,9 +1968,13 @@
       ],
       "proposal": "Either make these terms real links with a clear link style and an explanation, or remove the dotted underline.",
       "question": null,
-      "status": "open",
+      "status": "resolved",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-11-22",
+        "decision": "Fixed by story 25: 'Reissue', 'first pressing' and 'reissue' are plain text. Covered by recommendationPolish.spec.ts. Register updated on 22 Nov 2026; the fix itself dates from story 25 (DECISIONS 2026-11-11)."
+      }
     },
     {
       "id": 41,
@@ -2011,9 +2028,13 @@
       ],
       "proposal": "Explain what 'Shop' means in the seller line, or remove the tag.",
       "question": null,
-      "status": "open",
+      "status": "resolved",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-11-22",
+        "decision": "Fixed by story 25: no 'Shop' tag next to the seller name (components/SellerLine.tsx). Register updated on 22 Nov 2026; the fix itself dates from story 25 (DECISIONS 2026-11-11)."
+      }
     },
     {
       "id": 43,
@@ -2035,9 +2056,13 @@
       ],
       "proposal": "Add some space between 'Buy' and 'Add to cart', so that 'Buy' is the main action and the link is clearly separate.",
       "question": null,
-      "status": "open",
+      "status": "resolved",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-11-22",
+        "decision": "Fixed by story 25: visible space between 'Buy' and 'Add to cart'. Covered by recommendationPolish.spec.ts. Register updated on 22 Nov 2026; the fix itself dates from story 25 (DECISIONS 2026-11-11)."
+      }
     }
   ],
   "questions": [

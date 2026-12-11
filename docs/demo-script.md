@@ -1,9 +1,9 @@
 # Spindle — 5-minute demo script
 
-> **DRAFT** — not rehearsed yet. Timings, wording and steps will change after the rehearsals.
+> **Training version (22 Nov 2026)** — steps 6–10 updated to the final screens (stories 27, 29–33, 39). Timings still to be checked with a stopwatch.
 
-Assignment 2 · live demo · due 23 Nov 2026 (moved from 15 Nov). Shown on desktop at 1280 px, the reference layout for this delivery (DECISIONS 2026-11-14).
-App address: **`<VERCEL ADDRESS — to be added>`** (fallback: `http://localhost:3000`).
+Assignment 2 · live demo in class, after the 23 Nov 2026 delivery. Shown on desktop at 1280 px, the reference layout for this delivery (DECISIONS 2026-11-14).
+App address: **`https://spindle-three.vercel.app`** (fallback: `http://localhost:3000`).
 
 All records, prices, sellers, checks and payments in the app are **illustrative** (Assignment 1, p. 12). Say so once, early.
 
@@ -22,11 +22,11 @@ Use a **desktop browser at 1280 px** for the main path (listings sit beside the 
 | 0:55–1:15 | **3. Priorities** (story 2) | Tap the *Ziggy Stardust* result. Tap **Price**, then **Sound**. Point at the numbers 1 and 2. Tap **See recommendation**. | "Three pressings is too many to choose from. I only say what matters: 1. Price, 2. Sound." |
 | 1:15–2:00 | **4. Recommendation** (story 3) | Show **2012 Remaster**, the "Matches: price / sound" tags, the two reasons, "Cheapest option: 1990 Reissue, €24". Tap the underlined word *remaster*. Open **Track list** (the bonus tracks show "Bonus"). | "One pick, and why, in plain words. Technical terms explain themselves. The source line says it is based on collector ratings." |
 | 2:00–2:25 | **5. Compare** (story 4) | Tap **Compare pressings**. Point at ★ Recommended, the rows that follow my priorities (price first, then sound). Tap the 1990 column → version page. Tap **Back to compare**, then back to the recommendation. | "If I want to double-check, two pressings side by side, my priorities first. No scores, just words." |
-| 2:25–3:05 | **6. Verified listings and fair price** (stories 5, 6) | On the recommendation (desktop) look at the list on the right: green **Match** €32, yellow **Check** €36, red **No match** €29 last. Point at the labels *Typical* / *Above typical* and "Typical price for this pressing: €28–€36". Tap **See the checks** on the €36 listing → "Is it really this one?" with the checklist and photos. **Back to the recommendation.** | "Every listing is checked against the pressing. The light always shows its word, not only a colour. The red one is a different pressing: it moved to 1990 Reissue and cannot be bought here. Each price is compared with a typical range." |
-| 3:05–3:25 | **7. Buy, signed out** (stories 5, 9) | Tap **Buy** on the yellow €36. A warning appears ("The matrix photo isn't sharp…"). Tap **Continue to checkout** → the login page opens. Log in with the **prepared demo account**. | "Yellow means one check is uncertain, so Spindle tells me before I continue. I have to be logged in to buy, and I land on the same listing afterwards." |
-| 3:25–4:00 | **8. Checkout and confirmation** (story 7) | Fill the address: Rui Costa · Rua do Almada 120 · 4050-031 · Porto. Show the price breakdown (€36 + €4.90 + €2.00). Tap **Pay €…**. On the confirmation show "Order placed", the status and the four steps (1 done). | "Protection: I pay Spindle, the seller ships, I confirm, then the seller is paid. There are no card or bank fields anywhere; the payment is simulated." |
-| 4:00–4:15 | **9. Confirm receipt** (story 7, step 3) | Open **Your account** → the order is "On its way" → **It arrived, all good** → "Are you sure? The money is released to the seller." → confirm → "Delivered". | "Only when I confirm does the money go to the seller." |
-| 4:15–5:00 | **10. Selling** (story 8) | Tap **+ Sell**. Type `homo` → **Homogenic** → pick **1997 UK original** → **Continue**. Choose a condition, add the two photos, type a price (e.g. 38). Point at "No commission: you receive €38". Add city (first time only) → **List for sale**. The list shows the new listing yellow with "Your listing". Open **Your account → My listings**. | "Selling is free, no commission. The listing starts yellow until it is checked. I see it under My listings and can edit the price or remove it with Undo." |
+| 2:25–3:05 | **6. Verified listings and fair price** (stories 5, 6) | On the recommendation (desktop) look at the list on the right: three coloured cards, each with a **Pressing check · Match / Check / No match** line and its meaning: green €32, yellow €36, red €29 last. Point at the labels *Typical* / *Above typical* and "Typical price for this pressing: €28–€36". Tap **See the checks** on the €36 listing → "Is it really this one?" with the checklist and photos. **Back to the recommendation.** | "Every listing is checked against the pressing. Each card says its word, not only a colour. The red one is a different pressing: it moved to 1990 Reissue and cannot be bought here. Each price is compared with a typical range." |
+| 3:05–3:25 | **7. Buy, signed out** (stories 5, 27, 29) | Tap **Buy** on the yellow €36. A warning appears ("The matrix photo isn't sharp…"). Tap **Continue to checkout** → the **log-in window** opens on top of the page, with the record on the left. Log in with the **prepared demo account**. | "Yellow means one check is uncertain, so Spindle tells me before I continue. I have to be logged in to buy; the window keeps the record in view, and I go straight to checkout." |
+| 3:25–4:00 | **8. Checkout and confirmation** (story 7) | Fill the address: Rui Costa · Rua do Almada 120 · 4050-031 · Porto. Show the price breakdown (€36 + €4.90 + €2.00). Tap **Pay €…**. On the confirmation show "Order placed", the status and the four steps (1 done), then **See my orders**. | "Protection: I pay Spindle, the seller ships, I confirm, then the seller is paid. There are no card or bank fields anywhere; the payment is simulated." |
+| 4:00–4:15 | **9. Confirm receipt** (story 7, step 3) | In **Your account → Orders** the order is under "On its way" → **It arrived, all good** → "Are you sure? The money is released to the seller." → confirm → "Delivered". | "Only when I confirm does the money go to the seller." |
+| 4:15–5:00 | **10. Selling** (story 8) | Tap **+ Sell**. Type `homo` → **Homogenic** → pick **1997 UK original** → **Continue**. Choose a condition, add the two photos, type a price (e.g. 38). Point at "No commission: you receive €38". Add city (first time only) → **List for sale**. The list shows the new listing yellow with "Your listing". Open **Your account → For sale** tab. | "Selling is free, no commission. The listing starts yellow until it is checked. I see it under the For sale tab and can edit the price or remove it with Undo." |
 
 **Total: 5:00.** If behind schedule, cut in this order: (a) glossary and track list in step 4, (b) the version page in step 5, (c) step 9, (d) editing/removing in step 10.
 
@@ -59,8 +59,12 @@ Seed = `supabase/seed.sql` (illustrative data).
 - [ ] The demo account's "Your account" shows no leftover orders other than the ones you expect.
 - [ ] Open the app once 5 minutes before (the first visit after a pause is slower).
 
-### After a rehearsal
-A completed rehearsal changes the data: the €36 listing is sold, there is an order, and a Homogenic 1997 listing exists. Put the data back before the real demo. The seed file says that running it again resets the demo data, **but it does not empty the `orders` table**, so it may refuse to run once an order exists. Check this with a test run in a spare database before relying on it, or ask for help to remove the rehearsal rows by hand.
+### After a rehearsal (since story 39)
+A rehearsal changes the data. Put it back like this, **without touching the database**:
+- **The €36 purchase (step 8):** in **Your account → Orders** tap **Cancel order** → **Cancel order**. The record is back on sale. This only works while the order is "Paid": **after step 9 ("It arrived, all good") it cannot be undone**, and the €36 listing is used up for good.
+- **The Homogenic 1997 listing (step 10):** in **Your account → For sale** remove it (**Remove listing**). Do not press Undo.
+- **So, while training:** do steps 1–8 and the selling step, then cancel and remove. Practise step 9 (the wording and clicks) only once, on the day before, and only if you accept losing the €36 listing. Otherwise, say step 9 aloud without clicking.
+- If the €36 listing is lost, the recommendation changes (see above): the script breaks. Ask for help to restore it in the seed data before the class.
 
 ---
 

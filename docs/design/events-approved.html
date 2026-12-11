@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events: approved designs (stories 41 and 45)</title>
+<!-- Approved by the owner on 11 Dec 2026, in this order:
+     Q2 (41, 45): before the OnPlan API, the join button is shown off, with a note (option 2 of event-join-button-options.html).
+     Event card (41): stacked card, option A.
+     Events page (45): two sections, events about a record first, other events below (option 3).
+     Empty state (41, 45): sand card with a heading and one line, no button (option C).
+     Error state: the shared ErrorScreen (CLAUDE.md), not a design choice.
+     Illustrative data. Phone width (375 px). -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0} body{font-family:Inter,sans-serif;background:#f4efe6;color:#1d2433;font-size:15px;line-height:1.35;padding:24px}
+.wrap{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.col{width:343px;display:grid;gap:12px} .vt{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:30px} h3{font-size:16px;font-weight:600}
+.card{background:#fff;border:1px solid #e2dacb;border-radius:16px;padding:18px;display:grid;gap:10px}
+.kind{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:#f1e6d0;border:1px solid #e2dacb;justify-self:start}
+b.t{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:21px;line-height:1.15;display:block}
+.meta span{display:block;font-size:14px} .going{font-weight:600}
+.row{display:flex;gap:12px;align-items:flex-start} .cover{flex:none;width:56px;height:56px;border-radius:8px;background:#5a3a24}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:600;background:#e2dacb;color:#6b7180}
+.note,.illus{font-size:13px;color:#4a5163} .link{font-weight:600;text-decoration:underline;font-size:14px}
+.empty{background:#f1e6d0;border:1px solid #e2dacb;border-radius:16px;padding:18px;display:grid;gap:6px}
+</style></head><body><div class="wrap">
+
+<section class="col"><h2 class="vt">Event card (story 41)</h2>
+<div class="card"><span class="kind">Listening session</span><b class="t">Ziggy Stardust, UK 1972 first pressing</b>
+<div class="meta"><span>Sat 19 Dec · 16:00</span><span>Porto · Rua das Flores 12</span><span class="going">8 going</span></div>
+<span class="btn" aria-disabled="true">See more and join on OnPlan</span>
+<p class="note">Joining opens once Spindle and OnPlan are connected.</p></div>
+<p class="illus">Illustrative data</p></section>
+
+<section class="col"><h1>Events</h1><p class="illus">Soonest first · Illustrative data</p>
+<h3>Hear a record</h3>
+<div class="card"><div class="row"><i class="cover"></i><div><span class="kind">Listening session</span><b class="t" style="margin-top:6px">Ziggy Stardust, UK 1972 first pressing</b></div></div>
+<div class="meta"><span>Sat 19 Dec · 16:00</span><span>Porto · Rua das Flores 12</span><span class="going">8 going</span></div>
+<span class="link">See the record</span>
+<span class="btn" aria-disabled="true">See more and join on OnPlan</span>
+<p class="note">Joining opens once Spindle and OnPlan are connected.</p></div>
+<h3>More vinyl events</h3>
+<div class="card"><b class="t">Vinyl swap night</b>
+<div class="meta"><span>Fri 8 Jan · 21:00</span><span>Lisboa · Cais do Sodré</span><span class="going">15 going</span></div>
+<span class="btn" aria-disabled="true">See more and join on OnPlan</span>
+<p class="note">Joining opens once Spindle and OnPlan are connected.</p></div></section>
+
+<section class="col"><h2 class="vt">Empty state (41 and 45)</h2>
+<div class="empty"><b class="t" style="font-size:19px">Nothing coming up yet</b>
+<p style="font-size:14px">Sellers announce listening sessions and demonstrations on OnPlan. They'll show up here.</p></div>
+<p class="illus">If only one section of the Events page is empty, that section is hidden.</p></section>
+
+</div></body></html>

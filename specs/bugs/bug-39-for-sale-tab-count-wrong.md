@@ -1,6 +1,8 @@
 # Bug 39 · For sale tab shows 0 while the On sale list shows 1
 
-> Found in manual testing · 2026-11-22. Status: open.
+> Found in manual testing · 2026-11-22. Status: open · known issue, to be fixed in the next delivery (owner's decision of 22 Nov 2026).
+
+> Type: edge case (owner, 22 Nov 2026).
 
 ## Description
 In Your account, the For sale tab shows 0, but inside the tab the On sale list shows (1), with the record Blackstar.
