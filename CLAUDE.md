@@ -8,6 +8,8 @@ Spindle helps non-specialist buyers pick the right pressing of a vinyl record an
 - `ARCHITECTURE.md` — parts, folder structure, where each kind of code goes
 - `DECISIONS.md` — why things are as they are. Never reverse a decision without asking me.
 - `docs/spec-review/findings.json` — review findings still open
+- `docs/assignment-3/api-contract-v1.md` — the API contract with OnPlan (Assignment 3): endpoints, formats, authentication, errors
+- `docs/assignment-3/checklist.md` — the Assignment 3 checklist agreed with Sofia: what is done and what is left, with dates
 
 ## Keep it simple
 - The simplest version that passes the acceptance criteria. Nothing that is not in SPEC.md; if something seems missing, ask.
