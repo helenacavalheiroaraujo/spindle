@@ -26,11 +26,11 @@
 - English text only
 
 ## Designs
-- The version page without priorities: **to be drawn and approved before this story starts.**
+- The version page without priorities: `docs/design/version-page-no-priorities.html` (option B, approved 11 Dec 2026): a "Tell us what matters →" pill in the summary card, where the "Matches" tags sit with priorities.
 
 ## Out of scope
 - Events on the version page (story 48)
 
-## Open points
-- Q-a: a signed-in buyer with saved priorities (stories 2, 23): use them, or show the page without priorities?
-- Q-b: "Back to compare" without priorities: hide it, or go to the album's priorities screen?
+## Decided
+- Q-a: a signed-in buyer with saved priorities (stories 2, 23) sees the page without priorities (one behaviour for everyone).
+- Q-b: no "Back to compare" without priorities. (Today the version page has no such link, so nothing changes.)

@@ -302,3 +302,7 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 47 | `copies` are only the active listings of this version, as on the version page; sold, removed, red and claimed-only never appear | `lib/rules/partnerVersion.ts`, `lib/rules/activeListings.ts` | `tests/unit/partnerVersion.test.ts` |
 | 47 | `copies` cheapest first, the version page's order | `lib/rules/partnerVersion.ts`, `lib/rules/listingOrder.ts` | `tests/unit/partnerVersion.test.ts` |
 | 47 | Each copy uses the story 42 rule; no traffic light, check results or claimed version anywhere | `lib/rules/partnerVersion.ts`, `lib/rules/partnerListing.ts` | `tests/unit/partnerVersion.test.ts` |
+| 49 | No redirect without priorities; the page shows the same version, price, listings and track list as with priorities | `app/versions/[versionId]/page.tsx` | `tests/e2e/versionNoPriorities.spec.ts` |
+| 49 | Without priorities: no "Matches" tag and no fit block; "Tell us what matters" opens that album's priorities screen | `app/versions/[versionId]/page.tsx` | `tests/e2e/versionNoPriorities.spec.ts` |
+| 49 | With priorities: nothing changes (story 4 tests still pass) | `app/versions/[versionId]/page.tsx` | `tests/e2e/compare.spec.ts` |
+| 49 | 375 px and 1280 px | `app/versions/[versionId]/page.tsx` | `tests/e2e/versionNoPriorities.spec.ts` (phone and desktop projects) |
