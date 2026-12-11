@@ -24,7 +24,7 @@
 
 ## Designs
 - Listing page: unchanged (story 41).
-- Version page: where the area sits: **to be drawn and approved before this story starts.**
+- Version page: the area sits just before the listings: in the right column above the listings on desktop; after the track list (closed by default) and before the listings on phone. Same place with and without priorities (story 49) (option B, owner's choice, 11 Dec 2026; drawn in the chat, no file).
 
 ## Why this story
 - DECISIONS 2026-12-11 (OnPlan contract: events link to a version, not a listing). Story 41 is built, so its file is not changed.
