@@ -2949,9 +2949,13 @@
       ],
       "proposal": null,
       "question": "Q55",
-      "status": "open",
+      "status": "wont-fix",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 8,
+        "date": "2026-12-11",
+        "decision": "OnPlan reads `format` only from the version's `pressing`; each copy's `pressing` (story 42, tested) stays as built. Owner, 11 Dec 2026."
+      }
     }
   ],
   "coverage": [
@@ -3499,8 +3503,8 @@
       "id": "Q55",
       "finding": 86,
       "question": "Accept that a copy's `pressing` has no `format` (story 42 is tested), or carry it in a new story?",
-      "status": "open",
-      "answer": null
+      "status": "answered",
+      "answer": "Accept the difference (option A): OnPlan uses only the version pressing. Owner, 11 Dec 2026."
     }
   ],
   "todo": [
