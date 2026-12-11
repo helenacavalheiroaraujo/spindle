@@ -1,13 +1,13 @@
 <!-- page: https://claude.ai/artifact/W2xGvu3nfNcfcuxAv3hYsn -->
 # MVP progress
 
-Updated 2026-12-11 after story 46 (no "All genres and formats" in the menu) · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **7 days left**
+Updated 2026-12-11 on request (after story 46) · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **7 days left**
 
 ## Summary
 - **Stories:** 34 of 40 stories in the build order built (15 with gaps), 0 in progress, 6 not started (phase 5: 47, 48, 45, 43, 40, and 44 only if time is left)
-- **Tests:** unit 885/885 (this run) · end-to-end full run (this run): 459 passed, **6 failed**, 35 skipped. The 6 failures (album page, album preview) came from the run reusing a dev server started for screenshots, without the MusicBrainz and iTunes stubs; the 2 files run again on a server with the stubs: 12 passed, 0 failed
+- **Tests:** unit 885/885 (this run) · end-to-end full run (this run): 462 passed, **3 failed**, 35 skipped. The 3 failures (cart: a red, sold or own listing cannot be added, phone and desktop; sell: first sale, phone) all trip on test listings priced €33.33 that earlier sell-test runs left in the shared database. Run again (cart and sell files): 39 passed, **1 failed** (the cart test on phone, same cause). Not checked whether the app itself is wrong; a clean seed before the run should tell
 - **Demo:** the Assignment 2 happy path passes. The buyer's half of the combined flow is in the interface: "Hear it before you buy" on the listing page (story 41), with illustrative events; joining is off until OnPlan is connected
-- **Next:** story 47 (a pressing others can read): its story file is written but not committed yet (another session); then 48, which needs the version page design
+- **Next:** story 47 (a pressing others can read): story file committed (537b326); rule and tests only, no screen. Then 48, which needs the version page design
 - **Risk:** 7 days for 5 stories (47, 48, 45, 43, 40), the endpoints, authentication and API errors (not decided), the calls to OnPlan, contract tests, the demo with Sofia and the presentation. It is tight. Cut first: story 44 (shops). Never cut the combined flow, the API or the testing evidence
 - **Brief:** 0 of 6 criteria done, 5 partly, 1 missing; R1 partly; report items S1–S5 not started as a report
 
@@ -16,11 +16,11 @@ Updated 2026-12-11 after story 46 (no "All genres and formats" in the menu) · D
 |---|---|---|
 | 1 · Rationale and value of the integration | Partly | DECISIONS 2026-12-11 (Spindle and OnPlan stay separate) and `docs/assignment-3/prep-proposal.md`; no "stronger together" text for the report yet |
 | 2 · REST APIs and the decisions behind them | Partly | The listing format OnPlan reads is fixed and tested (story 42, `lib/rules/partnerListing.ts`); no endpoint yet (`app/api/` does not exist); API contract v1 is not in the repo; authentication, errors and versioning not decided |
-| 3 · Testing strategy and evidence | Partly | Unit 885/885 incl. 16 for story 41 and 16 for story 42; tests by level decided (DECISIONS 2026-12-11); full end-to-end run: 459 passed, 6 failed for an environment reason, 0 failed when run again with the stubs; no contract tests, no tests for OnPlan slow or down |
+| 3 · Testing strategy and evidence | Partly | Unit 885/885 incl. 16 for story 41 and 16 for story 42; tests by level decided (DECISIONS 2026-12-11); full end-to-end run: 462 passed, 3 failed on leftover test data (1 still failing when run again); no contract tests, no tests for OnPlan slow or down |
 | 4 · Coherent UX and final demo | Partly | "Hear it before you buy" is on the listing page (story 41, design approved 11 Dec); the Events page (45) has an approved design, not built; no design for connect OnPlan (43) or the seller's events (40); `docs/demo-script.md` is the Assignment 2 script; not rehearsed with Sofia |
 | 5 · LLM good practices, individual contribution | Partly | SPEC, `specs/`, CLAUDE.md, ARCHITECTURE, DECISIONS, `docs/AI_USAGE.md`, tests;  who did what (Spindle vs OnPlan) not written down |
 | 6 · Originality and final presentation | Missing | No presentation yet |
-| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app answers 200 (11 Dec, this run); 4 commits not pushed (story 41 onwards), so stories 41 and 46 are not online yet; no API endpoint online; OnPlan's address not in the repo |
+| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app answers 200 (11 Dec, this run); 7 commits not pushed (since 640cbf8), so stories 41 and 46 are not online yet; no API endpoint online; OnPlan's address not in the repo |
 | S1 · Links to the apps and repository | Partly | Spindle's address known; OnPlan's address and the repository link to confirm (Q: one or two repositories, ask the teacher) |
 | S2 · Partner choice and why stronger together | Missing | No report draft |
 | S3 · The APIs created | Missing | Only the listing format (story 42); no endpoints |
@@ -80,10 +80,10 @@ Updated 2026-12-11 after story 46 (no "All genres and formats" in the menu) · D
 | 34 · Listen to the album | Built | 3 of 3 | — |
 | 46 · No "All genres and formats" in the menu | Built | 2 of 2 | — |
 | 42 · A listing others can read | Built | 5 of 5 | — |
-| 47 · A pressing others can read | Not started | Story file written, not committed | — |
+| 47 · A pressing others can read | Not started | Story file committed; no rows yet | — |
 | 41 · Hear it before you buy | Built | 3 of 3 | — |
-| 48 · Hear a pressing, wherever you look at it | Not started | Story file written, not committed; version page design missing | — |
-| 45 · Vinyl events in one place | Not started | Story file written, not committed | — |
+| 48 · Hear a pressing, wherever you look at it | Not started | Story file committed; version page design missing | — |
+| 45 · Vinyl events in one place | Not started | Story file committed; design approved | — |
 | 43 · Connect OnPlan | Not started | No story file yet | — |
 | 40 · Events about a record | Not started | No story file yet | — |
 | 44 · Shops (only if time is left) | Not started | No story file yet | — |
@@ -131,7 +131,7 @@ Not counted in the figures above.
 - Bug 30: real browser or password-manager autofill (the test sets the value without an event; check on the device where it was seen)
 
 ## Before the next story can start
-- Stories 45, 47, 48: story files written by another session, not committed; check and commit them
+- End-to-end: the cart test fails on leftover €33.33 test listings; reset the test data (or make the sell test clean up) before the next full run
 - Story 48: draw and approve where the area sits on the version page
 - Before parallel agents and the API phase: decide authentication between the systems and the API errors
 - Stories 43 and 40: no story files and no approved designs yet (drafts in `docs/assignment-3/prep-proposal.md`)
