@@ -10,7 +10,7 @@
 - `url`: `https://spindle-three.vercel.app/versions/{id}`.
 - `cover_url`: the album cover.
 - `pressing`: `{ name, label, year, country, format }`, as separate fields.
-- `copies`: the active listings of this version (Shared rules, the same as the version page), each in the story 42 format; none → `[]`.
+- `copies`: the active listings of this version (Shared rules, the same as the version page), each in the story 42 format, in the version page's order (cheapest first, story 5); none → `[]`.
 - No traffic light (Q6, Q12 still apply).
 - Rule and tests only; the endpoint `GET /api/v1/versions/{id}` comes in the API phase.
 
@@ -23,6 +23,7 @@
 - [ ] Every field is present with its type
 - [ ] `url` is always the version's permanent address
 - [ ] `copies` holds only the active listings of this version, the same as the version page; sold, removed, red and claimed-only listings never appear
+- [ ] `copies` are in the version page's order: cheapest first
 - [ ] Each copy uses the story 42 rule, and the choice of copies uses the active-listing rule, never a copy of either
 - [ ] No traffic light, check results or claimed version anywhere
 

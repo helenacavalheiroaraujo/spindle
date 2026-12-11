@@ -2918,9 +2918,13 @@
       ],
       "proposal": null,
       "question": "Q54",
-      "status": "open",
+      "status": "resolved",
       "first_seen": 8,
-      "resolution": null
+      "resolution": {
+        "iteration": 8,
+        "date": "2026-12-11",
+        "decision": "Option A: copies in the version page's order, cheapest first (story 5 rule, lib/rules/listingOrder.ts); no extra tie-break. Story 47 Scope and criteria changed."
+      }
     },
     {
       "id": 86,
@@ -3488,8 +3492,8 @@
       "id": "Q54",
       "finding": 85,
       "question": "In what order are the copies listed?",
-      "status": "open",
-      "answer": null
+      "status": "answered",
+      "answer": "Cheapest first, as the version page (owner, 11 Dec 2026)."
     },
     {
       "id": "Q55",
