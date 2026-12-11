@@ -10,6 +10,13 @@
 - **Consequence:** replaces that item in stories 15 and 19; their files are not changed. The genre crates on the home page (story 24) stay.
 - **Links:** stories 10, 15, 19, 24, 46.
 
+## 2026-12-11 — Pressing events: where they show and where they are created
+
+- **Decision:** the "Hear it before you buy" area shows on the version page and on each listing page of that version. A seller creates an event from their own listing; it links to the listing's actual version. Stories 47 and 48 replace the listing-based parts of stories 42 and 41, which are built; stories 40 and 45 were changed before being written (`docs/assignment-3/prep-proposal.md`).
+- **Why:** owner's choice, 11 Dec 2026. The buyer meets the event wherever they look at the pressing; creating from the listing picks the version for the seller, the step where a non-specialist goes wrong.
+- **Consequence:** the version page needs an approved design for the area before story 48 starts; migration 0015; a seller with no listing of that version cannot create an event.
+- **Links:** stories 40, 41, 42, 45, 47, 48.
+
 ## 2026-12-11 — Events page: one list with filters, cover beside the description
 
 - **Decision:** the Events page (story 45) follows `docs/design/events-page-approved.html`: a headline, the next event, text filters by type (All, Listening sessions, Swap nights, Fairs), then event cells with the cover on the left and the description on the right (type, title, date and time, place, "[n] going", OnPlan link). One column on phone, two on desktop. An event about a record keeps "See the record", which opens that record's version page. The OnPlan link is underlined grey text; "Joining opens once Spindle and OnPlan are connected." appears once, under the list.

@@ -20,15 +20,16 @@
 ## 2. New stories (drafts)
 
 ### Story 40 · An event about my record
-**As a seller, I want to invite people to hear my record before they buy it, so a buyer who is unsure about the pressing can listen to it first.**
+**As a seller, I want to invite people to hear a pressing I sell, so a buyer who is unsure about it can listen first.**
 
 Scope
 - On my own listing (the "Your listing" area of the listing page) a button "Create a listening event".
+- The event is about the listing's actual version, not the copy: it stays when the listing is sold or removed.
 - Form: type (Demonstration / Listening session), title, date, time, place, description.
 - Only the listing's seller, and only while the listing is on sale. The traffic light does not matter: a red listing can get an event ([Q5], answered).
 - Not connected to OnPlan: the button stays, and opening it explains "Connect your OnPlan account first" with a link to Account details (story 43).
 - Saving publishes the event at once (status `published`; no draft, [Q3] answered).
-- My events: a list of my events (record, type, title, date, place, status) with "Cancel event" [Q8 where it lives].
+- My events: a list of my events (pressing, type, title, date, place, status) with "Cancel event" [Q8 where it lives].
 - Cancelling asks for confirmation; a cancelled event stays in the list, greyed, "Cancelled".
 
 Acceptance criteria (draft)
@@ -38,7 +39,7 @@ Acceptance criteria (draft)
 - [ ] Title, date, time and place are required; description optional; a date in the past is refused
 - [ ] After saving, the event is in My events with its status
 - [ ] Cancel → confirmation → "Cancelled", greyed; no longer shown to buyers (story 41)
-- [ ] When the listing is sold or removed, Spindle cancels its active events (status `cancelled`, as if the seller had cancelled them); if the listing goes back on sale, they stay cancelled. On removing, the events are cancelled only when "Undo" is no longer offered (after the 5 seconds of story 8); "Undo" in time leaves them as they were ([Q4])
+- [ ] When the listing is sold or removed, its events stay published; buyers see them on the version page and on the version's other listings
 - [ ] Shared LoadingMask and ErrorScreen; the form keeps what was typed after "Try again"; 375 px and 1280 px
 
 ### Story 41 · Hear it before you buy
@@ -92,17 +93,17 @@ Acceptance criteria (draft)
 ### Story 45 · Vinyl events in one place
 **As a buyer, I want to see upcoming vinyl events in one place, so I can hear a pressing, or meet sellers, before I buy.**
 
-Designs: `docs/design/events-approved.html` (approved 11 Dec 2026).
+Designs: `docs/design/events-page-approved.html` (page layout, approved 11 Dec 2026; replaces the two-section layout of `events-approved.html`).
 
 Scope
-- "Events" in the main menu → page with two sections: **Hear a record** (events about a listing: cover, "See the record") and **More vinyl events** (events with no record).
-- Each event uses the story 41 card: type, title, date, time, place, "[n] going", "See more and join on OnPlan".
+- "Events" in the main menu → one list as designed: a headline, the next event, filters by type (All, Listening sessions, Swap nights, Fairs), then event cells with the cover on the left and type, title, date and time, place, "[n] going" and the OnPlan link on the right.
+- An event about a pressing keeps "See the record", which opens that pressing's version page.
 - Before the OnPlan API: local data labelled "Illustrative data"; the button is off, with the line "Joining opens once Spindle and OnPlan are connected." ([Q2], answered: option 2).
 
 Acceptance criteria (draft)
-- [ ] Only upcoming, published events; cancelled and past never show; soonest first in each section
-- [ ] An event about a record shows its cover and "See the record", which opens `/listings/{id}`
-- [ ] A section with no events is hidden; no events at all → empty state "Nothing coming up yet"
+- [ ] Only upcoming, published events; cancelled and past never show; soonest first
+- [ ] An event about a pressing shows "See the record", which opens `/versions/{id}`
+- [ ] A filter with no events shows the empty state; no events at all → empty state "Nothing coming up yet"
 - [ ] Events cannot be read → shared `ErrorScreen` with "Try again"
 - [ ] Visible without signing in
 - [ ] "Illustrative data" label while the data is local
@@ -166,7 +167,7 @@ Regression: all 43 unit files and every existing e2e spec green before each comm
 - **[Q2]** Without OnPlan, what do "Connect" and "See more and join on OnPlan" do in this phase?
   - "See more and join on OnPlan" (stories 41, 45) — **answered 11 Dec 2026:** shown off, with the line "Joining opens once Spindle and OnPlan are connected." "Connect" (story 43) — **answered 11 Dec 2026:** local link. A well-formed code is accepted and one fixed illustrative username is saved, labelled "Illustrative data"; nothing leaves Spindle. Still open: the code format (OnPlan already generates the code: ask Sofia for its format). Username (answered 11 Dec 2026): one fixed illustrative username for every seller, shown with "Illustrative data"; replaced by the username the OnPlan API returns.
 - **[Q3]** What does "draft" mean? — **answered 11 Dec 2026:** no draft. Saving publishes the event; the only statuses are `published` and `cancelled`. Whether OnPlan already has the event is shown later by `onplan_event_id` (empty or filled), not by the status.
-- **[Q4]** Sold and removed are not final. What happens to events? — **answered 11 Dec 2026:** Spindle cancels the listing's active events when it is sold or removed; they stay cancelled if it goes back on sale. Why: least impact on OnPlan, matches the agreed `DELETE /api/v1/events/{id}` "when the record is sold" (checklist). On removing, events are cancelled only once "Undo" is no longer offered. (First answered "hidden while not on sale", changed the same day.)
+- **[Q4]** Sold and removed are not final. What happens to events? — **answered 11 Dec 2026:** Spindle cancels the listing's active events when it is sold or removed; they stay cancelled if it goes back on sale. Why: least impact on OnPlan, matches the agreed `DELETE /api/v1/events/{id}` "when the record is sold" (checklist). On removing, events are cancelled only once "Undo" is no longer offered. (First answered "hidden while not on sale", changed the same day.) — **superseded 11 Dec 2026** by DECISIONS (events link to a version): events stay when the listing is sold or removed.
 - **[Q5]** Can a red listing get an event? — **answered 11 Dec 2026:** yes. Any listing on sale can; listening is how a buyer settles the doubt. The traffic light stays on the listing page, not on the event card.
 - **[Q6]** Which traffic light does OnPlan get? (No longer depends on [Q11]: a listing's actual version never changes.) — **answered 11 Dec 2026:** none. The API sends no traffic light; OnPlan shows the link to `/listings/{id}`, and the light (always with its word) stays in Spindle. Why: a moved listing has two colours, and only Spindle's page can explain them.
 - **[Q7]** What does point 3 build now? — **answered 11 Dec 2026:** only the rule `partnerListing.ts` and its tests, no endpoint. The endpoint `GET /api/v1/listings/{id}` comes in the API phase (12–16 Dec). Why: the format is fixed and tested before OnPlan calls it.
