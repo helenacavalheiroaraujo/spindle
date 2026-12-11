@@ -3,6 +3,18 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — Events sit just before the listings on the version page
+- **Decision:** on the version page, "Hear it before you buy" sits just before the listings: right column above the listings on desktop; after the track list and before the listings on phone. The same with and without priorities (story 49).
+- **Why:** owner's choice, 11 Dec 2026. The same logic as the listing page (story 41): the buyer meets the events just before choosing a copy, and both pages behave alike.
+- **Consequence:** on phone, a buyer coming from OnPlan sees the summary, the priorities link and the closed track list before the event. Accepted: the demo runs on desktop, where the area is visible without scrolling.
+- **Links:** stories 41, 48, 49.
+
+## 2026-12-11 — The version page opens without priorities
+- **Decision:** `/versions/{id}` without priorities opens the version page, without the fit block, instead of sending the buyer to the priorities screen (story 49).
+- **Why:** owner's choice, 11 Dec 2026. The OnPlan link (`url`, story 47) must reach the pressing the event is about; the priorities screen leads to a recommendation that may be another version. Fixed priorities in the link were rejected: the page would claim a match the buyer never asked for.
+- **Consequence:** story 48 waits for story 49; the version page needs a design for the state without priorities.
+- **Links:** stories 4, 47, 48, 49.
+
 ## 2026-12-11 — OnPlan sees the same copies as the version page
 
 - **Decision:** `copies` in a pressing for OnPlan (story 47) are the active listings of that version (Shared rules): on sale, and green or yellow there. A red listing not yet moved never appears.
