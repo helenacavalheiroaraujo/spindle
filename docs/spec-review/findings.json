@@ -3,8 +3,8 @@
     "project": "Spindle MVP",
     "spec": "SPEC.md",
     "report_url": "https://claude.ai/artifact/PchuNbupSCnaJLc66G2AMe",
-    "iteration": 6,
-    "updated": "2026-11-09T10:00:00+00:00"
+    "iteration": 8,
+    "updated": "2026-12-11T19:00:00+00:00"
   },
   "iterations": [
     {
@@ -41,6 +41,11 @@
       "n": 7,
       "date": "2026-11-09",
       "note": "Before building story 17: decisions on #42–#45 and #54 (keep as built); short-search message decided."
+    },
+    {
+      "n": 8,
+      "date": "2026-12-11",
+      "note": "Story 47 reviewed before it is built."
     }
   ],
   "findings": [
@@ -2854,6 +2859,95 @@
         "date": "2026-11-08",
         "decision": "Kept as built: Buy on a yellow listing always shows the warning; a direct link to the checkout does not. Recorded in DECISIONS.md."
       }
+    },
+    {
+      "id": 84,
+      "stories": [
+        "47",
+        "42"
+      ],
+      "type": "Inconsistency",
+      "severity": "High",
+      "title": "\"Copies on sale\" counts red listings that the version page hides",
+      "evidence": [
+        {
+          "source": "specs/stories/story-47-partner-version.md",
+          "where": "Scope",
+          "quote": "`copies`: the listings on sale whose actual version is this one"
+        },
+        {
+          "source": "docs/database.md",
+          "where": "Active listing",
+          "quote": "`status = on_sale` and the traffic light is green or yellow. A red listing counts for its `actual_version_id`"
+        },
+        {
+          "source": "docs/database.md",
+          "where": "listings.actual_version_id",
+          "quote": "equal to claimed, unless the listing is red and was moved (story 5)"
+        }
+      ],
+      "proposal": {
+        "file": "specs/stories/story-47-partner-version.md",
+        "section": "Scope",
+        "current": "`copies`: the listings on sale whose actual version is this one, each in the story 42 format",
+        "proposed": "`copies`: the active listings of this version (Shared rules, `isActiveFor`), each in the story 42 format"
+      },
+      "question": "Q53",
+      "status": "resolved",
+      "first_seen": 8,
+      "resolution": {
+        "iteration": 8,
+        "date": "2026-12-11",
+        "decision": "Option B: copies are the active listings of the version (Shared rules), the same as the version page. Story 47 Scope and criteria changed; DECISIONS 2026-12-11."
+      }
+    },
+    {
+      "id": 85,
+      "stories": [
+        "47"
+      ],
+      "type": "Gap",
+      "severity": "Low",
+      "title": "The order of `copies` is not given",
+      "evidence": [
+        {
+          "source": "specs/stories/story-47-partner-version.md",
+          "where": "Use cases",
+          "quote": "every field, one entry per copy"
+        }
+      ],
+      "proposal": null,
+      "question": "Q54",
+      "status": "open",
+      "first_seen": 8,
+      "resolution": null
+    },
+    {
+      "id": 86,
+      "stories": [
+        "47",
+        "42"
+      ],
+      "type": "Inconsistency",
+      "severity": "Low",
+      "title": "`pressing` has `format` for the version but not for each copy",
+      "evidence": [
+        {
+          "source": "specs/stories/story-47-partner-version.md",
+          "where": "Scope",
+          "quote": "`pressing`: `{ name, label, year, country, format }`"
+        },
+        {
+          "source": "specs/stories/story-42-partner-listing.md",
+          "where": "Scope",
+          "quote": "`pressing`: `{ name, label, year, country }`"
+        }
+      ],
+      "proposal": null,
+      "question": "Q55",
+      "status": "open",
+      "first_seen": 8,
+      "resolution": null
     }
   ],
   "coverage": [
@@ -2988,6 +3082,22 @@
     {
       "story": "4",
       "title": "Compare versions",
+      "tested": false,
+      "template": {
+        "story": true,
+        "scope": true,
+        "criteria": true
+      },
+      "checks": {
+        "criteria": "done",
+        "states": "done",
+        "data": "done",
+        "design": "done"
+      }
+    },
+    {
+      "story": "47",
+      "title": "A pressing others can read",
       "tested": false,
       "template": {
         "story": true,
@@ -3364,6 +3474,27 @@
       "id": "Q52",
       "finding": 83,
       "question": "Keep as built (entry in DECISIONS.md) or change it (new story)?",
+      "status": "open",
+      "answer": null
+    },
+    {
+      "id": "Q53",
+      "finding": 84,
+      "question": "Which listings go in `copies`: every on_sale listing whose actual version is this one, or the active listings (same as the version page)?",
+      "status": "answered",
+      "answer": "Active listings only (option B), owner, 11 Dec 2026."
+    },
+    {
+      "id": "Q54",
+      "finding": 85,
+      "question": "In what order are the copies listed?",
+      "status": "open",
+      "answer": null
+    },
+    {
+      "id": "Q55",
+      "finding": 86,
+      "question": "Accept that a copy's `pressing` has no `format` (story 42 is tested), or carry it in a new story?",
       "status": "open",
       "answer": null
     }

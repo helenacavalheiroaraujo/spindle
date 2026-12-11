@@ -3,6 +3,13 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — OnPlan sees the same copies as the version page
+
+- **Decision:** `copies` in a pressing for OnPlan (story 47) are the active listings of that version (Shared rules): on sale, and green or yellow there. A red listing not yet moved never appears.
+- **Why:** owner's choice, 11 Dec 2026 (finding #84). A buyer coming from OnPlan must not reach a copy Spindle itself hides as probably not this pressing; one rule decides which copies belong to a version.
+- **Consequence:** OnPlan and the version page always show the same number of copies.
+- **Links:** story 47; `lib/rules/activeListings.ts`; spec-review #84.
+
 ## 2026-12-11 — "All genres and formats" leaves the menu
 
 - **Decision:** the "All genres and formats" item is removed from the desktop menu and the phone drawer (story 46). Artists stays as a "Soon" item.
