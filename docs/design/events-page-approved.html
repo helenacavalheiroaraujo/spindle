@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events page: approved design (story 45)</title>
+<!-- Approved by the owner on 11 Dec 2026 (drawn in the chat, five rounds).
+     Replaces the Events page layout in events-approved.html (option 3, two sections).
+     The event card, the empty state and the error state in events-approved.html still apply to story 41.
+     Layout: headline, the next event, text filters by type, then event cells.
+     Each cell: sleeve on the left, description on the right (type, title, date and time, place, [n] going, OnPlan link).
+     An event about a record also shows "See the record", which opens that record's version page (owner's choice, 11 Dec 2026).
+     Phone (375 px): one column. Desktop (1280 px): two columns.
+     The OnPlan link is shown off as underlined grey text; "Joining opens once Spindle and OnPlan are connected." appears once, under the list.
+     Sleeves are plain colour blocks standing in for the cover image. Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;overflow:hidden}
+.phone{width:375px;font-size:15px;line-height:1.45}
+.desk{width:1280px;font-size:16px;line-height:1.5}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:.95}
+.mu{color:#5b6070}
+.sq{aspect-ratio:1;border-radius:4px}
+.nav{display:flex;align-items:center;font-weight:600}
+.nav b{font-family:'Barlow Condensed',sans-serif;margin-right:auto;line-height:1}
+.nav .on{box-shadow:inset 0 -2px #1d2433}
+.filters{display:flex;white-space:nowrap;overflow-x:auto}
+.filters a{color:#5b6070;font-weight:600;text-decoration:none;padding:12px 0}
+.filters a.on{color:#1d2433;box-shadow:inset 0 -2px #1d2433}
+.cell{display:grid;border-top:1px solid #e2dacb}
+.cell .type{color:#5b6070;font-weight:600}
+.cell .title{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.05}
+.cell .when{color:#4a5163}
+.cell .going{font-weight:600}
+.cell .rec{font-weight:600;color:#1d2433;text-decoration:underline;text-underline-offset:3px}
+.cell .join{font-weight:600;color:#8a8f9c;text-decoration:underline;text-underline-offset:3px}
+.illus{color:#5b6070;font-style:italic}
+/* phone */
+.phone .nav{padding:16px 20px}.phone .nav b{font-size:24px}
+.phone .hero{padding:12px 20px 28px}
+.phone .hero h1{font-size:46px}
+.phone .filters{gap:20px;padding:0 20px}
+.phone .list{padding:0 20px}
+.phone .cell{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:18px 0}
+.phone .cell .type{font-size:13px}.phone .cell .title{font-size:21px;margin:2px 0 4px}.phone .cell .when{font-size:14px}
+.phone .cell .going{font-size:14px;margin-top:8px}.phone .cell .rec{display:block;font-size:14px;padding-top:12px}.phone .cell .rec{font-weight:600;color:#1d2433;text-decoration:underline;text-underline-offset:3px}
+.cell .join{display:block;font-size:14px;padding-top:12px}
+.phone .foot{margin:0 20px;padding:16px 0 28px;border-top:1px solid #e2dacb;font-size:13px}
+/* desktop */
+.desk .nav{gap:32px;padding:22px 64px}.desk .nav b{font-size:28px}
+.desk .hero{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:64px;align-items:end;padding:56px 64px 60px}
+.desk .hero h1{font-size:88px}
+.desk .bar{display:flex;justify-content:space-between;align-items:baseline;padding:0 64px 8px}
+.desk .filters{gap:28px}
+.desk .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;padding:0 64px 32px}
+.desk .cell{grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px 0}
+.desk .cell .type{font-size:14px}.desk .cell .title{font-size:28px;margin:4px 0 6px}.desk .cell .when{font-size:15px}
+.desk .cell .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-size:15px}
+.desk .cell .rec{display:inline-block;font-size:15px;margin-top:10px}
+.desk .foot{padding:0 64px 40px;font-size:14px}
+</style></head>
+<body>
+
+<p class="cap">Phone · 375 px</p>
+<div class="page phone">
+  <div class="nav"><b>Spindle</b><span aria-label="Menu" style="font-size:22px;padding:10px;margin-right:-10px">&#9776;</span></div>
+  <div class="hero">
+    <h1 class="bc">Hear it before you buy</h1>
+    <p class="mu" style="margin:12px 0 24px">Sellers play their copy for you. Listen first, then decide.</p>
+    <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:end">
+      <div class="sq" style="background:#2f4a3f"></div>
+      <div><p style="font-weight:600">Next: Sat 19 Dec, 16:00</p><p class="mu" style="margin-top:2px">Ziggy Stardust, UK 1972, Porto</p></div>
+    </div>
+  </div>
+  <nav class="filters"><a class="on" href="#">All</a><a href="#">Listening sessions</a><a href="#">Swap nights</a><a href="#">Fairs</a></nav>
+  <p class="illus" style="padding:4px 20px 8px;font-size:13px">Illustrative data</p>
+  <div class="list">
+    <div class="cell"><div class="sq" style="background:#1d2433"></div><div><p class="type">Listening session</p><p class="title">OK Computer, UK 1997</p><p class="when">Sun 20 Dec, 11:00<br>Braga, Rua do Souto 8</p><span class="rec">See the record</span><p class="going">5 going</p><span class="join">See more and join on OnPlan</span></div></div>
+    <div class="cell"><div class="sq" style="background:#b8875a"></div><div><p class="type">Swap night</p><p class="title">Vinyl swap night</p><p class="when">Fri 8 Jan, 21:00<br>Lisboa, Cais do Sodré</p><p class="going">15 going</p><span class="join">See more and join on OnPlan</span></div></div>
+    <div class="cell"><div class="sq" style="background:#6b2f2a"></div><div><p class="type">Listening session</p><p class="title">Kind of Blue, US 1959</p><p class="when">Sat 9 Jan, 17:00<br>Porto, Rua das Flores 12</p><span class="rec">See the record</span><p class="going">3 going</p><span class="join">See more and join on OnPlan</span></div></div>
+  </div>
+  <p class="foot mu">Joining opens once Spindle and OnPlan are connected.</p>
+</div>
+
+<p class="cap" style="margin-top:24px">Desktop · 1280 px</p>
+<div class="page desk">
+  <div class="nav"><b>Spindle</b><span>Browse</span><span>Sell</span><span class="on">Events</span></div>
+  <div class="hero">
+    <div><h1 class="bc">Hear it before you buy</h1><p class="mu" style="font-size:18px;max-width:40ch;margin-top:20px">Sellers play their copy for you. Listen first, then decide.</p></div>
+    <div><div class="sq" style="background:#2f4a3f"></div><p style="font-weight:600;margin-top:14px">Next: Sat 19 Dec, 16:00</p><p class="mu">Ziggy Stardust, UK 1972, Porto</p></div>
+  </div>
+  <div class="bar"><nav class="filters"><a class="on" href="#">All</a><a href="#">Listening sessions</a><a href="#">Swap nights</a><a href="#">Fairs</a></nav><span class="illus" style="font-size:14px">Illustrative data</span></div>
+  <div class="list">
+    <div class="cell"><div class="sq" style="background:#1d2433"></div><div><p class="type">Listening session</p><p class="title">OK Computer, UK 1997</p><p class="when">Sun 20 Dec, 11:00<br>Braga, Rua do Souto 8</p><span class="rec">See the record</span><div class="row"><span class="going">5 going</span><span class="join">See more and join on OnPlan</span></div></div></div>
+    <div class="cell"><div class="sq" style="background:#b8875a"></div><div><p class="type">Swap night</p><p class="title">Vinyl swap night</p><p class="when">Fri 8 Jan, 21:00<br>Lisboa, Cais do Sodré</p><div class="row"><span class="going">15 going</span><span class="join">See more and join on OnPlan</span></div></div></div>
+    <div class="cell"><div class="sq" style="background:#6b2f2a"></div><div><p class="type">Listening session</p><p class="title">Kind of Blue, US 1959</p><p class="when">Sat 9 Jan, 17:00<br>Porto, Rua das Flores 12</p><span class="rec">See the record</span><div class="row"><span class="going">3 going</span><span class="join">See more and join on OnPlan</span></div></div></div>
+    <div class="cell"><div class="sq" style="background:#d9cdb4"></div><div><p class="type">Fair</p><p class="title">Record fair at the market</p><p class="when">Sun 17 Jan, 10:00<br>Porto, Mercado do Bolhão</p><div class="row"><span class="going">40 going</span><span class="join">See more and join on OnPlan</span></div></div></div>
+  </div>
+  <p class="foot mu">Joining opens once Spindle and OnPlan are connected.</p>
+</div>
+
+</body></html>

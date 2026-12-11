@@ -3,6 +3,20 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — Events page: one list with filters, cover beside the description
+
+- **Decision:** the Events page (story 45) follows `docs/design/events-page-approved.html`: a headline, the next event, text filters by type (All, Listening sessions, Swap nights, Fairs), then event cells with the cover on the left and the description on the right (type, title, date and time, place, "[n] going", OnPlan link). One column on phone, two on desktop. An event about a record keeps "See the record", which opens that record's version page. The OnPlan link is underlined grey text; "Joining opens once Spindle and OnPlan are connected." appears once, under the list.
+- **Why:** owner's choice, 11 Dec 2026, after five design rounds in the chat. The two-section layout read as a list of cards; the owner wanted a more minimal, editorial page. "See the record" stays so an event still leads to the pressing on sale.
+- **Consequence:** replaces the Events page layout in `events-approved.html` (option 3, two sections). The event card, empty state and error state there still apply to story 41.
+- **Links:** story 45; `docs/design/events-page-approved.html`; `docs/design/events-approved.html`.
+
+## 2026-12-11 — OnPlan contract: events link to a version, not a listing
+
+- **Decision:** a seller's event ("I will show this pressing here") is created in Spindle and sent to OnPlan (`POST /events`); OnPlan stores it and manages who joins. The event links to a **version**, not a listing: `record.ref` is the version id (UUID). OnPlan reads `GET /api/v1/versions/{id}` on `https://spindle-three.vercel.app`: album, artist, cover, pressing as separate fields (name, label, year, country, format), the version's `url`, and the copies on sale. A sold copy does not cancel the event (no `DELETE` on sale). The Event object adds `participation_mode` and `places_left`. If a `POST /events` times out, Spindle does not resend blindly: it reads `GET /events?record=...` and treats an event with the same `record`, `date` and `start_time` as already created. Demo ids: OK Computer 2012 Reissue `20000000-0000-0000-0000-000000000063`. Covers come from coverartarchive.org (redirects to archive.org).
+- **Why:** owner's choice, agreed with Sofia on 11 Dec 2026. The event exists whether or not one copy sells; buyers choose a pressing, not a single copy. Spindle is where the buyer discovers the event; OnPlan is where they arrange to go with someone.
+- **Consequence:** contract v1 changes (ids, endpoint, open questions 1–7 answered); Sofia updates the document. A version with no copies on sale still has its event, with an empty list of copies. Matching by `record` + `date` + `start_time` can mistake two events of the same version at the same time.
+- **Links:** API contract v1 (11 Dec 2026); stories 40, 41, 42.
+
 ## 2026-12-11 — Phase 5 order: what the buyer sees first
 
 - **Decision:** stories 41 and 45 come before 43 and 40. The `listing_events` table and illustrative events (labelled "Illustrative data") are built with story 41, so 41 and 45 do not wait for story 40. Q9 answered: disconnecting OnPlan cancels all the seller's active events (`docs/assignment-3/prep-proposal.md`).
