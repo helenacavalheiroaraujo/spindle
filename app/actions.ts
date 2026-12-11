@@ -10,7 +10,8 @@ import { currentProfileId } from "@/lib/db/profiles";
 import { saveRanking } from "@/lib/db/preferences";
 import { currentUserId } from "@/lib/db/session";
 import { parsePriorities } from "@/lib/rules/priorities";
-import { getVersionEvents } from "@/lib/db/listingEvents";
+import { getEventsWithRecords, getVersionEvents } from "@/lib/db/listingEvents";
+import { eventsPage, type EventsPage } from "@/lib/rules/eventsPage";
 import { eventCards, type EventCard } from "@/lib/rules/listingEvents";
 
 export type SearchResponse = { albums: AlbumSummary[]; suggestions: AlbumSummary[] };
@@ -77,4 +78,10 @@ export async function homeData(): Promise<HomeData> {
       coverUrl: featured.coverUrl,
     },
   };
+}
+
+// The Events page (story 45): every upcoming event with its record, loaded on its own, so a failure shows
+// the shared error screen with "Try again". type: the filter in the address.
+export async function eventsPageData(type?: string): Promise<EventsPage> {
+  return eventsPage(await getEventsWithRecords(), new Date(), type);
 }

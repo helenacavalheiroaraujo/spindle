@@ -47,7 +47,7 @@ test("desktop: the menu is in the top row above the search; cells Artists, Log i
   desktopOnly(info);
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
-  await expect(row(page).getByRole("link")).toHaveText(["Log in", "Sell for free", ""]); // Home is the logo; the last link is the cart icon (story 20), which has no text
+  await expect(row(page).getByRole("link")).toHaveText(["Events", "Log in", "Sell for free", ""]); // Home is the logo; Events after Artists (story 45); the last link is the cart icon (story 20), which has no text
   await expect(row(page).getByText("Artists")).toBeVisible();
   await expect(row(page).getByText("All genres and formats")).toHaveCount(0); // story 46
   await expect(row(page).getByText("Soon", { exact: true })).toHaveCount(1);
@@ -123,7 +123,7 @@ test("phone: ☰ opens the drawer; items, current page and 'Coming soon'; a link
   await expect(row(page)).toBeHidden();
   await expect(drawer(page)).toHaveCount(0);
   await openMenu(page);
-  await expect(drawer(page).getByRole("link")).toHaveText(["Home", "Sell for free", "Log in", "Cart"]); // story 20: the Cart cell
+  await expect(drawer(page).getByRole("link")).toHaveText(["Home", "Sell for free", "Log in", "Cart", "Events"]); // story 20: the Cart cell; story 45: Events after Artists
   await expect(drawer(page).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   await expect(drawer(page).getByText("Coming soon")).toHaveCount(1);
   await expect(drawer(page).getByText("All genres and formats")).toHaveCount(0); // story 46
@@ -179,7 +179,7 @@ test("keyboard: the focus starts on Close, stays inside the open drawer, and ret
   await expect(drawer(page).getByRole("link", { name: "Home" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Shift+Tab"); // from the first control back to the last link: the focus does not leave
-  await expect(drawer(page).getByRole("button", { name: "More about Artists" })).toBeFocused();
+  await expect(drawer(page).getByRole("button", { name: "More about Events" })).toBeFocused(); // Events is the last item (story 45)
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
   await page.keyboard.press("Enter");
@@ -197,7 +197,7 @@ test("signed in: 'Your account' replaces 'Log in', on the same pages, and opens 
   if (info.project.name === "phone") await openMenu(page);
   const phone = info.project.name === "phone";
   // Desktop: the account is the pill that opens the account menu (story 32), then Sell for free and the cart icon (no text).
-  await expect(items.getByRole("link")).toHaveText(phone ? ["Home", "Sell for free", "Your account", "Cart"] : ["Sell for free", ""]);
+  await expect(items.getByRole("link")).toHaveText(phone ? ["Home", "Sell for free", "Your account", "Cart", "Events"] : ["Events", "Sell for free", ""]);
   await expect(items.getByRole("link", { name: "Log in" })).toHaveCount(0);
   if (phone) await items.getByRole("link", { name: /Your account/ }).click();
   else {

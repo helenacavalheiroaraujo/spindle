@@ -295,6 +295,12 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 41 | Published events not started yet, no limit, soonest first; cancelled and past never show | `lib/rules/listingEvents.ts` | `tests/unit/listingEvents.test.ts`, `tests/e2e/listingEvents.spec.ts` |
 | 41 | Card: type, title, date and time (Lisbon), place, "[n] going"; join off with its line | `lib/rules/listingEvents.ts`, `components/ListingEvents.tsx` | `tests/unit/listingEvents.test.ts`, `tests/e2e/listingEvents.spec.ts` |
 | 41 | Empty state "Nothing coming up yet"; error only in this area, Buy keeps working | `components/ListingEvents.tsx`, `app/actions.ts` | `tests/e2e/listingEvents.spec.ts` |
+| 45 | Every upcoming event, no limit, soonest first; cancelled and past never show; "Next" is the soonest and not repeated | `lib/rules/eventsPage.ts` | `tests/unit/eventsPage.test.ts`, `tests/e2e/events.spec.ts` |
+| 45 | Filters All / Listening sessions / Demonstrations, All chosen first; no filter for a type with no upcoming events | `lib/rules/eventsPage.ts` | `tests/unit/eventsPage.test.ts`, `tests/e2e/events.spec.ts` |
+| 45 | Each cell complete; "See the record" opens the version page; OnPlan link off, its line once under the list | `app/events/EventsList.tsx`, `lib/rules/eventsPage.ts` | `tests/e2e/events.spec.ts` |
+| 45 | "Events" in the menu after Artists opens `/events` | `lib/rules/menuItems.ts` | `tests/unit/menuItems.test.ts`, `tests/e2e/events.spec.ts`, `tests/e2e/menu.spec.ts` |
+| 45 | Empty state; error with the shared `ErrorScreen` and "Try again"; "Illustrative data" | `app/events/EventsList.tsx` | `tests/unit/eventsPage.test.ts` (empty), `tests/e2e/events.spec.ts` (error) |
+| 45 | 375 px (one column) and 1280 px (two columns) | `app/events/EventsList.tsx` | `tests/e2e/events.spec.ts` (phone and desktop projects) |
 | 46 | Desktop menu cells: Artists, Log in (or the initials), Sell for free; no "All genres and formats" | `lib/rules/menuItems.ts` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts` |
 | 46 | Phone drawer has no "All genres and formats" row; Artists keeps "Coming soon" | `lib/rules/menuItems.ts`, `components/MainMenu.tsx` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts` |
 | 47 | Every field with its type, with copies and with `copies: []`; an unknown version gives "not found" | `lib/rules/partnerVersion.ts` | `tests/unit/partnerVersion.test.ts` |
