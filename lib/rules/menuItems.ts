@@ -1,6 +1,5 @@
 // The items of the menu (story 15, story 19): one place, covered by tests/unit/menuItems.test.ts.
-// Sell, Your account (Log in when signed out) and Cart (story 20) work; Artists and All genres and formats are illustrative
-// future features: "Soon", no link. Every item has a chevron whose box says there is nothing there yet (story 19).
+// Sell, Your account (Log in when signed out) and Cart (story 20) work; Artists is an illustrative future feature: "Soon", no link. Every item has a chevron whose box says there is nothing there yet (story 19).
 import { withReturn } from "./login";
 
 export type MenuNote = { title: string; text: string };
@@ -25,21 +24,19 @@ export function menuItems(signedIn: boolean, path: string, query = "", cartCount
       : { label: "Log in", href: withReturn("/login", next), current: under("/login") || under("/signup"), soon: false, note: null, count: 0 },
     { label: "Cart", href: "/cart", current: under("/cart"), soon: false, note: NOTHING_YET, count: cartCount },
     { label: "Artists", href: null, current: false, soon: true, note: COMING_SOON, count: 0 },
-    { label: "All genres and formats", href: null, current: false, soon: true, note: COMING_SOON, count: 0 },
   ];
 }
 
 export type DesktopCell = MenuItem & { cta: boolean; divider: boolean; accountLabel: string | null };
 
-// The desktop menu (story 19), left to right: Artists, All genres and formats, a divider, Log in (the initials when
-// signed in) and Sell for free. Home is the logo. "Log in" is not shown on the log-in and sign-up pages (story 9).
+// The desktop menu (story 19), left to right: Artists, a divider, Log in (the initials when
+// signed in) and Sell for free. Home is the logo. "All genres and formats" was removed (story 46). "Log in" is not shown on the log-in and sign-up pages (story 9).
 export function desktopMenu(signedIn: boolean, path: string, query = "", initials = "", name = ""): DesktopCell[] {
   const all = menuItems(signedIn, path, query);
-  const [, sell, account, , artists, genres] = all; // the cart is the icon at the right of the header (story 20)
+  const [, sell, account, , artists] = all; // the cart is the icon at the right of the header (story 20)
   const onLogin = path === "/login" || path === "/signup";
   const cells: DesktopCell[] = [
     { ...artists, cta: false, divider: false, accountLabel: null },
-    { ...genres, cta: false, divider: false, accountLabel: null },
   ];
   if (signedIn) {
     cells.push({

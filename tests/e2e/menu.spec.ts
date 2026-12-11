@@ -43,15 +43,15 @@ const openMenu = async (page: Page) => {
   }).toPass();
 };
 
-test("desktop: the menu is in the top row above the search; cells Artists, All genres, Log in, Sell for free; no link twice; Artists and All genres are 'Soon'", async ({ page }, info) => {
+test("desktop: the menu is in the top row above the search; cells Artists, Log in, Sell for free (no All genres, story 46); no link twice; Artists is 'Soon'", async ({ page }, info) => {
   desktopOnly(info);
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
   await expect(row(page).getByRole("link")).toHaveText(["Log in", "Sell for free", ""]); // Home is the logo; the last link is the cart icon (story 20), which has no text
   await expect(row(page).getByText("Artists")).toBeVisible();
-  await expect(row(page).getByText("All genres and formats")).toBeVisible();
-  await expect(row(page).getByText("Soon", { exact: true })).toHaveCount(2);
-  await expect(row(page).getByRole("link", { name: /Artists|All genres/ })).toHaveCount(0); // not tappable
+  await expect(row(page).getByText("All genres and formats")).toHaveCount(0); // story 46
+  await expect(row(page).getByText("Soon", { exact: true })).toHaveCount(1);
+  await expect(row(page).getByRole("link", { name: /Artists/ })).toHaveCount(0); // not tappable
   await expect(page.getByRole("link", { name: "Sell for free", exact: true })).toHaveCount(1); // not repeated anywhere
   await expect(page.getByRole("link", { name: "Log in", exact: true })).toHaveCount(1);
   const search = await page.getByRole("searchbox", { name: "Album or artist" }).boundingBox();
@@ -125,8 +125,9 @@ test("phone: ☰ opens the drawer; items, current page and 'Coming soon'; a link
   await openMenu(page);
   await expect(drawer(page).getByRole("link")).toHaveText(["Home", "Sell for free", "Log in", "Cart"]); // story 20: the Cart cell
   await expect(drawer(page).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
-  await expect(drawer(page).getByText("Coming soon")).toHaveCount(2);
-  await expect(drawer(page).getByRole("link", { name: /Artists|All genres/ })).toHaveCount(0);
+  await expect(drawer(page).getByText("Coming soon")).toHaveCount(1);
+  await expect(drawer(page).getByText("All genres and formats")).toHaveCount(0); // story 46
+  await expect(drawer(page).getByRole("link", { name: /Artists/ })).toHaveCount(0);
   const tap = await drawer(page).getByRole("link", { name: "Sell for free" }).boundingBox();
   expect(tap!.height).toBeGreaterThanOrEqual(44); // large enough to tap
   await screenshot(page, 15, "menu-open");
@@ -178,7 +179,7 @@ test("keyboard: the focus starts on Close, stays inside the open drawer, and ret
   await expect(drawer(page).getByRole("link", { name: "Home" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Shift+Tab"); // from the first control back to the last link: the focus does not leave
-  await expect(drawer(page).getByRole("button", { name: "More about All genres and formats" })).toBeFocused();
+  await expect(drawer(page).getByRole("button", { name: "More about Artists" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
   await page.keyboard.press("Enter");
