@@ -10,7 +10,7 @@ Updated [YYYY-MM-DD] after [story N / "on request"] · Deadline 15 Nov 2026 · *
 
 ## Summary
 - **Stories:** [N] of [N] MVP stories built ([N] with gaps), [N] in progress, [N] not started
-- **Tests:** unit [passed]/[total] · end-to-end [passed]/[total] ([N] skipped) — [all pass / N failing]
+- **Tests:** unit [passed]/[total] (this run) · end-to-end, this story's area: [passed]/[total] ([spec files]) · last full end-to-end run ([date]): [passed] passed, [N] failed, [N] skipped — [all pass / N failing]
 - **Demo:** [happy path runs end to end / breaks at: …]
 - **Next:** [story N · what must happen before it starts]
 - **Risk:** [days left vs stories left; what would be cut first]

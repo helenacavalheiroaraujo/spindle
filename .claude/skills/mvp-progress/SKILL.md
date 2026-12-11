@@ -10,7 +10,7 @@ Give the user an honest overview of what is done and what is left for the MVP, f
 ## Fixed rules
 
 1. **One source.** `docs/PROGRESS.md` is the record (kept in git). The progress page is a view of the same content, built in the same run. Never show a figure on the page that is not in the file.
-2. **Evidence only.** Story status comes from the script below; test numbers from the test runs of *this* run. If a test run could not happen, write "Not run" and why. Never guess a count.
+2. **Evidence only.** Story status comes from the script below; unit test numbers from *this* run; end-to-end numbers from runs seen in this session (the story's area tests) or the last full run, always with its date. If a test run could not happen, write "Not run" and why. Never guess a count.
 3. **Writes only `docs/PROGRESS.md` and the page.** Never edit SPEC.md, `specs/`, DECISIONS.md or `findings.json` from this skill. Commit only with the user's yes, together with the story.
 4. **English in the repo and on the page.** The chat summary to the user follows their language rules (CLAUDE.local.md).
 
@@ -23,7 +23,7 @@ Give the user an honest overview of what is done and what is left for the MVP, f
    - *In progress* — some rows have no test yet, or say "Written with story N"
    - *Built with gaps* — every row has a test or says "Not tested automatically"
    - *Built* — every row has an automated test
-2. **Run the tests:** `npm test` (Vitest) and `npm run test:e2e` (Playwright, phone and desktop; run it in the background, it takes ~30 s). Record passed / failed / skipped for each. Any failure is the first line of the report.
+2. **Run the tests:** `npm test` (Vitest) only. Do **not** run the full end-to-end suite here: it takes many minutes and CLAUDE.md runs it once before each push. For end-to-end, report (a) the area tests run for this story in this session, with their counts, and (b) the last full run, with its date and counts (from the previous `docs/PROGRESS.md` or a run in this session). Any failure is the first line of the report.
 2b. **Outside the MVP section:** for every story with scope `outside_mvp` or `specified_not_scheduled`, give: number, title (or "No title in the repo" when `title` is empty), whether a spec file exists, status, and where it is mentioned (`mentioned_in`). Do not invent titles or content for stories without a spec file; say "No story file yet". For `specified_not_scheduled`, add one line: it needs a place in the build order (the user decides).
 3. **Judge what the numbers cannot see**, reading SPEC.md's build order:
    - Partial parts of a phase written in brackets (e.g. "2 (save to account)", "7 step 3", "9 (reviews)"): say whether that part is done, from the Traceability rows.
@@ -38,5 +38,6 @@ Give the user an honest overview of what is done and what is left for the MVP, f
 6. **Tell the user** in chat: 3–5 short lines (stories built / left, tests, demo readiness, the top missing brief items, next step, risk) plus the page link. Then propose the commit; wait for their yes.
 
 ## History
+- 2026-12-11 · step 2 and rule 2: the full end-to-end suite no longer runs in this skill; it reports the story's area tests and the last full run with its date · the full suite took many minutes at every story's end and blocked the work; CLAUDE.md already runs it once before each push
 - 2026-12-11 · `references/brief-checklist.md` rewritten for the Assignment 3 brief ("The Merger", Integration path); step 3 (demo readiness) and step 3b updated to match · the old checklist was Assignment 2's, past its deadline (23 Nov)
 - 2026-12-11 · `scripts/progress.py`: deadline moved from 23 Nov 2026 to 18 Dec 2026 · Assignment 2 is past its deadline; Assignment 3 has its presentation and live demo on 18 Dec (report on 23 Dec)
