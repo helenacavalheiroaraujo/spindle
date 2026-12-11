@@ -1,30 +1,31 @@
 "use client";
 import { useEffect, useState } from "react";
-import { listingEventCards } from "@/app/actions";
+import { versionEventCards } from "@/app/actions";
 import type { EventCard } from "@/lib/rules/listingEvents";
 import { ErrorScreen } from "./ErrorScreen";
 import { LoadingMask } from "./LoadingMask";
 
-// Story 41 · "Hear it before you buy" on the listing page. Loaded on its own, with its own loading mask
+// Stories 41 and 48 · "Hear it before you buy": the events of a pressing, on its version page and on
+// each of its listing pages (the same events, in the same order). Loaded on its own, with its own loading mask
 // and error screen (SPEC · Shared rules), so a failure only affects this area and Buy keeps working.
 // Card and empty state: docs/design/events-approved.html (approved 11 Dec 2026).
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; cards: EventCard[] };
 
-export function ListingEvents({ listingId, className = "" }: { listingId: string; className?: string }) {
+export function ListingEvents({ versionId, className = "" }: { versionId: string; className?: string }) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let current = true;
     setState({ kind: "loading" });
-    listingEventCards(listingId)
+    versionEventCards(versionId)
       .then((cards) => current && setState({ kind: "ready", cards }))
       .catch(() => current && setState({ kind: "error" }));
     return () => {
       current = false;
     };
-  }, [listingId, attempt]);
+  }, [versionId, attempt]);
 
   return (
     <section aria-labelledby="hear-it" className={className}>

@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { screenshot } from "./screenshot";
 
 const YELLOW_36 = "40000000-0000-0000-0000-000000000006"; // 2 upcoming, 1 past and 1 cancelled event in the seed
-const GREEN_32 = "40000000-0000-0000-0000-000000000005"; // no events
+const GREEN_24_1990 = "40000000-0000-0000-0000-000000000001"; // 1990 Reissue: its version has no events (story 48: events belong to the version)
 const area = (page: Page) => page.getByRole("region", { name: "Hear it before you buy" });
 const cards = (page: Page) => area(page).getByRole("list", { name: "Upcoming events" }).getByRole("listitem");
 
@@ -30,7 +30,7 @@ test("upcoming events only, soonest first, each card complete, join off with its
 });
 
 test("a listing with no upcoming events shows 'Nothing coming up yet'", async ({ page }) => {
-  await page.goto(`/listings/${GREEN_32}`);
+  await page.goto(`/listings/${GREEN_24_1990}`);
   await expect(area(page).getByRole("heading", { name: "Nothing coming up yet" })).toBeVisible();
   await expect(area(page)).toContainText("Sellers announce listening sessions and demonstrations on OnPlan. They'll show up here.");
   await expect(area(page).getByRole("list", { name: "Upcoming events" })).toHaveCount(0);
@@ -45,7 +45,7 @@ test("if the events fail, only this area shows the error; Buy still works; Try a
     if (fail && r.method() === "POST" && r.headers()["next-action"]) return route.abort();
     return route.continue();
   });
-  await page.goto(`/listings/${GREEN_32}`);
+  await page.goto(`/listings/${GREEN_24_1990}`);
   const alert = area(page).getByRole("alert").filter({ hasText: "We couldn't load the events" });
   await expect(alert).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is it really this one?");

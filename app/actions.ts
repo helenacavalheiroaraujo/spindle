@@ -10,7 +10,7 @@ import { currentProfileId } from "@/lib/db/profiles";
 import { saveRanking } from "@/lib/db/preferences";
 import { currentUserId } from "@/lib/db/session";
 import { parsePriorities } from "@/lib/rules/priorities";
-import { getListingEvents } from "@/lib/db/listingEvents";
+import { getVersionEvents } from "@/lib/db/listingEvents";
 import { eventCards, type EventCard } from "@/lib/rules/listingEvents";
 
 export type SearchResponse = { albums: AlbumSummary[]; suggestions: AlbumSummary[] };
@@ -38,10 +38,10 @@ export async function versionListings(
   return { listings: data?.listings ?? [], viewerId, record };
 }
 
-// "Hear it before you buy" on the listing page (story 41): loaded on its own, so a failure only
-// affects that area and Buy keeps working.
-export async function listingEventCards(listingId: string): Promise<EventCard[]> {
-  return eventCards(await getListingEvents(listingId), new Date());
+// "Hear it before you buy" on the version page and the listing page (stories 41 and 48): the events
+// of the pressing, loaded on their own, so a failure only affects that area and Buy keeps working.
+export async function versionEventCards(versionId: string): Promise<EventCard[]> {
+  return eventCards(await getVersionEvents(versionId), new Date());
 }
 
 // "See recommendation" (story 2 · phase 2): a signed-in buyer's ranking is saved, replacing any saved one

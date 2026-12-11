@@ -17,7 +17,7 @@
 | 2 · Purchase | `user_preferences` (story 2), `orders` (story 7); story 9 adds no table, the app fills `profiles.user_id` at sign-up | 9, 7, 2 | `0002_orders.sql` (story 7), `0004_preferences.sql` (story 2) |
 | 3 · Seller | no new tables: a price limit on `listings`, the `listing-photos` bucket in Storage and `create_listing(...)` | 8 | `0003_sell.sql` |
 | 4 · If time allows | `reviews` (story 18); `albums.genre` (story 12, with Classical added in story 24); `cart_items` (story 20); `addresses` (bug 9); `order_messages` (bug 8); no new table for story 39: a `cancelled` status and `cancel_order(...)` | 18, 12, 20, 24, 39 | `0007_reviews.sql` (story 18), `0006_genres.sql` (story 12), `0012_classical_genre.sql` (story 24), `0009_cart.sql` (story 20), `0010_addresses.sql` (bug 9), `0011_order_messages.sql` (bug 8), `0013_cancel_order.sql` (story 39) |
-| 5 · OnPlan integration | `listing_events` (story 41; created and cancelled from story 40) | 41 | `0014_listing_events.sql` |
+| 5 · OnPlan integration | `listing_events` (story 41; created and cancelled from story 40); `listing_events.version_id` (story 48) | 41, 48 | `0014_listing_events.sql`, `0015_event_version.sql` (story 48) |
 
 ## Diagram (phase 1)
 
@@ -226,7 +226,8 @@ No new tables. Story 8 writes to `listings`, `check_results` and `profiles` (cit
 | Column | Type | Notes |
 |---|---|---|
 | `id` | uuid, primary key | |
-| `listing_id` | → `listings` | the copy the event is about |
+| `listing_id` | → `listings` | the listing the event was created from |
+| `version_id` | → `versions` | the pressing the event is about: the listing's actual version (added in `0015_event_version.sql`, story 48) |
 | `kind` | `demonstration` / `listening_session` | |
 | `title` | text | not empty, at most 80 characters |
 | `starts_at` | timestamp | shown in Lisbon time |
@@ -237,4 +238,4 @@ No new tables. Story 8 writes to `listings`, `check_results` and `profiles` (cit
 | `status` | `published` / `cancelled` | no draft (Q3) |
 | `created_at`, `cancelled_at` | timestamp | `cancelled_at` is set exactly when the status is `cancelled` |
 
-Story 41 reads the published events that have not started, soonest first. Creating and cancelling them is story 40.
+The version page and every listing page of that version read the published events of the version that have not started, soonest first (story 48; story 41 read them by listing). Creating and cancelling them is story 40.

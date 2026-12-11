@@ -1,16 +1,32 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getVersionPageData, type VersionDetails } from "@/lib/db/recommendation";
-import { formatPriorities, parsePriorities, PRIORITIES, type Priority } from "@/lib/rules/priorities";
-import { fillReason, formatPrice, type PriceFacts } from "@/lib/rules/recommendation";
+import {
+  getVersionPageData,
+  type VersionDetails,
+} from "@/lib/db/recommendation";
+import {
+  formatPriorities,
+  parsePriorities,
+  PRIORITIES,
+  type Priority,
+} from "@/lib/rules/priorities";
+import {
+  fillReason,
+  formatPrice,
+  type PriceFacts,
+} from "@/lib/rules/recommendation";
 import { fitOf } from "@/lib/rules/compare";
 import { Header } from "@/components/Header";
 import { ListingsBeside } from "@/components/ListingsBeside";
+import { ListingEvents } from "@/components/ListingEvents";
 import { GlossaryText } from "@/app/albums/[albumId]/recommendation/GlossaryText";
 
-const LABEL = Object.fromEntries(PRIORITIES.map((p) => [p.id, p.label])) as Record<Priority, string>;
+const LABEL = Object.fromEntries(
+  PRIORITIES.map((p) => [p.id, p.label]),
+) as Record<Priority, string>;
 
-const lowestOf = (v: VersionDetails) => (v.activePrices.length ? Math.min(...v.activePrices) : null);
+const lowestOf = (v: VersionDetails) =>
+  v.activePrices.length ? Math.min(...v.activePrices) : null;
 const priceFacts = (v: VersionDetails): PriceFacts => ({
   lowestPrice: lowestOf(v),
   typicalMin: v.typicalMin,
@@ -35,46 +51,74 @@ export default async function VersionPage({
   const { album, versions, glossary } = data;
   const version = versions.find((v) => v.id === versionId)!;
 
-  const ranking = parsePriorities(Array.isArray(priorities) ? priorities[0] : priorities);
+  const ranking = parsePriorities(
+    Array.isArray(priorities) ? priorities[0] : priorities,
+  );
   const hasPriorities = ranking.length > 0;
-  const listingsQuery = hasPriorities ? `?priorities=${formatPriorities(ranking)}` : "";
+  const listingsQuery = hasPriorities
+    ? `?priorities=${formatPriorities(ranking)}`
+    : "";
 
   const lowest = lowestOf(version);
   const count = version.activePrices.length;
-  const firstPressing = [...versions].sort((a, b) => a.releaseYear - b.releaseYear)[0];
+  const firstPressing = [...versions].sort(
+    (a, b) => a.releaseYear - b.releaseYear,
+  )[0];
   const { matches, misses } = fitOf(ranking, version, versions);
   const reasons = ranking
     .map((p, i) => {
       const sentence = version.reasons[p];
-      const text = sentence ? fillReason(sentence, { own: priceFacts(version), firstPressing: priceFacts(firstPressing) }) : null;
+      const text = sentence
+        ? fillReason(sentence, {
+            own: priceFacts(version),
+            firstPressing: priceFacts(firstPressing),
+          })
+        : null;
       return text ? { key: p, rank: i + 1, text } : null;
     })
-    .filter((r): r is { key: Priority; rank: number; text: string } => r !== null);
+    .filter(
+      (r): r is { key: Priority; rank: number; text: string } => r !== null,
+    );
 
   return (
     <main className="px-4 pb-16 page-main">
       <Header />
-      <div className="mt-4 lg:grid lg:grid-cols-[1fr_400px] lg:items-start lg:gap-8">
-        <div className="space-y-4">
+      <div className="mt-4 lg:grid lg:grid-cols-[1fr_400px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-4">
+        <div className="space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <section className="rounded-2xl border border-[#d9ccb2] bg-[#ece3d1] p-5">
             <p className="text-sm text-navy/70">{album.title} · version</p>
             <h1 className="font-heading text-4xl leading-none lg:text-6xl">
               <GlossaryText text={version.name} terms={glossary} />
             </h1>
             <p className="mt-2 text-sm text-navy/70">
-              {version.releaseYear} · {version.country} · {version.label} · {version.format}
-              {count > 0 && ` · ${count} ${count === 1 ? "listing" : "listings"}`}
+              {version.releaseYear} · {version.country} · {version.label} ·{" "}
+              {version.format}
+              {count > 0 &&
+                ` · ${count} ${count === 1 ? "listing" : "listings"}`}
             </p>
-            {lowest !== null && <p className="mt-3 text-[22px] font-medium">From {formatPrice(lowest)}</p>}
+            {lowest !== null && (
+              <p className="mt-3 text-[22px] font-medium">
+                From {formatPrice(lowest)}
+              </p>
+            )}
             {hasPriorities ? (
-              <ul aria-label="Fit with your priorities" className="mt-3 flex flex-wrap gap-2">
+              <ul
+                aria-label="Fit with your priorities"
+                className="mt-3 flex flex-wrap gap-2"
+              >
                 {matches.map((p) => (
-                  <li key={p} className="rounded-full border border-navy/30 bg-white/60 px-3.5 py-1 text-[13px] font-medium">
+                  <li
+                    key={p}
+                    className="rounded-full border border-navy/30 bg-white/60 px-3.5 py-1 text-[13px] font-medium"
+                  >
                     Matches: {LABEL[p].toLowerCase()}
                   </li>
                 ))}
                 {misses.map((p) => (
-                  <li key={p} className="rounded-full border-[1.5px] border-navy px-3.5 py-1 text-[13px] font-medium">
+                  <li
+                    key={p}
+                    className="rounded-full border-[1.5px] border-navy px-3.5 py-1 text-[13px] font-medium"
+                  >
                     Not a match: {LABEL[p].toLowerCase()}
                   </li>
                 ))}
@@ -92,8 +136,13 @@ export default async function VersionPage({
 
           {hasPriorities && (
             <section className="rounded-2xl border border-line bg-[#faf7f1] p-4">
-              <h2 className="font-heading text-[22px] leading-tight">How it fits your priorities</h2>
-              <ul aria-label="How it fits your priorities" className="mt-2 list-disc space-y-2 pl-5">
+              <h2 className="font-heading text-[22px] leading-tight">
+                How it fits your priorities
+              </h2>
+              <ul
+                aria-label="How it fits your priorities"
+                className="mt-2 list-disc space-y-2 pl-5"
+              >
                 {reasons.map((r) => (
                   <li key={r.key}>
                     <strong>
@@ -104,7 +153,8 @@ export default async function VersionPage({
                 ))}
               </ul>
               <p className="mt-3 text-[13px] text-navy/70">
-                Based on {version.ratingCount} collector ratings · Illustrative data
+                Based on {version.ratingCount} collector ratings · Illustrative
+                data
               </p>
             </section>
           )}
@@ -117,37 +167,54 @@ export default async function VersionPage({
               </summary>
               <ol className="px-4 pb-4">
                 {version.tracks.map((t) => (
-                  <li key={t.position} className="flex items-center gap-3 border-t border-line py-2 text-sm">
+                  <li
+                    key={t.position}
+                    className="flex items-center gap-3 border-t border-line py-2 text-sm"
+                  >
                     <span className="w-8 text-navy/60">{t.position}</span>
                     <span className="flex-1">{t.title}</span>
-                    {t.isExtra && <span className="rounded-full bg-brown px-2 py-0.5 text-xs text-cream">Bonus</span>}
+                    {t.isExtra && (
+                      <span className="rounded-full bg-brown px-2 py-0.5 text-xs text-cream">
+                        Bonus
+                      </span>
+                    )}
                   </li>
                 ))}
               </ol>
             </details>
           )}
-
-          {count > 0 && (
-            <div className="lg:hidden">
-              <Link
-                href={`/versions/${version.id}/listings${listingsQuery}`}
-                className="flex min-h-14 items-center justify-center rounded-full bg-navy px-6 text-lg font-semibold text-cream"
-              >
-                See verified listings
-              </Link>
-              <p className="mt-2 text-center text-xs text-navy/70">
-                {count} verified {count === 1 ? "listing" : "listings"} · from {formatPrice(lowest!)}
-              </p>
-            </div>
-          )}
         </div>
 
-        {/* Desktop: the listings sit beside the version (story 4 · Scope). */}
-        <ListingsBeside
+        {/* Story 48 · Option B: just before the listings. Phone: after the track list, before "See verified
+            listings". Desktop: the right column, above the listings. The same with and without priorities. */}
+        <ListingEvents
           versionId={version.id}
-          ranking={ranking}
-          typicalRange={{ min: version.typicalMin, max: version.typicalMax }}
+          className="mt-4 lg:col-start-2 lg:row-start-1 lg:mt-0"
         />
+
+        {count > 0 && (
+          <div className="mt-4 lg:hidden">
+            <Link
+              href={`/versions/${version.id}/listings${listingsQuery}`}
+              className="flex min-h-14 items-center justify-center rounded-full bg-navy px-6 text-lg font-semibold text-cream"
+            >
+              See verified listings
+            </Link>
+            <p className="mt-2 text-center text-xs text-navy/70">
+              {count} verified {count === 1 ? "listing" : "listings"} · from{" "}
+              {formatPrice(lowest!)}
+            </p>
+          </div>
+        )}
+
+        {/* Desktop: the listings sit beside the version (story 4 · Scope). */}
+        <div className="lg:col-start-2 lg:row-start-2">
+          <ListingsBeside
+            versionId={version.id}
+            ranking={ranking}
+            typicalRange={{ min: version.typicalMin, max: version.typicalMax }}
+          />
+        </div>
       </div>
     </main>
   );

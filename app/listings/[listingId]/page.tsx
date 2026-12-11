@@ -107,8 +107,9 @@ export default async function ListingCheckPage({
         </ul>
       </section>
 
-      {/* Story 41: after the Checklist; before the photos on phone, before price and Buy on desktop (option B). */}
-      <ListingEvents listingId={l.id} className="mt-6 lg:col-start-2" />
+      {/* Story 41: after the Checklist; before the photos on phone, before price and Buy on desktop (option B).
+          Story 48: the events of the listing's actual version. */}
+      <ListingEvents versionId={l.actualVersionId} className="mt-6 lg:col-start-2" />
 
       <div className="lg:col-start-1 lg:row-span-4 lg:row-start-1">
       <section aria-labelledby="photos" className="mt-6 lg:mt-4">

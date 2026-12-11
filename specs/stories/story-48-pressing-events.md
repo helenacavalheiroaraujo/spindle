@@ -8,7 +8,7 @@
 - Events link to a version (DECISIONS 2026-12-11). Migration 0015 adds `version_id` to `listing_events`, filled from each event's listing's actual version; `listing_id` stays as the listing the event was created from.
 - Listing page: the "Hear it before you buy" area (story 41) shows the events of the listing's actual version, not of the listing.
 - Version page (`/versions/{id}`): the same area, same card, empty state and error.
-- Seed: the illustrative events belong to OK Computer 2012 Reissue (`…063`).
+- Seed: the illustrative events keep their listings, each linked to that listing's actual version: four on Ziggy Stardust 2012 Remaster (`…003`), one on OK Computer 2012 Reissue (`…063`).
 
 ## Use cases
 1. **A version with an upcoming event** → the card on the version page and on every listing on sale of that version
