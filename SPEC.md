@@ -296,3 +296,8 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 41 | Empty state "Nothing coming up yet"; error only in this area, Buy keeps working | `components/ListingEvents.tsx`, `app/actions.ts` | `tests/e2e/listingEvents.spec.ts` |
 | 46 | Desktop menu cells: Artists, Log in (or the initials), Sell for free; no "All genres and formats" | `lib/rules/menuItems.ts` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts` |
 | 46 | Phone drawer has no "All genres and formats" row; Artists keeps "Coming soon" | `lib/rules/menuItems.ts`, `components/MainMenu.tsx` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts` |
+| 47 | Every field with its type, with copies and with `copies: []`; an unknown version gives "not found" | `lib/rules/partnerVersion.ts` | `tests/unit/partnerVersion.test.ts` |
+| 47 | `url` is always the permanent version address | `lib/rules/partnerVersion.ts` | `tests/unit/partnerVersion.test.ts` |
+| 47 | `copies` are only the active listings of this version, as on the version page; sold, removed, red and claimed-only never appear | `lib/rules/partnerVersion.ts`, `lib/rules/activeListings.ts` | `tests/unit/partnerVersion.test.ts` |
+| 47 | `copies` cheapest first, the version page's order | `lib/rules/partnerVersion.ts`, `lib/rules/listingOrder.ts` | `tests/unit/partnerVersion.test.ts` |
+| 47 | Each copy uses the story 42 rule; no traffic light, check results or claimed version anywhere | `lib/rules/partnerVersion.ts`, `lib/rules/partnerListing.ts` | `tests/unit/partnerVersion.test.ts` |
