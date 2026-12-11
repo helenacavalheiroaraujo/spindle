@@ -78,6 +78,7 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 42 · A listing others can read | [`specs/stories/story-42-partner-listing.md`](specs/stories/story-42-partner-listing.md) |
 | Story 41 · Hear it before you buy | [`specs/stories/story-41-hear-before-you-buy.md`](specs/stories/story-41-hear-before-you-buy.md) |
 | Story 46 · No "All genres and formats" in the menu | [`specs/stories/story-46-remove-genres-menu-item.md`](specs/stories/story-46-remove-genres-menu-item.md) |
+| Story 45 · Vinyl events in one place | [`specs/stories/story-45-events-page.md`](specs/stories/story-45-events-page.md) |
 
 ---
 
