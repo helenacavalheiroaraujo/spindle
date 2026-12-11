@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 // Every critical flow runs on a phone (375 px) and on desktop (1280 px) — CLAUDE.md.
 export default defineConfig({
   testDir: "tests/e2e",
+  // Puts the seed's listings back to their seed status before every run (DECISIONS 2026-12-11).
+  globalSetup: "./tests/e2e/globalSetup.ts",
   use: { baseURL: "http://localhost:3000" },
   // One worker: the specs share one Supabase database, so running them in parallel makes them fail at random.
   workers: 1,

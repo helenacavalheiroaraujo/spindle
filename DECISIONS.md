@@ -3,6 +3,13 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — End-to-end tests start from the seed's listings
+
+- **Decision:** before every end-to-end run, a setup step puts every seed listing (ids `40000000-…`) back to its status in `supabase/seed.sql`, and sets any order on those listings that is not cancelled to `cancelled`. It only updates rows: nothing is deleted, and listings created by tests or by hand are left as they are.
+- **Why:** owner's choice, 11 Dec 2026. Purchases made by hand on 30 Nov and 7 Dec sold listings 001, 005 and 018, and 17 of the 24 tests in `listings.spec.ts` failed because they count the seed's listings. Rewriting the specs to create their own data would take 1–2 days before the 18 Dec demo.
+- **Consequence:** an order placed on a seed listing (by hand or in a demo rehearsal) shows as "Cancelled" after the next end-to-end run. The run writes to the shared Supabase database.
+- **Links:** `tests/e2e/globalSetup.ts`; `playwright.config.ts`; DECISIONS 2026-12-11 (tests by level).
+
 ## 2026-12-11 — Tests by level: which tests run when
 
 - **Decision:** a story with no screen runs only its unit tests. A story with a screen runs its unit tests and only the end-to-end tests of the area it changes (at 375 and 1280 px). The full end-to-end suite runs once before each push, in the background, without blocking work. `/mvp-progress` reports the result of the last full run and does not run the suite again.
