@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-11 — The demo runs signed out until "Buy"
+- **Decision:** the live demo starts signed out and logs in only at "Continue to checkout" (`docs/demo-script.md`, step 7), then goes straight to checkout.
+- **Why:** owner's choice, 11 Dec 2026. The version page is never shown signed in, so the missing fit block for a signed-in buyer (story 49) never appears and the script needs no extra line.
+- **Links:** story 49; `docs/demo-script.md`.
+
 ## 2026-12-11 — Events sit just before the listings on the version page
 - **Decision:** on the version page, "Hear it before you buy" sits just before the listings: right column above the listings on desktop; after the track list and before the listings on phone. The same with and without priorities (story 49).
 - **Why:** owner's choice, 11 Dec 2026. The same logic as the listing page (story 41): the buyer meets the events just before choosing a copy, and both pages behave alike.

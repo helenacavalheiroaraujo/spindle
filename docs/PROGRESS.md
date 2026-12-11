@@ -134,7 +134,6 @@ Not counted in the figures above.
 ## Before the next story can start
 - End-to-end: the fixed-header test (bug 38, phone) failed once and passed 3 of 3 alone; watch it in the next full run (before the push)
 - Story 48: nothing blocks it. Open challenge: on phone, the events sit after the track list (accepted: the demo runs on desktop)
-- Demo: with a signed-in buyer, the version page opens without fit (story 49, Q-a); decide whether the demo runs signed in, and the line to say there
 - Before parallel agents and the API phase: decide authentication between the systems and the API errors
 - Stories 43 and 40: no story files and no approved designs yet (drafts in `docs/assignment-3/prep-proposal.md`)
 - Open questions: Q10 (shops), the fields of `POST /events` (type, end time), a 60-second cache, one or two repositories (Sofia's OK; ask the teacher)
