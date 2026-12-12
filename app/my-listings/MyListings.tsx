@@ -24,6 +24,9 @@ export function MyListings({ onSale, sold, messages }: { onSale: MyListing[]; so
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("on_sale");
   const [openId, setOpenId] = useState<string | null>(null);
+  // Kept here, not in the panel: when the open listing is sold it leaves the On sale list, so its panel moves under
+  // the list and starts again; this keeps "This record was just sold" on it.
+  const [justSold, setJustSold] = useState<string | null>(null);
   const [removed, setRemoved] = useState<string | null>(null); // listing id while the Undo toast shows
   const [undoFailed, setUndoFailed] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -55,6 +58,8 @@ export function MyListings({ onSale, sold, messages }: { onSale: MyListing[]; so
         key={l.id}
         listing={l}
         onClose={() => setOpenId(null)}
+        justSold={justSold === l.id}
+        onSold={() => (setJustSold(l.id), router.refresh())}
         onChanged={() => router.refresh()}
         onRemoved={() => (setOpenId(null), setRemoved(l.id), router.refresh())}
       />
@@ -190,11 +195,15 @@ function Row({ listing: l, chevron = false }: { listing: MyListing; chevron?: bo
 function Sheet({
   listing: l,
   onClose,
+  justSold,
+  onSold,
   onChanged,
   onRemoved,
 }: {
   listing: MyListing;
   onClose: () => void;
+  justSold: boolean;
+  onSold: () => void;
   onChanged: () => void;
   onRemoved: () => void;
 }) {
@@ -246,7 +255,8 @@ function Sheet({
       setResult(r);
       setRetry(() => (r === "failed" ? save : null));
       if (r === "ok") setPhotos({});
-      if (r === "ok" || r === "sold") onChanged();
+      if (r === "ok") onChanged();
+      else if (r === "sold") onSold();
     });
   }
   function confirmRemove() {
@@ -256,7 +266,7 @@ function Sheet({
       setResult(r);
       setRetry(() => (r === "failed" ? confirmRemove : null));
       if (r === "ok") onRemoved();
-      else if (r === "sold") onChanged();
+      else if (r === "sold") onSold();
     });
   }
 
@@ -288,7 +298,7 @@ function Sheet({
               onRetry={() => (setResult(null), retry())}
             />
           </div>
-        ) : result === "sold" ? (
+        ) : result === "sold" || justSold ? (
           <p role="alert" className="mt-4 rounded-2xl border border-red-700 bg-white/70 p-4 font-semibold text-red-800">
             {JUST_SOLD_MESSAGE}
           </p>
