@@ -6,10 +6,10 @@ import type { EventCell, EventsPage } from "@/lib/rules/eventsPage";
 import { ErrorScreen } from "@/components/ErrorScreen";
 import { LoadingMask } from "@/components/LoadingMask";
 
-// Story 45 · The Events page below the header: headline, filters by type, the next event as a wide card,
-// then one cell per event (DECISIONS 2026-12-12, option B; docs/design/events-page-option-b.html).
+// Story 45 · The Events page below the header: headline, filters by type, then every upcoming event in one
+// date-led list, soonest first; the soonest row is "Next" (DECISIONS 2026-12-12; docs/design/events-page-agenda.html).
 // Loaded on its own, with the shared loading mask and error screen (SPEC · Shared rules).
-// Phone: one column. Desktop: the cells in two columns.
+// One column on phone and desktop.
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; page: EventsPage };
 
@@ -20,31 +20,41 @@ function Cover({ src, className }: { src: string; className: string }) {
   return <img src={src} alt="" className={`aspect-square rounded-md bg-sand object-cover ${className}`} />;
 }
 
-function Cell({ c }: { c: EventCell }) {
+function Row({ c, isNext }: { c: EventCell; isNext: boolean }) {
+  // One row of the date-led list: the date on the left, then the cover and the event (docs/design/events-page-agenda.html).
+  // The soonest row has the sand background and "Next" under its date.
   return (
-    <li className="grid grid-cols-[92px_minmax(0,1fr)] gap-3.5 border-t border-line py-5 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-6 lg:py-7">
+    <li
+      className={`grid grid-cols-[52px_72px_minmax(0,1fr)] items-start gap-3 p-3 lg:grid-cols-[72px_120px_minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:p-4 ${
+        isNext ? "rounded-2xl border border-[#d9ccb2] bg-[#ece3d1]" : "border-b border-line"
+      }`}
+    >
+      <time dateTime={c.startsAt} className="row-span-2 flex flex-col lg:row-span-1 items-center self-stretch justify-center border-r border-[#d9ccb2] pr-2.5 lg:pr-4">
+        <span className="font-heading text-[34px] leading-none lg:text-[44px]">{c.day}</span>
+        <span className="text-sm text-navy/70">{c.month}</span>
+        {isNext && <span className="mt-1.5 text-[13px] font-semibold">Next</span>}
+      </time>
       <Cover src={c.coverUrl} className="w-full" />
       <div className="min-w-0">
         <p className="text-sm font-semibold text-navy/70">{c.kind}</p>
-        <h2 className="mt-0.5 mb-1 font-heading text-[21px] leading-tight lg:text-[28px]">{c.title}</h2>
-        <p className="grid text-sm text-navy/80 lg:text-[15px]">
-          <time dateTime={c.startsAt}>{c.when}</time>
-          <span>{c.place}</span>
+        <h2 className="mt-0.5 mb-1 font-heading text-[22px] leading-tight lg:text-[28px]">{c.title}</h2>
+        <p className="text-sm text-navy/80 lg:text-[15px]">
+          {c.dayTime} · {c.place}
         </p>
-        <Link href={c.recordHref} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 lg:text-[15px]">
+        <p className="mt-1 text-sm font-semibold lg:text-[15px]">{c.going}</p>
+      </div>
+      <div className="col-start-3 flex flex-col items-start lg:col-start-4 lg:items-end">
+        <Link href={c.recordHref} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 lg:text-[15px]">
           See the record
         </Link>
-        <div className="lg:flex lg:items-baseline lg:justify-between">
-          <p className="text-sm font-semibold lg:text-[15px]">{c.going}</p>
-          <button
-            type="button"
-            disabled
-            aria-describedby={JOIN_NOTE}
-            className="min-h-11 text-left text-sm font-semibold text-navy/45 underline underline-offset-4 lg:text-[15px]"
-          >
-            See more and join on OnPlan
-          </button>
-        </div>
+        <button
+          type="button"
+          disabled
+          aria-describedby={JOIN_NOTE}
+          className="min-h-11 text-left text-sm font-semibold text-navy/45 underline underline-offset-4 lg:text-right lg:text-[15px]"
+        >
+          See more and join on OnPlan
+        </button>
       </div>
     </li>
   );
@@ -84,7 +94,7 @@ export function EventsList({ type }: { type?: string }) {
         <ErrorScreen message="We couldn't load the events. Check your connection." onRetry={() => setAttempt((n) => n + 1)} />
       )}
 
-      {/* DECISIONS 2026-12-12 · Option B: the filters sit above the "Next" card, so choosing one visibly changes it too. */}
+      {/* DECISIONS 2026-12-12 · The filters sit above the list, so choosing one visibly changes "Next" too. */}
       {page && page.filters.length > 0 && (
         <div className="border-b border-line lg:flex lg:items-baseline lg:justify-between">
           <nav aria-label="Event types" className="flex gap-5 overflow-x-auto whitespace-nowrap lg:gap-7">
@@ -105,41 +115,10 @@ export function EventsList({ type }: { type?: string }) {
         </div>
       )}
 
-      {next && (
-        <section
-          aria-label="Next event"
-          className="mt-5 grid grid-cols-[96px_minmax(0,1fr)] gap-4 rounded-2xl border border-[#d9ccb2] bg-[#ece3d1] p-4 lg:grid-cols-[160px_minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:p-5"
-        >
-          <Cover src={next.coverUrl} className="w-full" />
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-navy/70">Next · {next.kind}</p>
-            <h2 className="mt-0.5 mb-1 font-heading text-[24px] leading-tight lg:text-[34px]">{next.title}</h2>
-            <p className="grid text-sm text-navy/80 lg:text-[15px]">
-              <time dateTime={next.startsAt}>{next.when}</time>
-              <span>{next.place}</span>
-            </p>
-            <p className="mt-1 text-sm font-semibold lg:text-[15px]">{next.going}</p>
-          </div>
-          <div className="col-span-2 flex flex-wrap items-center gap-x-6 lg:col-span-1 lg:flex-col lg:items-end">
-            <Link href={next.recordHref} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 lg:text-[15px]">
-              See the record
-            </Link>
-            <button
-              type="button"
-              disabled
-              aria-describedby={JOIN_NOTE}
-              className="min-h-11 text-left text-sm font-semibold text-navy/45 underline underline-offset-4 lg:text-[15px]"
-            >
-              See more and join on OnPlan
-            </button>
-          </div>
-        </section>
-      )}
-
-      {page && page.cells.length > 0 && (
-        <ul aria-label="Upcoming events" className="mt-4 lg:grid lg:grid-cols-2 lg:gap-x-14">
-          {page.cells.map((c) => (
-            <Cell key={c.id} c={c} />
+      {page && next && (
+        <ul aria-label="Upcoming events" className="mt-4 flex flex-col gap-2">
+          {[next, ...page.cells].map((c, i) => (
+            <Row key={c.id} c={c} isNext={i === 0} />
           ))}
         </ul>
       )}
@@ -153,7 +132,7 @@ export function EventsList({ type }: { type?: string }) {
       )}
 
       {next && (
-        <p id={JOIN_NOTE} className="mt-2 border-t border-line pt-4 text-[13px] text-navy/70 lg:text-sm">
+        <p id={JOIN_NOTE} className="mt-2 pt-4 text-[13px] text-navy/70 lg:text-sm">
           Joining opens once Spindle and OnPlan are connected.
         </p>
       )}

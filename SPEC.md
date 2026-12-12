@@ -303,7 +303,7 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 45 | Each cell complete; "See the record" opens the version page; OnPlan link off, its line once under the list | `app/events/EventsList.tsx`, `lib/rules/eventsPage.ts` | `tests/e2e/events.spec.ts` |
 | 45 | "Events" in the menu after Artists opens `/events` | `lib/rules/menuItems.ts` | `tests/unit/menuItems.test.ts`, `tests/e2e/events.spec.ts`, `tests/e2e/menu.spec.ts` |
 | 45 | Empty state; error with the shared `ErrorScreen` and "Try again"; "Illustrative data" | `app/events/EventsList.tsx` | `tests/unit/eventsPage.test.ts` (empty), `tests/e2e/events.spec.ts` (error) |
-| 45 | 375 px (one column) and 1280 px (two columns) | `app/events/EventsList.tsx` | `tests/e2e/events.spec.ts` (phone and desktop projects) |
+| 45 | 375 px and 1280 px, one column at both sizes (DECISIONS 2026-12-12, a date-led list) | `app/events/EventsList.tsx` | `tests/e2e/events.spec.ts` (phone and desktop projects) |
 | 43 | An empty code, or one that is not 8 capital letters and digits, is refused with a message; lowercase and spaces refused, not corrected | `lib/rules/onplanLink.ts`, `app/account/OnplanSection.tsx` | `tests/unit/onplanLink.test.ts`, `tests/e2e/onplanConnect.spec.ts` |
 | 43 | After connecting: "Connected as @onplan.demo" with "Illustrative data"; one link per seller, for my account only | `lib/db/onplanLinks.ts`, `supabase/migrations/0016_onplan_links.sql`, `app/account/OnplanSection.tsx` | `tests/unit/onplanLink.test.ts`, `tests/e2e/onplanConnect.spec.ts` |
 | 43 | Disconnect asks first ("Keep it" keeps the link); Disconnect goes back to "Connect OnPlan" | `app/account/OnplanSection.tsx`, `app/account/actions.ts` | `tests/e2e/onplanConnect.spec.ts` |

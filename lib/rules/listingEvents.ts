@@ -49,9 +49,15 @@ const LISBON = new Intl.DateTimeFormat("en-GB", {
 });
 
 // "Sat 19 Dec · 16:00", in Lisbon time whatever the server's time zone.
-export function eventWhen(startsAt: string): string {
+// The parts of an event's date, in Lisbon time: { weekday: "Sat", day: "19", month: "Dec", time: "16:00" }.
+export function eventDateParts(startsAt: string): { weekday: string; day: string; month: string; time: string } {
   const p = Object.fromEntries(LISBON.formatToParts(new Date(startsAt)).map((x) => [x.type, x.value]));
-  return `${p.weekday} ${p.day} ${p.month} · ${p.hour}:${p.minute}`;
+  return { weekday: p.weekday, day: p.day, month: p.month, time: `${p.hour}:${p.minute}` };
+}
+
+export function eventWhen(startsAt: string): string {
+  const p = eventDateParts(startsAt);
+  return `${p.weekday} ${p.day} ${p.month} · ${p.time}`;
 }
 
 export function eventCards(events: ListingEvent[], now: Date): EventCard[] {

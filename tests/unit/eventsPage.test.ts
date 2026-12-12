@@ -83,11 +83,20 @@ describe("eventsPage · each cell", () => {
       title: "Event s1",
       startsAt: "2026-12-19T16:00:00Z",
       when: "Sat 19 Dec · 16:00",
+      day: "19",
+      month: "Dec",
+      dayTime: "Sat · 16:00",
       place: "Porto · Rua das Flores 12",
       going: "8 going",
       coverUrl: "/cover.jpg",
     });
     expect(eventsPage([DEMO_MID], NOW).next!.kind).toBe("Demonstration");
+  });
+
+  it("the date column reads in Lisbon time, also across midnight UTC", () => {
+    // 23:30 UTC on 31 Dec is 23:30 in Lisbon (winter, UTC+0); 23:30 UTC on 30 Jun is 00:30 on 1 Jul (summer, UTC+1).
+    expect(eventsPage([ev("w", "2026-12-31T23:30:00Z")], NOW).next).toMatchObject({ day: "31", month: "Dec", dayTime: "Thu · 23:30" });
+    expect(eventsPage([ev("s", "2027-06-30T23:30:00Z")], NOW).next).toMatchObject({ day: "1", month: "Jul", dayTime: "Thu · 00:30" });
   });
 
   it("'See the record' opens the version page of the event", () => {

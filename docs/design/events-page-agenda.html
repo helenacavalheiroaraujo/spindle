@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events page: date-led list (story 45)</title>
+<!-- Chosen by the owner on 12 Dec 2026 (option C, over A "section titles" and B "Next pill"). See DECISIONS.md,
+     "Events page: a date-led list". Replaces the wide Next card of events-page-option-b.html.
+     Order, top to bottom, on phone and desktop:
+       1. Headline "Hear it before you buy" and its line (no search bar on this page).
+       2. Filters (All · Listening sessions · Demonstrations) and "Illustrative data".
+       3. One list, soonest first, one column on phone and desktop. Each row: day (large) and month on the left,
+          then cover, type, title, time, place, "[n] going", "See the record", the OnPlan link off.
+       4. The soonest row: sand background with a thin border, "Next" under its date. The filter changes it too.
+       5. "Joining opens once Spindle and OnPlan are connected.", once.
+     Status: waiting for the owner's approval. -->
+<style>
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;margin:0}
+.page{max-width:960px;background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;padding:32px 48px;box-sizing:border-box}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:64px;margin:0;line-height:1}
+.mu{color:#5b6070}
+.filters{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:600;border-bottom:1px solid #e2dacb;margin-top:28px;padding-bottom:10px}
+.filters span:first-child{box-shadow:inset 0 -2px #1d2433}
+.ill{margin-left:auto;font-style:italic;font-weight:400}
+.list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:72px 120px 1fr auto;gap:24px;align-items:center;padding:16px;border-bottom:1px solid #e2dacb}
+.row.next{background:#ece3d1;border:1px solid #d9ccb2;border-radius:16px}
+.date{text-align:center;border-right:1px solid #d9ccb2;padding-right:16px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.day{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:44px;line-height:1}
+.mon{font-size:14px;color:#5b6070}
+.tag{font-size:13px;font-weight:600;margin-top:6px}
+.sq{aspect-ratio:1;border-radius:6px}
+.t{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;margin:2px 0}
+p{margin:0}
+u{font-weight:600}.off{color:#8a8f9c}
+.links{text-align:right;display:flex;flex-direction:column;gap:14px}
+@media (max-width:600px){
+  body{padding:0}
+  .page{border:0;border-radius:0;padding:24px 16px}
+  h1{font-size:44px}
+  .ill{margin-left:0;width:100%}
+  .row{grid-template-columns:52px 72px 1fr;gap:12px;padding:12px;align-items:start}
+  .date{padding-right:10px}
+  .day{font-size:34px}
+  .t{font-size:22px}
+  .links{grid-column:3;text-align:left;gap:10px}
+}
+</style></head><body>
+<div class="page">
+  <h1>Hear it before you buy</h1>
+  <p class="mu" style="margin-top:12px">Sellers play their copy for you. Listen first, then decide.</p>
+  <div class="filters"><span>All</span><span class="mu">Listening sessions</span><span class="mu">Demonstrations</span><span class="mu ill">Illustrative data</span></div>
+
+  <div class="list">
+    <div class="row next">
+      <div class="date"><span class="day">16</span><span class="mon">Dec</span><span class="tag">Next</span></div>
+      <div class="sq" style="background:#7a8aa0"></div>
+      <div><p class="mu">Listening session</p><p class="t">OK Computer, 2012 Reissue: hear this copy</p><p>Wed · 19:00 · Lisboa · Rua do Norte 40</p><p style="margin-top:4px;font-weight:600">6 going</p></div>
+      <div class="links"><u>See the record</u><u class="off">See more and join on OnPlan</u></div>
+    </div>
+    <div class="row">
+      <div class="date"><span class="day">19</span><span class="mon">Dec</span></div>
+      <div class="sq" style="background:#5a3a24"></div>
+      <div><p class="mu">Listening session</p><p class="t">Ziggy Stardust, 2012 Remaster: hear this copy</p><p>Sat · 16:00 · Porto · Rua das Flores 12</p><p style="margin-top:4px;font-weight:600">8 going</p></div>
+      <div class="links"><u>See the record</u><u class="off">See more and join on OnPlan</u></div>
+    </div>
+    <div class="row">
+      <div class="date"><span class="day">26</span><span class="mon">Dec</span></div>
+      <div class="sq" style="background:#5a3a24"></div>
+      <div><p class="mu">Demonstration</p><p class="t">Ziggy Stardust: matrix and label up close</p><p>Sat · 18:30 · Porto · Rua das Flores 12</p><p style="margin-top:4px;font-weight:600">3 going</p></div>
+      <div class="links"><u>See the record</u><u class="off">See more and join on OnPlan</u></div>
+    </div>
+  </div>
+  <p class="mu" style="padding-top:18px;font-size:14px">Joining opens once Spindle and OnPlan are connected.</p>
+</div>
+</body></html>

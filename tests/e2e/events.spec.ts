@@ -1,5 +1,5 @@
 // Story 45 · Vinyl events in one place — critical flow, run on phone and desktop (playwright.config.ts).
-// Design: docs/design/events-page-approved.html. Uses the illustrative events in supabase/seed.sql:
+// Design: docs/design/events-page-agenda.html (DECISIONS 2026-12-12, a date-led list). Uses the illustrative events in supabase/seed.sql:
 // Ziggy Stardust 2012 Remaster has 2 upcoming (a listening session, then a demonstration), 1 past and 1 cancelled;
 // OK Computer 2012 Reissue has 1 upcoming listening session, the soonest of all.
 import { expect, test, type Page } from "@playwright/test";
@@ -10,33 +10,38 @@ const cells = (page: Page) => page.getByRole("list", { name: "Upcoming events" }
 const filters = (page: Page) => page.getByRole("navigation", { name: "Event types" }).getByRole("link");
 const NOTE = "Joining opens once Spindle and OnPlan are connected.";
 
-test("the Events page: Next, then every other upcoming event soonest first, each cell complete", async ({ page }) => {
+test("the Events page: one date-led list, soonest first; the first row is Next; each row complete", async ({ page }) => {
   await page.goto("/events");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hear it before you buy");
   await expect(page.getByRole("searchbox")).toHaveCount(0); // no search bar on this page (DECISIONS 2026-12-12)
 
-  // Option B: the filters, then the "Next" card, then the list.
-  const next = page.getByRole("region", { name: "Next event" });
-  await expect(next).toContainText("Next · Listening session");
-  await expect(next.getByRole("heading")).toHaveText("OK Computer, 2012 Reissue: hear this copy");
-  await expect(next.locator("time")).toHaveText(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} [A-Z][a-z]{2} · 19:00$/);
-  await expect(next).toContainText("Lisboa · Rua do Norte 40");
+  // Every upcoming event in one list, Next included and first; past and cancelled never show.
+  await expect(cells(page)).toHaveCount(3);
+  await expect(cells(page).getByRole("heading")).toHaveText([
+    "OK Computer, 2012 Reissue: hear this copy",
+    "Ziggy Stardust, 2012 Remaster: hear this copy",
+    "Ziggy Stardust: matrix and label up close",
+  ]);
+  const next = cells(page).nth(0);
+  await expect(next.locator("time")).toHaveText(/^\d{1,2}[A-Z][a-z]{2}Next$/); // day, month, then "Next"
+  await expect(next).toContainText(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun) · 19:00 · Lisboa · Rua do Norte 40/);
   await expect(next).toContainText("6 going");
-  await expect(next.getByRole("button", { name: "See more and join on OnPlan" })).toBeDisabled();
+  await expect(cells(page).getByText("Next", { exact: true })).toHaveCount(1); // only the soonest row
+  const bg = (i: number) => cells(page).nth(i).evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await bg(0)).not.toBe(await bg(1)); // the Next row is sand, the others are not
+
   const y = async (l: ReturnType<Page["locator"]>) => (await l.boundingBox())!.y;
   expect(await y(page.getByRole("navigation", { name: "Event types" }))).toBeLessThan(await y(next));
-  expect(await y(next)).toBeLessThan(await y(page.getByRole("list", { name: "Upcoming events" })));
+  const x = async (i: number) => (await cells(page).nth(i).boundingBox())!.x;
+  expect(await x(1)).toBe(await x(2)); // one column, also on desktop
 
-  await expect(cells(page)).toHaveCount(2); // Next is not repeated; past and cancelled never show
-  await expect(cells(page).getByRole("heading")).toHaveText(["Ziggy Stardust, 2012 Remaster: hear this copy", "Ziggy Stardust: matrix and label up close"]);
-
-  const first = cells(page).nth(0);
-  await expect(first.locator("img")).toHaveAttribute("src", /coverartarchive|\//);
-  await expect(first).toContainText("Listening session");
-  await expect(first.locator("time")).toHaveText(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} [A-Z][a-z]{2} · 16:00$/);
-  await expect(first).toContainText("Porto · Rua das Flores 12");
-  await expect(first).toContainText("8 going");
-  const join = first.getByRole("button", { name: "See more and join on OnPlan" });
+  const second = cells(page).nth(1);
+  await expect(second.locator("img")).toHaveAttribute("src", /coverartarchive|\//);
+  await expect(second).toContainText("Listening session");
+  await expect(second.locator("time")).toHaveText(/^\d{1,2}[A-Z][a-z]{2}$/);
+  await expect(second).toContainText(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun) · 16:00 · Porto · Rua das Flores 12/);
+  await expect(second).toContainText("8 going");
+  const join = second.getByRole("button", { name: "See more and join on OnPlan" });
   await expect(join).toBeDisabled();
   await expect(join).toHaveAccessibleDescription(NOTE);
   await expect(page.getByText(NOTE, { exact: true })).toHaveCount(1); // once, under the list
@@ -47,29 +52,29 @@ test("the Events page: Next, then every other upcoming event soonest first, each
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0)); // the covers have loaded
   await screenshot(page, 45, "events");
 
-  await first.getByRole("link", { name: "See the record" }).click();
+  await second.getByRole("link", { name: "See the record" }).click();
   await expect(page).toHaveURL(`/versions/${V_ZIGGY_2012}`);
 });
 
-test("the Next card's 'See the record' opens that version page", async ({ page }) => {
+test("the Next row's 'See the record' opens that version page", async ({ page }) => {
   await page.goto("/events");
-  await page.getByRole("region", { name: "Next event" }).getByRole("link", { name: "See the record" }).click();
+  await cells(page).nth(0).getByRole("link", { name: "See the record" }).click();
   await expect(page).toHaveURL("/versions/20000000-0000-0000-0000-000000000063");
 });
 
-test("a filter shows only that type, on the whole page", async ({ page }) => {
+test("a filter shows only that type, and Next follows it", async ({ page }) => {
   await page.goto("/events");
   await filters(page).filter({ hasText: "Demonstrations" }).click();
   await expect(page).toHaveURL("/events?type=demonstration");
   await expect(filters(page).filter({ hasText: "Demonstrations" })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("region", { name: "Next event" }).getByRole("heading")).toHaveText("Ziggy Stardust: matrix and label up close"); // Next is the soonest demonstration
-  await expect(cells(page)).toHaveCount(0);
+  await expect(cells(page).getByRole("heading")).toHaveText(["Ziggy Stardust: matrix and label up close"]);
+  await expect(cells(page).nth(0)).toContainText("Next"); // Next is the soonest demonstration
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
   await screenshot(page, 45, "filter");
 
   await filters(page).filter({ hasText: "Listening sessions" }).click();
-  await expect(page.getByRole("region", { name: "Next event" }).getByRole("heading")).toHaveText("OK Computer, 2012 Reissue: hear this copy");
-  await expect(cells(page).getByRole("heading")).toHaveText(["Ziggy Stardust, 2012 Remaster: hear this copy"]);
+  await expect(cells(page).getByRole("heading")).toHaveText(["OK Computer, 2012 Reissue: hear this copy", "Ziggy Stardust, 2012 Remaster: hear this copy"]);
+  await expect(cells(page).nth(0)).toContainText("Next");
 });
 
 test("'Events' in the menu opens the page", async ({ page, isMobile }) => {
@@ -94,6 +99,6 @@ test("if the events fail, the shared error screen shows; Try again recovers", as
 
   fail = false;
   await alert.getByRole("button", { name: "Try again" }).click();
-  await expect(cells(page)).toHaveCount(2);
+  await expect(cells(page)).toHaveCount(3);
   await expect(alert).toHaveCount(0);
 });
