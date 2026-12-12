@@ -79,6 +79,7 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 46 · No "All genres and formats" in the menu | [`specs/stories/story-46-remove-genres-menu-item.md`](specs/stories/story-46-remove-genres-menu-item.md) |
 | Story 45 · Vinyl events in one place | [`specs/stories/story-45-events-page.md`](specs/stories/story-45-events-page.md) |
 | Story 43 · Connect my OnPlan account | [`specs/stories/story-43-connect-onplan.md`](specs/stories/story-43-connect-onplan.md) |
+| Story 40 · An event about my pressing | [`specs/stories/story-40-pressing-event.md`](specs/stories/story-40-pressing-event.md) |
 | Story 47 · A pressing others can read | [`specs/stories/story-47-partner-version.md`](specs/stories/story-47-partner-version.md) |
 | Story 48 · Hear a pressing, wherever you look at it | [`specs/stories/story-48-pressing-events.md`](specs/stories/story-48-pressing-events.md) |
 | Story 49 · A pressing's page, even before I say what matters | [`specs/stories/story-49-version-page-without-priorities.md`](specs/stories/story-49-version-page-without-priorities.md) |
@@ -329,3 +330,7 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 50 | The key is checked before any database read: no key 401, wrong key 403, no key on the server 500 | `app/api/v1/versions/[id]/route.ts`, `lib/rules/partnerApi.ts` | `tests/unit/partnerApi.test.ts`, `tests/unit/versionsRoute.test.ts` |
 | 50 | Every error in the common format with the contract's code and status (401, 403, 404, 405, 500); a non-UUID id is 404 | `app/api/v1/versions/[id]/route.ts`, `lib/rules/partnerApi.ts` | `tests/unit/partnerApi.test.ts`, `tests/unit/versionsRoute.test.ts` |
 | 50 | The key never in a response or a log; no traffic light, check results, claimed version or buyer data; JSON | `app/api/v1/versions/[id]/route.ts` | `tests/unit/versionsRoute.test.ts` |
+| 53 | The same events, in the same order, as on the version page of the recommended version | `components/ListingEvents.tsx`, `app/albums/[albumId]/recommendation/page.tsx` | `tests/e2e/recommendationEvents.spec.ts` |
+| 53 | Changing priorities changes the events with the recommended version | `app/albums/[albumId]/recommendation/page.tsx` | `tests/e2e/recommendationEvents.spec.ts` |
+| 53 | No upcoming events: the area is not shown | `components/ListingEvents.tsx` | `tests/e2e/recommendationEvents.spec.ts` |
+| 53 | Error only in this area; 375 px and 1280 px | `components/ListingEvents.tsx` | `tests/e2e/recommendationEvents.spec.ts` (phone and desktop projects) |

@@ -6,6 +6,7 @@ import { fillReason, formatPrice, recommend, type PriceFacts } from "@/lib/rules
 import { compareColumns } from "@/lib/rules/compare";
 import { Header } from "@/components/Header";
 import { ListingsBeside } from "@/components/ListingsBeside";
+import { ListingEvents } from "@/components/ListingEvents";
 import { GlossaryText } from "./GlossaryText";
 
 const LABEL = Object.fromEntries(PRIORITIES.map((p) => [p.id, p.label])) as Record<Priority, string>;
@@ -200,6 +201,10 @@ export default async function RecommendationPage({
               </Link>
             )}
           </div>
+
+          {/* Story 53 · below the listings (desktop) and after the buttons (phone, option A, 12 Dec 2026).
+              The events of the recommended version; no upcoming events → no area. */}
+          <ListingEvents versionId={version.id} hideWhenEmpty className="mt-8" />
         </div>
       </div>
     </main>

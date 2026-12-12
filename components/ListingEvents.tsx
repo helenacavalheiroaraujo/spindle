@@ -9,10 +9,19 @@ import { LoadingMask } from "./LoadingMask";
 // each of its listing pages (the same events, in the same order). Loaded on its own, with its own loading mask
 // and error screen (SPEC · Shared rules), so a failure only affects this area and Buy keeps working.
 // Card and empty state: docs/design/events-approved.html (approved 11 Dec 2026).
+// Story 53 · on the recommendation page, hideWhenEmpty: no upcoming events → no area at all (no empty state).
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; cards: EventCard[] };
 
-export function ListingEvents({ versionId, className = "" }: { versionId: string; className?: string }) {
+export function ListingEvents({
+  versionId,
+  className = "",
+  hideWhenEmpty = false,
+}: {
+  versionId: string;
+  className?: string;
+  hideWhenEmpty?: boolean;
+}) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -26,6 +35,8 @@ export function ListingEvents({ versionId, className = "" }: { versionId: string
       current = false;
     };
   }, [versionId, attempt]);
+
+  if (hideWhenEmpty && state.kind === "ready" && state.cards.length === 0) return null;
 
   return (
     <section aria-labelledby="hear-it" className={className}>

@@ -22,7 +22,7 @@
 - [ ] Error only in this area; 375 px and 1280 px
 
 ## Designs
-- Option B, owner's choice, 12 Dec 2026 (drawn in the chat, no file): the area sits below the listings, on phone and desktop. Option A (one line under the recommendation) and C (a tag on each listing) were not chosen.
+- Option B, owner's choice, 12 Dec 2026 (drawn in the chat, no file): the area sits below the listings on desktop. Phone (this page has no listings): after "See verified listings" and "Compare pressings", before "Based on · Change" (owner's choice, 12 Dec 2026). While loading, the area shows its loading mask; with no upcoming events it then disappears (owner's choice, 12 Dec 2026). Option A (one line under the recommendation) and C (a tag on each listing) were not chosen.
 
 ## Why this story
 - Owner's request, 12 Dec 2026: the events showed only after opening a listing or the version page. Stories 41 and 48 are built, so their files are not changed.
