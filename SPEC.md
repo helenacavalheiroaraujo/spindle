@@ -8,12 +8,11 @@ Stack and hosting: see `DECISIONS.md`. Assignment 1 stated PHP; the MVP uses Nex
 2. **Purchase:** stories 9 (sign-up, log in), 7, 2 (save to account)
 3. **Seller:** story 8
 4. **If time allows:** story 7 step 3 (confirm receipt), story 17 (results page), story 4, story 18 (rate the seller, replaces the reviews of story 9). **Only if time is left, in this order:** story 16 (suggestions; opens story 17), story 15 (menu), then story 19 (menu with chevrons, replaces the desktop menu of story 15), then story 20 (cart), **story 14 (desktop footer), story 22 (navy header), story 24 (more genres and crate row), story 21 (album details), story 23 (buying priorities on the account page), story 25 (recommendation page polish), story 26 (change buying priorities), story 27 (log in in a window on the page), story 28 (one album page for every album), story 31 (account in tabs), story 30 (next steps after the order), story 32 (account button and menu), story 33 (pressing check on listings), story 29 (larger log-in window, every log-in in the window), story 34 (listen to the album)**
-5. **Assignment 3 · OnPlan integration (local data first):** story 46 (no "All genres and formats" in the menu; quick), story 42 (a listing others can read), story 47 (a pressing others can read), story 41 (hear it before you buy; with the `listing_events` table and illustrative events), story 49 (the version page without priorities; needs its design), story 48 (pressing events on the version and listing pages; needs the version page design), story 45 (vinyl events in one place), story 50 (OnPlan reads a pressing: the first Spindle endpoint), story 43 (connect OnPlan), story 40 (events about a record). **Only if time is left:** story 44 (shops).
+5. **Assignment 3 · OnPlan integration (local data first):** story 46 (no "All genres and formats" in the menu; quick), story 42 (a listing others can read), story 47 (a pressing others can read), story 41 (hear it before you buy; with the `listing_events` table and illustrative events), story 49 (the version page without priorities; needs its design), story 48 (pressing events on the version and listing pages; needs the version page design), story 45 (vinyl events in one place), story 50 (OnPlan reads a pressing: the first Spindle endpoint), story 43 (connect OnPlan), story 40 (events about a record). **Only if time is left:** story 51 (browse the artists), story 52 (an artist's page and photo credits), story 44 (shops).
 
 Not in this MVP: stories 10, 11 (except its 30-second previews, now story 34), 13
 
 ## Out of scope
-- Search by artist with an artist page (possible future story)
 - New (sealed) records: the MVP lists used records only
 - From Assignment 1, p. 12:
   - Real payments and shipping (simulated)
@@ -84,6 +83,8 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 48 · Hear a pressing, wherever you look at it | [`specs/stories/story-48-pressing-events.md`](specs/stories/story-48-pressing-events.md) |
 | Story 49 · A pressing's page, even before I say what matters | [`specs/stories/story-49-version-page-without-priorities.md`](specs/stories/story-49-version-page-without-priorities.md) |
 | Story 50 · OnPlan reads a pressing | [`specs/stories/story-50-onplan-reads-a-pressing.md`](specs/stories/story-50-onplan-reads-a-pressing.md) |
+| Story 51 · Browse the artists | [`specs/stories/story-51-artists-panel.md`](specs/stories/story-51-artists-panel.md) |
+| Story 52 · An artist's albums in one place | [`specs/stories/story-52-artist-page.md`](specs/stories/story-52-artist-page.md) |
 
 ---
 

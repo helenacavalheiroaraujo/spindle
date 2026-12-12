@@ -3,6 +3,25 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Events page: a date-led list
+- **Decision:** all events, the soonest included, show in one list, soonest first. Each row: the day and month on the left, then the cover, type, title, time, place, "[n] going", "See the record" and the OnPlan link off. The soonest row has the sand background and "Next" under its date. One column on phone and desktop. Filters and "Illustrative data" stay above the list.
+- **Why:** owner's choice, 12 Dec 2026: the wide Next card looked like a different thing, so it was not clear why it stood out. In a list ordered by date, the first row is plainly the next one. Chosen over A (section titles) and B (a "Next" pill).
+- **Replaces:** the wide Next card of option B (same day).
+
+## 2026-12-12 — Artists: a working panel and an artist page, no following
+- **Decision:** "Artists" in the menu opens a panel with the 11 artists in the seed (story 51), and each artist has a page with their albums (story 52). The panel opens and closes with a click (desktop) or a tap in the drawer (phone). Data: a new `artists` table, linked to the albums by name; each artist's genre is set by hand in the table. Spindle has no following: no Follow button.
+- **Why:** owner's choices, 12 Dec 2026: panel option C, artist page option 1, data option A (one place per artist, not repeated on 33 albums), genre option A (simple and explicit; David Bowie is Rock), opening option A (the same for mouse, keyboard and touch). A Follow button was dropped because there is nothing to follow.
+- **Replaces:** the "Soon" / "Coming soon" Artists item of stories 15, 19 and 46, and the SPEC's out-of-scope line "Search by artist with an artist page". Those story files are not changed (they have tests).
+- **Consequence:** two extra stories close to the deadline, not on the demo's critical path; the owner accepted the risk. "Let's Dance" (Soul and funk) shows on David Bowie's page but Bowie is under Rock; "Soul and funk" has no pill.
+- **Links:** stories 15, 19, 46, 51, 52; `docs/design/artists-panel-approved.html`, `docs/design/artist-page-approved.html`.
+
+## 2026-12-12 — Artist photos from Wikimedia Commons, with a credits page
+- **Decision:** each artist has one freely licensed (or public domain) photo from Wikimedia Commons, shown cropped to a circle. A "Photo credits" page lists the author, licence and source of each, and says "cropped". It is linked from the desktop footer and from under the list on every artist page. With no photo, the cover of the artist's newest album is used. The photos stay as chosen even where the face is small at 92 px (Arctic Monkeys, Pink Floyd, David Bowie, Kaleo).
+- **Why:** owner's choice, 12 Dec 2026. CC BY and CC BY-SA require a visible credit; the footer only shows on desktop, so the artist page carries the link too. Changing photos or adding a focus point per photo was polishing, not delivering.
+- **Replaces:** the 2026-11-10 rule that the footer has no links, for this one link.
+- **Consequence:** never use a photo to suggest an artist endorses Spindle (Kaleo's photo has a personality-rights flag on Commons).
+- **Links:** stories 14, 51, 52; `docs/artist-photo-credits.md`.
+
 ## 2026-12-12 — No chevron boxes in the menu; menu text at 16 px
 - **Decision:** no menu cell has a chevron or a box, on desktop or in the phone drawer. The hover highlight stays. Desktop menu text goes from 15 px to 16 px (option B).
 - **Why:** every box said "Nothing here yet" or "Coming soon": it promised options that do not exist. 16 px matches the running text of the app.

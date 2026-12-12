@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist page: approved design (option 1)</title>
+<!-- Approved by the owner on 12 Dec 2026 (option 1, drawn in the chat).
+     Opened from an artist in the Artists panel (artists-panel-approved.html).
+     Same layout as the genre page (app/genres/[genre], story 12): a #c4a26c banner with the artist's name (Barlow Condensed 600),
+     "Genre · n records" and the round photo on the right (cream ring); then "Newest first · Illustrative data" and the artist's albums,
+     in the same rows as the genre page and the search results (cover, title, artist and year, "n versions" pill).
+     Phone (375 px): one column. Desktop (1280 px): two columns.
+     A "Photo credits" link sits under the list; the footer links to the same "Photo credits" page (to confirm in the story).
+     Example: Radiohead, 4 albums in supabase/seed.sql. Covers without art use the plain cover block. Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;overflow:hidden}
+.phone{width:375px;font-size:15px;line-height:1.45}
+.desk{width:1280px;font-size:16px;line-height:1.5}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:.95}
+.mu{color:#5b6070}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.03em}
+.logo i{display:block;border-radius:50%}
+.banner{background:#c4a26c;color:#1d2433;border-radius:16px;position:relative;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden}
+.banner img{border-radius:50%;object-fit:cover;object-position:50% 25%;border:5px solid #f4efe6;flex:none;background:#f1e6d0}
+.list{list-style:none;padding:0;border-top:1px solid #e2dacb}
+.list li{border-bottom:1px solid #e2dacb}
+.album{display:flex;align-items:center;gap:12px;min-height:80px;padding:12px 0}
+.album .cv{width:64px;height:64px;border-radius:6px;flex:none;object-fit:cover}
+.album .t{flex:1;min-width:0}
+.album .t b{display:block;font-weight:600;line-height:1.3}
+.album .t span{display:block;font-size:14px;color:#5b6070}
+.pill{flex:none;border-radius:999px;background:rgba(29,36,51,.1);padding:4px 12px;font-size:12px;font-weight:600}
+.credit{font-size:13px;color:#5b6070;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+/* phone */
+.phone .top{position:relative;display:flex;justify-content:center;padding:20px}
+.phone .top .burger{position:absolute;left:20px;top:12px;width:48px;height:48px;border-radius:50%;border:1px solid #1d2433;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.phone .logo{font-size:20px}.phone .logo i{width:20px;height:20px;border:5px solid #1d2433}
+.phone main{padding:0 16px 40px}
+.phone .banner{min-height:160px;padding:20px;margin-top:12px}
+.phone .banner h1{font-size:48px}
+.phone .banner p{font-size:14px;margin-top:4px}
+.phone .banner img{width:96px;height:96px;align-self:center}
+.phone .note{font-size:14px;margin:16px 0 8px}
+/* desktop */
+.desk .navy{background:#1d2433;color:#f4efe6;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 80px}
+.desk .logo{font-size:36px}.desk .logo i{width:32px;height:32px;border:8px solid #f4efe6}
+.desk .navy nav{display:flex;align-items:center;gap:16px;font-weight:600;font-size:16px}
+.desk .navy nav .div{width:1px;height:20px;background:rgba(244,239,230,.3)}
+.desk .navy nav .cta{border:1.5px solid #f4efe6;border-radius:999px;padding:6px 18px}
+.desk .search{height:64px;display:flex;align-items:center;padding:0 80px;border-bottom:1px solid #e2dacb}
+.desk .search div{width:520px;height:44px;border:1px solid #1d2433;border-radius:999px;background:#fff;padding:0 18px;display:flex;align-items:center;color:#8a8f9c;font-size:15px}
+.desk main{padding:12px 80px 48px}
+.desk .banner{min-height:192px;padding:28px}
+.desk .banner h1{font-size:64px}
+.desk .banner p{font-size:14px;margin-top:6px}
+.desk .banner img{width:150px;height:150px;align-self:center;margin-right:12px}
+.desk .note{font-size:14px;margin:16px 0 8px}
+.desk .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:0}
+.desk .list li{border-top:0}
+.desk .foot{background:#1d2433;color:#f4efe6;padding:28px 80px;display:flex;justify-content:space-between;align-items:center}
+.desk .foot .r{display:flex;gap:20px;align-items:center;font-size:14px}
+.desk .foot .r a{color:#f1e6d0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.desk .foot .r span{border:1px solid rgba(244,239,230,.45);border-radius:999px;padding:6px 16px;color:#f1e6d0}
+</style></head>
+<body>
+
+<p class="cap">Phone · 375 px · Radiohead</p>
+<div class="page phone">
+  <div class="top"><span class="burger">&#9776;</span><span class="logo"><i></i>SPINDLE</span></div>
+  <main>
+    <div class="banner">
+      <div><h1 class="bc">Radiohead</h1><p>Rock · 4 records</p></div>
+      <img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Thom_Yorke_%282013%29.jpg?width=300">
+    </div>
+    <p class="note mu">Newest first · Illustrative data</p>
+    <ul class="list">
+      <li><div class="album"><div class="cv" style="background:#2f4a3f"></div><div class="t"><b>In Rainbows</b><span>Radiohead, 2007</span></div><span class="pill">3 versions</span></div></li>
+      <li><div class="album"><div class="cv" style="background:#b8875a"></div><div class="t"><b>Kid A</b><span>Radiohead, 2000</span></div><span class="pill">3 versions</span></div></li>
+      <li><div class="album"><img class="cv" alt="" src="https://coverartarchive.org/release-group/b1392450-e666-3926-a536-22c65f834433/front-250"><div class="t"><b>OK Computer</b><span>Radiohead, 1997</span></div><span class="pill">3 versions</span></div></li>
+      <li><div class="album"><div class="cv" style="background:#5a3a24"></div><div class="t"><b>The Bends</b><span>Radiohead, 1995</span></div><span class="pill">3 versions</span></div></li>
+    </ul>
+    <p style="margin-top:20px"><span class="credit">Photo credits</span></p>
+  </main>
+</div>
+
+<p class="cap">Desktop · 1280 px · Radiohead (footer with the "Photo credits" link)</p>
+<div class="page desk">
+  <div class="navy"><span class="logo"><i></i>SPINDLE</span>
+    <nav><span>Artists</span><span>Events</span><span class="div"></span><span>Log in</span><span class="cta">Sell for free</span></nav></div>
+  <div class="search"><div>Search an album or artist</div></div>
+  <main>
+    <div class="banner">
+      <div><h1 class="bc">Radiohead</h1><p>Rock · 4 records</p></div>
+      <img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Thom_Yorke_%282013%29.jpg?width=300">
+    </div>
+    <p class="note mu">Newest first · Illustrative data</p>
+    <ul class="list">
+      <li><div class="album"><div class="cv" style="background:#2f4a3f"></div><div class="t"><b>In Rainbows</b><span>Radiohead, 2007</span></div><span class="pill">3 versions</span></div></li>
+      <li><div class="album"><div class="cv" style="background:#b8875a"></div><div class="t"><b>Kid A</b><span>Radiohead, 2000</span></div><span class="pill">3 versions</span></div></li>
+      <li><div class="album"><img class="cv" alt="" src="https://coverartarchive.org/release-group/b1392450-e666-3926-a536-22c65f834433/front-250"><div class="t"><b>OK Computer</b><span>Radiohead, 1997</span></div><span class="pill">3 versions</span></div></li>
+      <li><div class="album"><div class="cv" style="background:#5a3a24"></div><div class="t"><b>The Bends</b><span>Radiohead, 1995</span></div><span class="pill">3 versions</span></div></li>
+    </ul>
+  </main>
+  <div class="foot">
+    <div><p class="logo" style="font-size:24px"><i style="width:24px;height:24px;border:6px solid #f4efe6"></i>SPINDLE</p><p style="font-size:14px;color:#f1e6d0;margin-top:8px">We help you pick the right pressing of a vinyl record and buy a verified copy safely.</p></div>
+    <div class="r"><a href="#">Photo credits</a><span>All catalogue data is illustrative</span></div>
+  </div>
+</div>
+
+</body></html>

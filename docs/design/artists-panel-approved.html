@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artists panel: approved design (option C)</title>
+<!-- Approved by the owner on 12 Dec 2026 (option C, drawn in the chat).
+     Replaces the grey "Artists · Soon" menu item (stories 15, 19, 46).
+     Desktop: "Artists" in the navy menu opens a full-width strip under the header, over the page.
+     The strip: cream panel (#fffdf8) with a thin border; heading "Artists" (Barlow Condensed 600); "11 artists · Illustrative data";
+     genre pills (All, Rock, Classical, Electronic, Jazz, Fado, Hip-hop; the selected one navy filled, the others navy outline);
+     a row of round artist photos (92 px, cream ring), the name (Inter 600) and "Genre · n records" below; a round "›" button for more.
+     No Follow button: Spindle has no following.
+     Phone: the drawer's "Artists" row opens the same strip under the header; the pills and the artists scroll sideways (no "›" button).
+     Only the 11 artists in supabase/seed.sql. Photos: Wikimedia Commons, credits in docs/artist-photo-credits.md; each is cropped to a circle.
+     Order: alphabetical (drawn this way; to confirm in the story). Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;overflow:hidden;position:relative}
+.phone{width:375px;font-size:15px;line-height:1.45}
+.desk{width:1280px;font-size:16px;line-height:1.5}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:.95}
+.mu{color:#5b6070}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.03em}
+.logo i{display:block;border-radius:50%}
+/* the panel */
+.panel{background:#fffdf8;border:1px solid #e2dacb}
+.pills{display:flex;gap:8px;white-space:nowrap;overflow-x:auto}
+.pills a{flex:none;border:1.5px solid #1d2433;border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px;color:#1d2433;text-decoration:none}
+.pills a.on{background:#1d2433;color:#f4efe6}
+.row{display:flex;overflow-x:auto}
+.artist{flex:none;text-align:center;text-decoration:none;color:#1d2433}
+.artist img{display:block;width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid #f4efe6;box-shadow:0 0 0 1px #e2dacb;margin:0 auto 10px;background:#c4a26c}
+.artist b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.artist span{display:block;font-size:13px;color:#5b6070;margin-top:2px}
+.more{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid #1d2433;background:#fffdf8;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;font-weight:600}
+.under{opacity:.45}
+/* phone */
+.phone .top{position:relative;display:flex;justify-content:center;padding:20px 20px}
+.phone .top .burger{position:absolute;left:20px;top:12px;width:48px;height:48px;border-radius:50%;border:1px solid #1d2433;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.phone .logo{font-size:20px}.phone .logo i{width:20px;height:20px;border:5px solid #1d2433}
+.phone .panel{margin:0 12px;border-radius:16px;padding:18px 0 20px}
+.phone .panel h2{font-size:32px;padding:0 16px}
+.phone .panel .meta{padding:4px 16px 14px;font-size:13px}
+.phone .pills{padding:0 16px 18px}
+.phone .row{gap:14px;padding:0 16px}
+.phone .artist{width:100px}
+/* desktop */
+.desk .navy{background:#1d2433;color:#f4efe6;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 80px}
+.desk .logo{font-size:36px}.desk .logo i{width:32px;height:32px;border:8px solid #f4efe6}
+.desk .navy nav{display:flex;align-items:center;gap:16px;font-weight:600;font-size:16px}
+.desk .navy nav .on{box-shadow:inset 0 -2px #f4efe6;padding:6px 2px}
+.desk .navy nav .div{width:1px;height:20px;background:rgba(244,239,230,.3)}
+.desk .navy nav .cta{border:1.5px solid #f4efe6;border-radius:999px;padding:6px 18px}
+.desk .search{height:64px;display:flex;align-items:center;padding:0 80px;border-bottom:1px solid #e2dacb}
+.desk .search div{width:520px;height:44px;border:1px solid #1d2433;border-radius:999px;background:#fff;padding:0 18px;display:flex;align-items:center;color:#8a8f9c;font-size:15px}
+.desk .panel{position:absolute;left:0;right:0;top:120px;padding:28px 80px 32px;border-width:0 0 1px;box-shadow:0 10px 24px rgba(29,36,51,.14)}
+.desk .head{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
+.desk .head h2{font-size:44px}
+.desk .head p{font-size:14px}
+.desk .pills{margin-bottom:24px}
+.desk .rowwrap{display:flex;align-items:center;gap:16px}
+.desk .row{gap:20px;flex:1}
+.desk .artist{width:116px}
+.desk .body{padding:28px 80px 60px}
+</style></head>
+<body>
+
+<p class="cap">Phone · 375 px · after tapping "Artists" in the ☰ drawer</p>
+<div class="page phone">
+  <div class="top"><span class="burger">&#9776;</span><span class="logo"><i></i>SPINDLE</span></div>
+  <section class="panel">
+    <h2 class="bc">Artists</h2>
+    <p class="meta mu">11 artists · Illustrative data</p>
+    <nav class="pills"><a class="on" href="#">All</a><a href="#">Rock</a><a href="#">Classical</a><a href="#">Electronic</a><a href="#">Jazz</a><a href="#">Fado</a><a href="#">Hip-hop</a></nav>
+    <div class="row">
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amalia_Rodrigues%2C_Bestanddeelnr_922-1813_%28cropped%29.jpg?width=240"><b>Amália Rodrigues</b><span>Fado · 1 record</span></a>
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Alex_Turner_of_the_Arctic_Monkeys.jpg?width=240"><b>Arctic Monkeys</b><span>Rock · 4 records</span></a>
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Awolnation_at_Spangdahlem_Air_Base_9180205_%28Aaron_Bruno%29.jpg?width=240"><b>AWOLNATION</b><span>Electronic · 1 record</span></a>
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bj%C3%B6rk_and_the_Swan_Dress.jpg?width=240"><b>Björk</b><span>Electronic · 1 record</span></a>
+    </div>
+  </section>
+  <div class="under" style="padding:24px 20px 40px"><p class="bc" style="font-size:34px">Find the right pressing</p><p class="mu" style="margin-top:8px">The page under the panel (home), dimmed here only to show the panel.</p></div>
+</div>
+
+<p class="cap">Desktop · 1280 px · "Artists" open, All selected</p>
+<div class="page desk" style="height:640px">
+  <div class="navy"><span class="logo"><i></i>SPINDLE</span>
+    <nav><span class="on">Artists</span><span>Events</span><span class="div"></span><span>Log in</span><span class="cta">Sell for free</span></nav></div>
+  <div class="search"><div>Search an album or artist</div></div>
+  <div class="body under"><p class="bc" style="font-size:72px">Find the right pressing</p><p class="mu" style="margin-top:12px">The page under the panel (home), dimmed here only to show the panel.</p></div>
+  <section class="panel">
+    <div class="head"><h2 class="bc">Artists</h2><p class="mu">11 artists · Illustrative data</p></div>
+    <nav class="pills"><a class="on" href="#">All</a><a href="#">Rock</a><a href="#">Classical</a><a href="#">Electronic</a><a href="#">Jazz</a><a href="#">Fado</a><a href="#">Hip-hop</a></nav>
+    <div class="rowwrap">
+      <div class="row">
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amalia_Rodrigues%2C_Bestanddeelnr_922-1813_%28cropped%29.jpg?width=240"><b>Amália Rodrigues</b><span>Fado · 1 record</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Alex_Turner_of_the_Arctic_Monkeys.jpg?width=240"><b>Arctic Monkeys</b><span>Rock · 4 records</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Awolnation_at_Spangdahlem_Air_Base_9180205_%28Aaron_Bruno%29.jpg?width=240"><b>AWOLNATION</b><span>Electronic · 1 record</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bj%C3%B6rk_and_the_Swan_Dress.jpg?width=240"><b>Björk</b><span>Electronic · 1 record</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/David_Bowie_%28135687113%29_%28cropped%29.jpeg?width=240"><b>David Bowie</b><span>Rock · 4 records</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/20180603_N%C3%BCrnberg_Rock_im_Park_Kaleo_0171.jpg?width=240"><b>Kaleo</b><span>Rock · 4 records</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ludovico_Einaudi_in_Tehran_10.jpg?width=240"><b>Ludovico Einaudi</b><span>Classical · 8 records</span></a>
+        <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Miles_Davis_Press_Photo.jpg?width=240"><b>Miles Davis</b><span>Jazz · 1 record</span></a>
+      </div>
+      <span class="more" aria-label="More artists">&rsaquo;</span>
+    </div>
+  </section>
+</div>
+
+<p class="cap">Desktop · the three artists behind "›" (Nas, Pink Floyd, Radiohead): shown here only to check their photos</p>
+<div class="page desk" style="height:auto">
+  <section class="panel" style="position:static;box-shadow:none;border:0">
+    <div class="row">
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nas-04.jpg?width=240"><b>Nas</b><span>Hip-hop · 1 record</span></a>
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pink_Floyd_1967_with_Syd_Barrett_%28higher_quality%29.jpg?width=240"><b>Pink Floyd</b><span>Rock · 4 records</span></a>
+      <a class="artist" href="#"><img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Thom_Yorke_%282013%29.jpg?width=240"><b>Radiohead</b><span>Rock · 4 records</span></a>
+    </div>
+  </section>
+</div>
+
+</body></html>
