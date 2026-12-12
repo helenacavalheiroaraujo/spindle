@@ -28,6 +28,7 @@ test("'Artists' in the menu opens /artists, selected there; no panel opens", asy
 test("the page: heading, count, the pills in order and the 11 artists alphabetically, each with photo and line", async ({ page }) => {
   await page.goto("/artists");
   await expect(page.getByText("11 artists · Illustrative data")).toBeVisible();
+  await expect(page.getByRole("searchbox")).toHaveCount(0); // no search bar on this page (DECISIONS 2026-12-12)
   await expect(page.getByRole("group", { name: "Genre" }).getByRole("button")).toHaveText(["All", "Rock", "Classical", "Electronic", "Jazz", "Fado", "Hip-hop"]);
   await expect(page.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
   await expect(names(page)).toHaveText(ALL);
@@ -61,5 +62,6 @@ test("choosing an artist opens their page; 'Artists' stays selected", async ({ p
   await grid(page).getByRole("link", { name: /^Nas/ }).click();
   await expect(page).toHaveURL("/artists/nas");
   await expect(page.getByRole("heading", { level: 1, name: "Nas" })).toBeVisible();
+  if (!isMobile) await expect(page.getByRole("searchbox")).toBeVisible(); // an artist's page keeps the desktop search
   await expect(await artistsLink(page, isMobile)).toHaveAttribute("aria-current", "page");
 });
