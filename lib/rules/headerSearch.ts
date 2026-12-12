@@ -4,6 +4,11 @@
 // browse events, and the search pushed its headline off the grid.
 const WITHOUT_SEARCH = ["/sell", "/cart", "/checkout", "/account", "/events"];
 
+// "Create a listening event" (story 40) has none either (owner's choice, 12 Dec 2026): the seller is there to set up
+// an event, not to look for records.
+const NEW_EVENT = /^\/listings\/[^/]+\/events\/new\/?$/;
+
 export function showsHeaderSearch(path: string): boolean {
+  if (NEW_EVENT.test(path)) return false;
   return !WITHOUT_SEARCH.some((start) => path === start || path.startsWith(`${start}/`));
 }

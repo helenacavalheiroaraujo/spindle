@@ -95,7 +95,7 @@ test("signed out or someone else's listing: no button; the form's address goes b
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is it really this one?");
 });
 
-test("not connected to OnPlan: the button shows; the form's page explains and links to Account details, no form", async ({ page }) => {
+test("not connected to OnPlan: the button shows; the form's page sells events and connects OnPlan in place, no form", async ({ page }) => {
   await openSignedIn(page, `/listings/${listingId}`);
   await expect(page.getByText("Your listing", { exact: true })).toBeVisible();
   await expect(createLink(page)).toBeVisible();
@@ -103,9 +103,14 @@ test("not connected to OnPlan: the button shows; the form's page explains and li
   await expect(page).toHaveURL(new RegExp(`/listings/${listingId}/events/new$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create a listening event");
   await expect(page.getByText("Homogenic · ")).toBeVisible(); // the pressing: album · actual version
-  await expect(page.getByRole("heading", { name: "Connect your OnPlan account first" })).toBeVisible();
-  await expect(page.getByText("Events are published on OnPlan in your name.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Go to Account details" })).toHaveAttribute("href", "/account/details");
+  // DECISIONS 2026-12-12: no back link, no header search; the OnPlan connect card is on the page.
+  await expect(page.getByRole("link", { name: "Back to your listing" })).toHaveCount(0);
+  await expect(page.getByTestId("header-search-strip")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Let buyers hear it before they buy" })).toBeVisible();
+  await expect(page.getByText("connect your OnPlan account first")).toBeVisible();
+  const onplan = page.getByRole("form", { name: "OnPlan" });
+  await expect(onplan.getByLabel("OnPlan code")).toBeVisible();
+  await expect(onplan.getByRole("button", { name: "Connect" })).toBeVisible();
   await expect(form(page)).toHaveCount(0);
   await screenshot(page, 40, "not-connected");
 });

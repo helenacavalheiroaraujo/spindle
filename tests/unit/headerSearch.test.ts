@@ -25,6 +25,9 @@ describe("showsHeaderSearch", () => {
     ["sell, one version", "/sell/versions/v1", false],
     ["events (DECISIONS 2026-12-12)", "/events", false],
     ["a page that only starts like events", "/eventsx", true],
+    ["create a listening event (DECISIONS 2026-12-12)", "/listings/l1/events/new", false],
+    ["create a listening event, trailing slash", "/listings/l1/events/new/", false],
+    ["one listing is still searchable", "/listings/l1/events", true],
   ])("%s → %s", (_name, path, expected) => {
     expect(showsHeaderSearch(path)).toBe(expected);
   });

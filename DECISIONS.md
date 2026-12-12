@@ -3,6 +3,10 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Create a listening event, not connected: connect OnPlan on the page
+- **Decision:** when the seller is not connected to OnPlan, the page has no "Back to your listing" and no header search. Under the title, a wide sand card sells listening events and OnPlan (heading, one line, three reasons) and holds the OnPlan connect card from Account details. Connecting there reloads the page with the form. The header search is also gone when the form shows; the form keeps its back link.
+- **Why:** owner's choice, 12 Dec 2026, after seeing the live page: the back link and search led away from the one thing to do, and sending the seller to Account details lost them. Replaces the "link to Account details" in story 40 (built, so the story file stays as it is).
+
 ## 2026-12-12 — For sale: a clearer weight in the listing panel
 - **Decision:** in Your account › For sale, the album title in each row uses the heading font (semibold condensed), 22 px on desktop and 20 px on phone. The open panel no longer repeats the album and version: its heading is "Edit listing". On phone the sheet covers the list, so a small line under "Edit listing" keeps the album and version. "Save changes" is outlined while nothing has changed and turns solid navy once something changes (no grey disabled button). The price stays bold.
 - **Why:** owner's choice (option A of three), 12 Dec 2026, after checking the live site: the album title was hard to see and the grey "Save changes" was the heaviest element. The headings rule in CLAUDE.md (semibold condensed) was not applied to the row title. Options B (row and panel as one card) and C (a record block with "Create a listening event" as the main button) changed behaviour and needed more work before the demo.

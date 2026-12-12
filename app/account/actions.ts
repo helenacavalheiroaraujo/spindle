@@ -196,6 +196,7 @@ export async function connectOnplanAction(_prev: OnplanConnectState, form: FormD
     return { status: "failed" };
   }
   revalidatePath("/account/details");
+  revalidatePath("/listings/[listingId]/events/new", "page"); // connecting from there shows the form (story 40)
   return { status: "done" };
 }
 

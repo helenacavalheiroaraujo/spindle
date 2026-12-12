@@ -18,11 +18,13 @@ export function OnplanSection({ link }: { link: OnplanLink | null }) {
   return card.connected ? (
     <Connected key="connected" username={card.username} activeEvents={link?.activeEvents ?? 0} />
   ) : (
-    <NotConnected key="not-connected" />
+    <OnplanConnectForm key="not-connected" />
   );
 }
 
-function NotConnected() {
+// Also used on "Create a listening event" when the seller is not connected (story 40, DECISIONS 2026-12-12):
+// connecting there reloads that page with the form.
+export function OnplanConnectForm({ className = CARD }: { className?: string }) {
   const [state, action, pending] = useActionState(connectOnplanAction, connectInitial);
   const [dismissed, setDismissed] = useState<OnplanConnectState | null>(null);
   // The code lives here, so it is kept as typed after a refusal and after "Try again" (a form action empties its fields).
@@ -37,7 +39,7 @@ function NotConnected() {
   }
 
   return (
-    <form action={action} noValidate aria-label="OnPlan" className={CARD}>
+    <form action={action} noValidate aria-label="OnPlan" className={className}>
       {pending && <LoadingMask label="Connecting…" />}
       <h2 className="font-heading text-2xl leading-tight">OnPlan</h2>
       <p className="mt-2 text-navy/70">Paste the code from OnPlan (Profile → Connected apps).</p>

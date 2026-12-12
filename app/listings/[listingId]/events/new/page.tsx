@@ -13,7 +13,8 @@ import { NotConnected } from "./NotConnected";
 // Story 40 · "Create a listening event", its own page (docs/design/event-form-approved.html, option A).
 // Who gets the form is the rule eventFormAccess: signed out → the log-in window (story 29); a listing that is missing,
 // sold, removed or someone else's → back to the listing page, with no message (finding #88); not connected to OnPlan →
-// the explanation and the link, no form. The pressing shown is the listing's actual version: the event is about it.
+// a wide card that sells events and OnPlan, with the OnPlan connect card, no form and no "Back to your listing"
+// (DECISIONS 2026-12-12). The pressing shown is the listing's actual version: the event is about it.
 export default async function NewEventPage({ params }: { params: Promise<{ listingId: string }> }) {
   const { listingId } = await params;
   const user = await currentUser();
@@ -22,16 +23,18 @@ export default async function NewEventPage({ params }: { params: Promise<{ listi
   const access = eventFormAccess(l && { sellerId: l.sellerId, status: l.status }, me, true, link !== null);
   if (access === "back_to_listing" || !l) redirect(`/listings/${listingId}`);
 
+  const connected = access === "form";
   return (
-    <main className="px-4 pb-16 page-main page-form">
+    // Not connected: the full page width for the OnPlan card; the form keeps its narrow column.
+    <main className={`px-4 pb-16 page-main ${connected ? "page-form" : ""}`}>
       <Header />
       <div>
-        <BackLink href={`/listings/${listingId}`}>Back to your listing</BackLink>
-        <h1 className="mt-4 font-heading text-4xl leading-tight">Create a listening event</h1>
+        {connected && <BackLink href={`/listings/${listingId}`}>Back to your listing</BackLink>}
+        <h1 className={`font-heading text-4xl leading-tight ${connected ? "mt-4" : "mt-6"}`}>Create a listening event</h1>
         <p className="mt-1 text-navy/70">
           {l.albumTitle} · {l.actualVersionName}
         </p>
-        {access === "form" ? <EventForm listingId={listingId} /> : <NotConnected />}
+        {connected ? <EventForm listingId={listingId} /> : <NotConnected />}
       </div>
     </main>
   );
