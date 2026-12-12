@@ -24,7 +24,7 @@
 - [ ] All the artist's albums, newest first; same rows and the same taps as the genre page
 - [ ] "Newest first · Illustrative data" above the list
 - [ ] "Photo credits" under the list (375 px and 1280 px) and in the desktop footer
-- [ ] The credits page lists the 11 artists with author, licence and "cropped", each linked, and the line about endorsement
+- [ ] The credits page lists the 11 artists with author, licence and "cropped", each linked (a public-domain photo has no licence link: "Public domain" is plain text), and the line about endorsement
 - [ ] An unknown slug shows "page not found"
 - [ ] Loading: the shared `LoadingMask`; error: the shared `ErrorScreen` with "Try again"
 - [ ] 375 px (one column) and 1280 px (two columns)
