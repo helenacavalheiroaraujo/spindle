@@ -172,7 +172,8 @@ function Row({ listing: l, chevron = false }: { listing: MyListing; chevron?: bo
         <span aria-hidden className="h-14 w-14 shrink-0 rounded-lg border border-line bg-white/60" />
       )}
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold">{l.albumTitle}</span>
+        {/* DECISIONS 2026-12-12: the title in the heading font, so it reads first. */}
+        <span className="block truncate font-heading text-xl leading-tight lg:text-[22px]">{l.albumTitle}</span>
         <span className="block text-sm text-navy/70">
           {l.versionName} · {l.condition.name} ({l.condition.code})
         </span>
@@ -278,11 +279,12 @@ function Sheet({
         className="fixed inset-x-0 bottom-0 z-30 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-line bg-cream p-5 shadow-2xl lg:static lg:mt-3 lg:z-0 lg:max-h-none lg:rounded-3xl lg:bg-white/60 lg:shadow-none"
       >
         {pending && <LoadingMask label="Saving…" />}
+        {/* DECISIONS 2026-12-12: the panel does not repeat the listing above it. On phone the sheet covers the list, so the album stays there. */}
         <div className="flex items-start gap-3">
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{l.albumTitle}</span>
-            <span className="block text-sm text-navy/70">
-              {l.versionName} · {l.condition.name} ({l.condition.code})
+            <h2 className="font-heading text-[28px] leading-none">Edit listing</h2>
+            <span className="mt-1 block text-sm text-navy/70 lg:hidden">
+              {l.albumTitle} · {l.versionName} · {l.condition.name} ({l.condition.code})
             </span>
           </span>
           <button type="button" onClick={onClose} className="min-h-11 text-sm font-semibold underline">
@@ -380,7 +382,7 @@ function Sheet({
                 type="button"
                 onClick={save}
                 disabled={!valid || !changed || pending}
-                className="mt-4 min-h-12 w-full rounded-full bg-navy px-6 font-semibold text-cream disabled:cursor-not-allowed disabled:bg-navy/40"
+                className="mt-4 min-h-12 w-full rounded-full border border-navy bg-navy px-6 font-semibold text-cream disabled:cursor-not-allowed disabled:bg-transparent disabled:text-navy"
               >
                 Save changes
               </button>

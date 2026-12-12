@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For sale panel: clearer weight (option A, approved 12 Dec 2026)</title>
+<!-- Approved design, option A of three (DECISIONS 2026-12-12, "For sale: a clearer weight in the listing panel"). Desktop shown; the phone keeps the bottom sheet with the same heading and buttons. -->
+<style>
+body{background:#f6efe6;color:#1d2433;font-family:Inter,system-ui,sans-serif;padding:24px;max-width:900px;margin:auto}
+.h{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;line-height:1}
+.row{background:#efe3cc;border:1px solid #d9c9a8;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.cov{width:56px;height:56px;border:1px solid #ddd;border-radius:8px;background:#fff}
+.mut{font-size:14px;color:#5b6170}
+.tag{display:inline-block;background:#fff;border:1px solid #e3d9c8;border-radius:999px;font-size:13px;padding:2px 10px;margin-top:4px}
+.card{background:#fffdf8;border:1px solid #e3d9c8;border-radius:24px;padding:20px;margin-top:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c{border:1px solid #e3d9c8;border-radius:12px;padding:10px 12px}
+.c.sel{background:#1d2433;color:#f6efe6}
+.pill{border-radius:999px;font-weight:600;padding:12px;text-align:center;margin-top:10px}
+.out{border:1.5px solid #1d2433}
+.nav{background:#1d2433;color:#f6efe6}
+.red{border:1.5px solid #9a3b2a;color:#9a3b2a}
+</style>
+</head>
+<body>
+<div class="row"><div class="cov"></div><div style="flex:1"><div class="h" style="font-size:22px">The Wall</div><div class="mut">First pressing · Near mint (NM)</div><span class="tag">● Check</span></div><div style="font-weight:700;font-size:18px">€30 ›</div></div>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h" style="font-size:28px">Edit listing</div><span style="font-size:14px;font-weight:600;text-decoration:underline">Close</span></div>
+  <div class="mut" style="margin-top:6px">The version can't be changed.</div>
+  <div class="g">
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Condition</div>
+      <div class="cond"><div class="c sel">Near mint<br><span style="font-size:13px">NM. No marks</span></div><div class="c">Very good</div><div class="c">Good</div><div class="c">Fair</div></div></div>
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Price</div>
+      <div style="font-weight:700;font-size:18px">€ 30 <span class="mut" style="font-weight:400">Typical for this pressing: €60–€120</span></div>
+      <div class="pill out">Save changes <span class="mut" style="font-weight:400">(outlined while nothing changed)</span></div>
+      <div class="pill nav">Save changes <span style="font-weight:400;opacity:.8">(solid once something changes)</span></div>
+      <div class="pill out">Create a listening event</div>
+      <div class="pill red">Remove listing</div></div>
+  </div>
+</div>
+<p class="mut">Illustrative data.</p>
+</body>
+</html>

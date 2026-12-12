@@ -3,6 +3,10 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — For sale: a clearer weight in the listing panel
+- **Decision:** in Your account › For sale, the album title in each row uses the heading font (semibold condensed), 22 px on desktop and 20 px on phone. The open panel no longer repeats the album and version: its heading is "Edit listing". On phone the sheet covers the list, so a small line under "Edit listing" keeps the album and version. "Save changes" is outlined while nothing has changed and turns solid navy once something changes (no grey disabled button). The price stays bold.
+- **Why:** owner's choice (option A of three), 12 Dec 2026, after checking the live site: the album title was hard to see and the grey "Save changes" was the heaviest element. The headings rule in CLAUDE.md (semibold condensed) was not applied to the row title. Options B (row and panel as one card) and C (a record block with "Create a listening event" as the main button) changed behaviour and needed more work before the demo.
+
 ## 2026-12-12 — For sale on desktop: one column, the panel opens under the listing
 - **Decision:** on desktop, Your account › For sale is one column. Tapping a listing on sale opens its panel (condition, photos, price, "Save changes", "Create a listening event", "Remove listing") right under that listing, full width, with its content in two columns; the listings after it move down. "Close" or tapping the listing again closes it. Only one panel is open at a time. "Sell a record" stays at the end of the list. The phone keeps the sheet from the bottom.
 - **Why:** owner's choice (option C, panel under the tapped listing), 12 Dec 2026, after seeing the live page: the short listing column beside the tall panel left two columns of very different heights. Under the tapped listing, rather than at the end of the list, so a seller with many listings sees what opened.
