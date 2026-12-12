@@ -11,3 +11,10 @@ test-results/
 playwright-report/
 supabase/.temp/
 .ux-review/
+
+# Local files, not part of the app
+.DS_Store
+.check-tmp.mjs
+Entrega/
+docs/demo-script.pdf
+docs/submission/spindle-submission.pdf
