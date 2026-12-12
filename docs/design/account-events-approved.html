@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account, Events tab: approved design (story 40)</title>
+<!-- Approved by the owner on 12 Dec 2026 (drawn in the chat: option A of 2, one list; then "past events go to the end").
+     Option B (two filters, Upcoming / Past and cancelled, as in For sale) was not chosen.
+     Where: Your account, a tab "Events" between For sale and Details, /account/events. The tab count (sand badge)
+       shows only published events that have not started (Q8).
+     One list of all my events. Order: events that have not started (published or cancelled), soonest first;
+       then past events, at the end of the list, most recent first.
+     Each row: the record's cover, "[type] · [status pill]", the event title, "[album] · [version]", "[day date] · [time] · [place]".
+       Published and not started: an outlined "Cancel event". Cancelled and past rows are greyed, with their pill
+       ("Cancelled" or "Past") and no button. The status is always a word, never colour alone.
+     Cancel: a window, the same as "Remove this listing?" in My listings: "Cancel this event?",
+       the line "People who planned to go will no longer see it.", "Keep it" (outlined) and "Cancel event" (navy).
+     No events: a card "No events yet", the line "Open one of your listings to create a listening event."
+       and a navy "See your listings" (opens the For sale tab).
+     Phone (375 px) and desktop (1280 px): one column, as the other account tabs.
+     Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.row-of{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;padding:20px}
+.phone{width:375px;font-size:15px;line-height:1.45}
+.desk{width:1000px;font-size:16px;line-height:1.5}
+.desk .col{width:672px}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1}
+.mu{color:#5b6070}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #e2dacb;margin:8px 0 12px;font-weight:600}
+.tabs span{padding:12px 0;color:#5b6070;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs .on{color:#1d2433;border-color:#1d2433}
+.n{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;background:#f1e6d0;border:1px solid #e2dacb;border-radius:999px;font-size:12px;margin-left:6px}
+.ev{background:#fffdf9;border:1px solid #e2dacb;border-radius:16px;padding:14px;margin-top:10px;display:flex;gap:12px}
+.cv{width:56px;height:56px;border-radius:8px;background:#d8cfbf;border:1px solid #e2dacb;flex-shrink:0}
+.st{display:inline-block;border:1px solid #e2dacb;border-radius:999px;padding:0 8px;font-size:13px}
+.dim{opacity:.6}
+.btn{min-height:44px;border-radius:999px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;margin-top:8px}
+.navy{background:#1d2433;color:#faf8f3}
+.line{border:1px solid #1d2433;color:#1d2433}
+.back{background:rgba(29,36,51,.5);border-radius:16px;padding:120px 24px;width:375px}
+.win{background:#f4efe6;border-radius:24px;padding:24px}
+.win h2{font-size:30px;margin-bottom:8px}
+.two{display:flex;gap:12px;margin-top:20px}.two>*{flex:1;padding:0}
+.card{background:#fffdf9;border:1px solid #e2dacb;border-radius:16px;padding:20px}
+</style></head><body>
+
+<p class="cap">Phone · 375 px · the Events tab</p>
+<div class="page phone">
+  <div class="tabs"><span>Orders</span><span>For sale</span><span class="on">Events<span class="n">2</span></span><span>Details</span></div>
+  <div class="ev"><div class="cv"></div><div>
+    <p class="mu">Listening session · <span class="st">Published</span></p>
+    <b>Listening session: OK Computer</b>
+    <p class="mu">OK Computer · 2012 Reissue</p>
+    <p class="mu">Sun 20 Dec · 18:00 · Loja Discos, Rua X, Porto</p>
+    <span class="btn line">Cancel event</span>
+  </div></div>
+  <div class="ev dim"><div class="cv"></div><div>
+    <p class="mu">Listening session · <span class="st">Cancelled</span></p>
+    <b>First listen</b>
+    <p class="mu">OK Computer · 2012 Reissue</p>
+    <p class="mu">Sun 27 Dec · 18:00 · Loja Discos, Rua X, Porto</p>
+  </div></div>
+  <div class="ev"><div class="cv"></div><div>
+    <p class="mu">Demonstration · <span class="st">Published</span></p>
+    <b>Ziggy on a Rega</b>
+    <p class="mu">The Rise and Fall of Ziggy Stardust · 2012 Remaster</p>
+    <p class="mu">Sat 9 Jan · 16:00 · Casa X, Porto</p>
+    <span class="btn line">Cancel event</span>
+  </div></div>
+  <div class="ev dim"><div class="cv"></div><div>
+    <p class="mu">Demonstration · <span class="st">Past</span></p>
+    <b>Opening night</b>
+    <p class="mu">OK Computer · 2012 Reissue</p>
+    <p class="mu">Sat 5 Dec · 17:00 · Loja Discos, Rua X, Porto</p>
+  </div></div>
+</div>
+
+<div class="row-of">
+<div>
+<p class="cap">Phone · 375 px · cancel</p>
+<div class="back"><div class="win">
+  <h2 class="bc">Cancel this event?</h2>
+  <p class="mu">People who planned to go will no longer see it.</p>
+  <div class="two"><span class="btn line">Keep it</span><span class="btn navy">Cancel event</span></div>
+</div></div>
+</div>
+<div>
+<p class="cap">Phone · 375 px · no events</p>
+<div class="page phone">
+  <div class="tabs"><span>Orders</span><span>For sale</span><span class="on">Events</span><span>Details</span></div>
+  <div class="card"><b>No events yet</b><p class="mu">Open one of your listings to create a listening event.</p></div>
+  <span class="btn navy" style="margin-top:16px">See your listings</span>
+</div>
+</div>
+</div>
+
+<p class="cap">Desktop · 1280 px · the same list, one column, as the other account tabs</p>
+<div class="page desk"><div class="col">
+  <div class="tabs"><span>Orders</span><span>For sale</span><span class="on">Events<span class="n">2</span></span><span>Details</span></div>
+  <div class="ev"><div class="cv"></div><div style="flex:1">
+    <p class="mu">Listening session · <span class="st">Published</span></p>
+    <b>Listening session: OK Computer</b>
+    <p class="mu">OK Computer · 2012 Reissue · Sun 20 Dec · 18:00 · Loja Discos, Rua X, Porto</p>
+  </div><span class="btn line" style="align-self:center;margin:0">Cancel event</span></div>
+  <div class="ev dim"><div class="cv"></div><div>
+    <p class="mu">Demonstration · <span class="st">Past</span></p>
+    <b>Opening night</b>
+    <p class="mu">OK Computer · 2012 Reissue · Sat 5 Dec · 17:00 · Loja Discos, Rua X, Porto</p>
+  </div></div>
+</div></div>
+
+</body></html>

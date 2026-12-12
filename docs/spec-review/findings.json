@@ -3,8 +3,8 @@
     "project": "Spindle MVP",
     "spec": "SPEC.md",
     "report_url": "https://claude.ai/artifact/PchuNbupSCnaJLc66G2AMe",
-    "iteration": 8,
-    "updated": "2026-12-11T19:00:00+00:00"
+    "iteration": 9,
+    "updated": "2026-12-12T20:00:00+00:00"
   },
   "iterations": [
     {
@@ -46,6 +46,11 @@
       "n": 8,
       "date": "2026-12-11",
       "note": "Story 47 reviewed before it is built."
+    },
+    {
+      "n": 9,
+      "date": "2026-12-12",
+      "note": "Story 40 reviewed before it is built (quick review, story 40 only)."
     }
   ],
   "findings": [
@@ -2956,6 +2961,176 @@
         "date": "2026-12-11",
         "decision": "OnPlan reads `format` only from the version's `pressing`; each copy's `pressing` (story 42, tested) stays as built. Owner, 11 Dec 2026."
       }
+    },
+    {
+      "id": 87,
+      "stories": [
+        "40"
+      ],
+      "type": "Ambiguity",
+      "severity": "Low",
+      "title": "A cancelled event whose date has passed: which pill, and where in the Events tab",
+      "evidence": [
+        {
+          "source": "specs/stories/story-40-pressing-event.md",
+          "where": "Acceptance criteria",
+          "quote": "The Events tab lists all my events: those not started (published or cancelled) soonest first, then past events at the end, most recent first"
+        },
+        {
+          "source": "specs/stories/story-40-pressing-event.md",
+          "where": "Edge cases",
+          "quote": "Past events stay in the Events tab, marked \"Past\", without \"Cancel event\""
+        }
+      ],
+      "proposal": {
+        "file": "specs/stories/story-40-pressing-event.md",
+        "section": "Edge cases",
+        "current": "Past events stay in the Events tab, marked \"Past\", without \"Cancel event\"",
+        "proposed": "Past events stay in the Events tab, marked \"Past\", without \"Cancel event\"; a cancelled event whose date has passed stays \"Cancelled\" and sits with the past events at the end"
+      },
+      "question": "Q56",
+      "status": "resolved",
+      "first_seen": 9,
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-12-12",
+        "decision": "A cancelled event whose date has passed stays \"Cancelled\" and sits with the past events at the end, most recent first. Owner, 12 Dec 2026."
+      }
+    },
+    {
+      "id": 88,
+      "stories": [
+        "40"
+      ],
+      "type": "Gap",
+      "severity": "Low",
+      "title": "No screen for a form address that is refused (listing sold, removed or not mine)",
+      "evidence": [
+        {
+          "source": "specs/stories/story-40-pressing-event.md",
+          "where": "Use cases",
+          "quote": "Listing sold or removed, or not mine → no button; opening the form's address directly is refused"
+        }
+      ],
+      "proposal": {
+        "file": "specs/stories/story-40-pressing-event.md",
+        "section": "Use cases 4; Acceptance criteria 2",
+        "current": "opening the form's address directly is refused / cannot get an event, even by opening the form's address directly",
+        "proposed": "opening the form's address directly takes me back to the listing page, with no message / cannot get an event; opening the form's address directly goes back to the listing page and saves nothing"
+      },
+      "question": "Q57",
+      "status": "resolved",
+      "first_seen": 9,
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-12-12",
+        "decision": "Option B: a refused form address goes back to the listing page, with no message (lowest cost and risk; it never happens in the demo). Owner, 12 Dec 2026."
+      }
+    },
+    {
+      "id": 89,
+      "stories": [
+        "40"
+      ],
+      "type": "Inconsistency",
+      "severity": "Low",
+      "title": "The criterion says \"Cancel keeps the event\"; the design's button is \"Keep it\"",
+      "evidence": [
+        {
+          "source": "specs/stories/story-40-pressing-event.md",
+          "where": "Acceptance criteria",
+          "quote": "Cancel asks first; Cancel keeps the event"
+        },
+        {
+          "source": "docs/design/account-events-approved.html",
+          "where": "Phone · cancel",
+          "quote": "Keep it"
+        }
+      ],
+      "proposal": {
+        "file": "specs/stories/story-40-pressing-event.md",
+        "section": "Acceptance criteria",
+        "current": "Cancel asks first; Cancel keeps the event; confirming makes it \"Cancelled\", greyed, and hides it from buyers",
+        "proposed": "Cancel asks first (\"Cancel this event?\"); \"Keep it\" keeps the event; \"Cancel event\" makes it \"Cancelled\", greyed, and hides it from buyers"
+      },
+      "question": null,
+      "status": "resolved",
+      "first_seen": 9,
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-12-12",
+        "decision": "Approved as proposed: the criterion uses the design's buttons \"Keep it\" and \"Cancel event\". Owner, 12 Dec 2026."
+      }
+    },
+    {
+      "id": 90,
+      "stories": [
+        "40"
+      ],
+      "type": "Gap",
+      "severity": "Low",
+      "title": "Two events of the same pressing at the same date and time are allowed, but the contract mistakes them for one",
+      "evidence": [
+        {
+          "source": "DECISIONS.md",
+          "where": "2026-12-11 — OnPlan contract: events link to a version",
+          "quote": "Matching by `record` + `date` + `start_time` can mistake two events of the same version at the same time."
+        },
+        {
+          "source": "specs/stories/story-40-pressing-event.md",
+          "where": "Acceptance criteria",
+          "quote": "Type, title, date, start time and place are required; description optional; limits 80 / 120 / 500; a start in the past is refused"
+        }
+      ],
+      "proposal": {
+        "file": "specs/stories/story-40-pressing-event.md",
+        "section": "Acceptance criteria 4; Non-functional",
+        "current": "limits 80 / 120 / 500; a start in the past is refused",
+        "proposed": "limits 80 / 120 / 500; a start in the past is refused; a second published event of mine for the same pressing at the same date and start time is refused (\"You already have an event for this pressing at this time.\") / refusal `duplicate_event`"
+      },
+      "question": "Q58",
+      "status": "resolved",
+      "first_seen": 9,
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-12-12",
+        "decision": "Option A: refuse a second published event of the seller for the same pressing at the same date and start time (`duplicate_event`); a cancelled event does not count. Owner, 12 Dec 2026, on the assistant's advice."
+      }
+    },
+    {
+      "id": 91,
+      "stories": [
+        "40"
+      ],
+      "type": "Inconsistency",
+      "severity": "Low",
+      "title": "The form asks for a type, but `POST /events` has no type field; the story records no open point",
+      "evidence": [
+        {
+          "source": "specs/stories/story-40-pressing-event.md",
+          "where": "Scope",
+          "quote": "Form: type (Listening session / Demonstration), title, date, start time (Lisbon), place, description (optional)."
+        },
+        {
+          "source": "docs/assignment-3/api-contract-v1.md",
+          "where": "POST /events",
+          "quote": "Required: `spindle_account_id`, `title`, `date`, `start_time`, `location`."
+        }
+      ],
+      "proposal": {
+        "file": "specs/stories/story-40-pressing-event.md",
+        "section": "Open points (new section, as in story 43)",
+        "current": "",
+        "proposed": "## Open points\n- `POST /events` has no field for the type (Listening session / Demonstration): to agree with OnPlan (Sofia) before the API phase. Local only in this story, so it does not block it."
+      },
+      "question": null,
+      "status": "resolved",
+      "first_seen": 9,
+      "resolution": {
+        "iteration": 9,
+        "date": "2026-12-12",
+        "decision": "Approved as proposed: an Open points section records that the type has no field in POST /events, to agree with Sofia before the API phase. Owner, 12 Dec 2026."
+      }
     }
   ],
   "coverage": [
@@ -3106,6 +3281,22 @@
     {
       "story": "47",
       "title": "A pressing others can read",
+      "tested": false,
+      "template": {
+        "story": true,
+        "scope": true,
+        "criteria": true
+      },
+      "checks": {
+        "criteria": "done",
+        "states": "done",
+        "data": "done",
+        "design": "done"
+      }
+    },
+    {
+      "story": "40",
+      "title": "An event about my pressing",
       "tested": false,
       "template": {
         "story": true,
@@ -3505,6 +3696,27 @@
       "question": "Accept that a copy's `pressing` has no `format` (story 42 is tested), or carry it in a new story?",
       "status": "answered",
       "answer": "Accept the difference (option A): OnPlan uses only the version pressing. Owner, 11 Dec 2026."
+    },
+    {
+      "id": "Q56",
+      "finding": 87,
+      "question": "A cancelled event whose date has passed: pill \"Cancelled\" or \"Past\"? And does it sit with the past events at the end?",
+      "status": "answered",
+      "answer": "\"Cancelled\", at the end with the past events. Owner, 12 Dec 2026."
+    },
+    {
+      "id": "Q57",
+      "finding": 88,
+      "question": "Opening the form's address for a listing that is sold, removed or not mine shows what: the listing page's \"no longer available\" (finding #61), a plain message with \"Back to your listing\", or a redirect to the listing page?",
+      "status": "answered",
+      "answer": "Option B: back to the listing page, no message. Owner, 12 Dec 2026."
+    },
+    {
+      "id": "Q58",
+      "finding": 90,
+      "question": "Refuse a second event of the same pressing at the same date and start time now (local rule), or allow it and leave it to the API phase?",
+      "status": "answered",
+      "answer": "Option A: refuse now (`duplicate_event`). Owner, 12 Dec 2026."
     }
   ],
   "todo": [

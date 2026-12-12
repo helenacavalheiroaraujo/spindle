@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a listening event: approved design (story 40)</title>
+<!-- Approved by the owner on 12 Dec 2026 (drawn in the chat: option A of 3, own page; then its four states).
+     Where: its own page, /listings/{id}/events/new, opened from "Create a listening event" on the seller's own listing.
+       Options B (a window over the listing) and C (the form opened inside the listing) were not chosen.
+     Page: "‹ Back to your listing", the heading "Create a listening event", the pressing ("OK Computer · 2012 Reissue"), then the form:
+       Type (two pills, Listening session chosen first), Title, Date and Start time side by side, Place, Description (optional),
+       and the navy "Publish event".
+     Error: red field border and the message under it, as in Connect OnPlan. Start in the past: "Choose a date and time that has not passed."
+     Not connected to OnPlan: the same heading and pressing, then a card "Connect your OnPlan account first",
+       the line "Events are published on OnPlan in your name." and a navy "Go to Account details"; no form.
+     After publishing: back on the listing page. Under "Your listing", an outlined "Create a listening event";
+       under it a sand box "Event published" with the link "See all your events" (until the page is left);
+       the new event shows in "Hear it before you buy".
+     Phone (375 px): one column. Desktop (1280 px): the same page as a narrow column on the left (page-form, as Account details).
+     Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.row-of{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;padding:20px}
+.phone{width:375px;font-size:15px;line-height:1.45}
+.desk{width:1000px;font-size:16px;line-height:1.5}
+.desk .col{width:448px}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1}
+h1.bc{font-size:34px;margin:8px 0 6px}
+.mu{color:#5b6070}
+.ghost{opacity:.4}
+.lb{margin-top:14px;font-size:15px}
+.field{min-height:48px;border:1px solid #e2dacb;background:#fffdf9;border-radius:14px;padding:0 14px;display:flex;align-items:center;margin-top:4px}
+.field.area{min-height:88px;align-items:flex-start;padding-top:12px}
+.field.bad{border-color:#a32d2d}
+.err{color:#a32d2d;font-size:14px;margin-top:6px}
+.two{display:flex;gap:12px}.two>*{flex:1}
+.pills{display:flex;gap:8px;margin-top:4px}
+.pills span{border:1px solid #1d2433;border-radius:999px;min-height:44px;padding:0 16px;display:flex;align-items:center;font-weight:600}
+.pills .on{background:#1d2433;color:#faf8f3}
+.btn{min-height:48px;border-radius:999px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 24px;margin-top:20px}
+.navy{background:#1d2433;color:#faf8f3}
+.line{border:1px solid #1d2433;color:#1d2433;margin-top:10px}
+.card{background:#faf8f3;border:1px solid #e2dacb;border-radius:16px;padding:20px;margin-top:16px}
+.card h2{font-size:24px;margin-bottom:8px}
+.sand{background:#f1e6d0;border:1px solid #e2dacb;border-radius:16px;padding:14px 16px;margin-top:12px}
+.sand a{color:#1d2433;font-weight:600;text-decoration:underline}
+.ev{background:#faf8f3;border:1px solid #e2dacb;border-radius:16px;padding:14px;margin-top:8px}
+.pill{display:inline-block;border:1px solid #e2dacb;border-radius:999px;padding:2px 10px;font-size:13px;color:#5b6070}
+</style></head><body>
+
+<p class="cap">Phone · 375 px · the form, with an error</p>
+<div class="page phone">
+  <p class="mu">‹ Back to your listing</p>
+  <h1 class="bc">Create a listening event</h1>
+  <p class="mu">OK Computer · 2012 Reissue</p>
+  <p class="lb">Type</p>
+  <div class="pills"><span class="on">Listening session</span><span>Demonstration</span></div>
+  <p class="lb">Title</p><div class="field">Listening session: OK Computer</div>
+  <div class="two">
+    <div><p class="lb">Date</p><div class="field bad">10 Dec 2026</div></div>
+    <div><p class="lb">Start time</p><div class="field">18:00</div></div>
+  </div>
+  <p class="err">Choose a date and time that has not passed.</p>
+  <p class="lb">Place</p><div class="field">Loja Discos, Rua X, Porto</div>
+  <p class="lb">Description (optional)</p><div class="field area">Bring your headphones.</div>
+  <div class="btn navy">Publish event</div>
+</div>
+
+<div class="row-of">
+<div>
+<p class="cap">Phone · 375 px · not connected to OnPlan</p>
+<div class="page phone">
+  <p class="mu">‹ Back to your listing</p>
+  <h1 class="bc">Create a listening event</h1>
+  <p class="mu">OK Computer · 2012 Reissue</p>
+  <div class="card"><h2 class="bc">Connect your OnPlan account first</h2>
+    <p class="mu">Events are published on OnPlan in your name.</p>
+    <div class="btn navy">Go to Account details</div>
+  </div>
+</div>
+</div>
+<div>
+<p class="cap">Phone · 375 px · the listing, after publishing</p>
+<div class="page phone">
+  <p class="bc ghost" style="font-size:30px">€32.00</p>
+  <div class="btn line" style="margin-top:12px">Your listing</div>
+  <div class="btn line">Create a listening event</div>
+  <div class="sand"><b>Event published</b><br><a href="#">See all your events</a></div>
+  <h2 class="bc" style="font-size:24px;margin-top:20px">Hear it before you buy <span class="pill">Illustrative data</span></h2>
+  <div class="ev"><p class="mu">Listening session</p><b>Listening session: OK Computer</b><p class="mu">Sun 20 Dec · 18:00 · Loja Discos, Rua X, Porto</p><p class="mu">0 going</p></div>
+</div>
+</div>
+</div>
+
+<p class="cap">Desktop · 1280 px · the same page, a narrow column on the left (page-form)</p>
+<div class="page desk"><div class="col">
+  <p class="mu">‹ Back to your listing</p>
+  <h1 class="bc">Create a listening event</h1>
+  <p class="mu">OK Computer · 2012 Reissue</p>
+  <p class="lb">Type</p>
+  <div class="pills"><span class="on">Listening session</span><span>Demonstration</span></div>
+  <p class="lb">Title</p><div class="field"></div>
+  <div class="two">
+    <div><p class="lb">Date</p><div class="field"></div></div>
+    <div><p class="lb">Start time</p><div class="field"></div></div>
+  </div>
+  <p class="lb">Place</p><div class="field"></div>
+  <p class="lb">Description (optional)</p><div class="field area"></div>
+  <div class="btn navy" style="width:220px">Publish event</div>
+</div></div>
+
+</body></html>
