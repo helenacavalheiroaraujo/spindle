@@ -3,10 +3,11 @@ import { describe, expect, it } from "vitest";
 import { ACCOUNT_TABS, accountTabFor, afterLogOut, firstName, needsAccount, tabCount } from "@/lib/rules/accountTabs";
 
 describe("ACCOUNT_TABS", () => {
-  it("lists Orders, For sale and Account details, in that order, each with its own address", () => {
+  it("lists Orders, For sale, Events and Account details, in that order, each with its own address", () => {
     expect(ACCOUNT_TABS.map((t) => [t.label, t.href])).toEqual([
       ["Orders", "/account/orders"],
       ["For sale", "/account/for-sale"],
+      ["Events", "/account/events"], // story 40
       ["Account details", "/account/details"],
     ]);
   });
@@ -18,6 +19,7 @@ describe("accountTabFor", () => {
     ["/account/", "orders"],
     ["/account/orders", "orders"],
     ["/account/for-sale", "for-sale"],
+    ["/account/events", "events"], // story 40
     ["/account/details", "details"],
     ["/my-listings", null], // redirected by the server to /account/for-sale
     ["/account/other", null],
@@ -28,12 +30,14 @@ describe("accountTabFor", () => {
 });
 
 describe("tabCount", () => {
-  const counts = { orders: 2, forSale: 3 };
+  const counts = { orders: 2, forSale: 3, events: 4 };
   it.each([
     ["orders", counts, 2], // all the buyer's orders
     ["for-sale", counts, 3], // listings on sale
+    ["events", counts, 4], // published events not started (story 40)
     ["details", counts, null], // no number
-    ["orders", { orders: 0, forSale: 0 }, 0], // zero is shown
+    ["orders", { orders: 0, forSale: 0, events: 0 }, 0], // zero is shown
+    ["events", { orders: 0, forSale: 0, events: 0 }, 0],
     ["orders", null, null], // counts not loaded: no number
   ] as const)("%s with %o → %s", (tab, c, expected) => {
     expect(tabCount(tab, c)).toBe(expected);

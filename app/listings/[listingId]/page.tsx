@@ -20,6 +20,8 @@ import { SellerLine } from "@/components/SellerLine";
 import { SellerRating } from "@/components/SellerRating";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { ListingEvents } from "@/components/ListingEvents";
+import { CreateEventLink } from "@/components/CreateEventLink";
+import { showCreateEvent } from "@/lib/rules/newEvent";
 
 const one = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
 
@@ -37,7 +39,7 @@ export default async function ListingCheckPage({
   searchParams,
 }: {
   params: Promise<{ listingId: string }>;
-  searchParams: Promise<{ version?: string | string[]; priorities?: string | string[]; from?: string | string[]; notice?: string | string[] }>;
+  searchParams: Promise<{ version?: string | string[]; priorities?: string | string[]; from?: string | string[]; notice?: string | string[]; event?: string | string[] }>;
 }) {
   const { listingId } = await params;
   const query = await searchParams;
@@ -150,6 +152,11 @@ export default async function ListingCheckPage({
           </div>
         )}
       </div>
+
+      {/* Story 40: only on my own listing while it is on sale, whatever its light (a red listing can get an event, Q5). */}
+      {showCreateEvent({ sellerId: l.sellerId, status: l.status }, viewerId) && (
+        <CreateEventLink listingId={l.id} published={one(query.event) === "published"} />
+      )}
 
       </div>
 

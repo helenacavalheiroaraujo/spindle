@@ -16,6 +16,8 @@ import { saveRanking } from "@/lib/db/preferences";
 import { parsePriorities } from "@/lib/rules/priorities";
 import { connectOnplan, disconnectOnplan } from "@/lib/db/onplanLinks";
 import { onplanCodeError } from "@/lib/rules/onplanLink";
+import { currentProfileId } from "@/lib/db/profiles";
+import { cancelListingEvent } from "@/lib/db/listingEvents";
 
 export type LogOutState = { failed: boolean };
 
@@ -210,4 +212,22 @@ export async function disconnectOnplanAction(_prev: OnplanDisconnectState): Prom
   }
   revalidatePath("/", "layout"); // the cancelled events leave the Events page, version and listing pages
   return { status: "done" };
+}
+
+// "Cancel event" (story 40): the event becomes "Cancelled" and buyers no longer see it. Only the seller's own event,
+// only while it is published and has not started. "refused": that is no longer so (cancelled in another tab, or it has
+// started): the tab refreshes to the real status. "failed": anything unexpected (the shared error with "Try again").
+export type CancelEventState = { status: "ready" | "done" | "refused" | "failed" };
+
+export async function cancelEventAction(eventId: string, _prev: CancelEventState): Promise<CancelEventState> {
+  let result: "cancelled" | "not_your_event";
+  try {
+    const sellerId = await currentProfileId();
+    if (!sellerId) return { status: "failed" };
+    result = await cancelListingEvent(sellerId, eventId);
+  } catch {
+    return { status: "failed" };
+  }
+  revalidatePath("/", "layout"); // the Events tab and its count, and the buyer's pages (listing, version, /events)
+  return { status: result === "cancelled" ? "done" : "refused" };
 }

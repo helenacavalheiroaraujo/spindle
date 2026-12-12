@@ -77,7 +77,7 @@ test("Your account opens with the profile header and the Orders tab; no orders â
   await expect(page).toHaveURL("/account");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your account: Rita Lopes"); // "Your account: " is for screen readers only
   await expect(page.getByRole("main").getByText(email)).toBeVisible();
-  await expect(tabs(page).getByRole("link")).toHaveText(["Orders (0)", "For sale (0)", "Account details"]);
+  await expect(tabs(page).getByRole("link")).toHaveText(["Orders (0)", "For sale (0)", "Events (0)", "Account details"]);
   await expect(tab(page, /^Orders/)).toHaveAttribute("aria-current", "page");
   await expect(tab(page, /^For sale/)).not.toHaveAttribute("aria-current", "page");
   await expect(page.getByText("No orders yet")).toBeVisible();
@@ -167,6 +167,8 @@ test("/account/orders is the Orders tab; tabs work with the keyboard", async ({ 
   await page.keyboard.press("Tab");
   await expect(tab(page, /^For sale/)).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(tab(page, /^Events/)).toBeFocused(); // story 40
+  await page.keyboard.press("Tab");
   await expect(tab(page, /^Account details/)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/account/details");
@@ -178,7 +180,7 @@ test("/account/orders is the Orders tab; tabs work with the keyboard", async ({ 
 
 test("tap targets of the tabs are at least 44 px tall", async ({ page }) => {
   await logInTo(page, "/account");
-  for (const name of [/^Orders/, /^For sale/, /^Account details/]) {
+  for (const name of [/^Orders/, /^For sale/, /^Events/, /^Account details/]) {
     const box = await tab(page, name).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
