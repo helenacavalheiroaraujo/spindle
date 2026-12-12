@@ -40,12 +40,15 @@ export function partnerListing(source: PartnerListingSource, siteUrl: string = S
   if (source.status === "removed") return "not_found";
   const seller = sellerOf(source.shopName);
   const version = source.actualVersion; // the pressing it really is, never the claimed one
+  const site = siteUrl.replace(/\/+$/, "");
+  // A photo stored as a path on Spindle ("/photos/…") gets Spindle's address, so OnPlan can load it (DECISIONS 2026-12-12).
+  const photo = source.coverPhotoUrl?.startsWith("/") ? `${site}${source.coverPhotoUrl}` : source.coverPhotoUrl;
   return {
     id: source.id,
-    url: `${siteUrl.replace(/\/+$/, "")}/listings/${source.id}`,
+    url: `${site}/listings/${source.id}`,
     artist: source.album.artist,
     album: source.album.title,
-    cover_url: source.coverPhotoUrl ?? source.album.coverUrl, // this copy, or the album cover (Q15)
+    cover_url: photo ?? source.album.coverUrl, // this copy, or the album cover (Q15)
     pressing: { name: version.name, label: version.label, year: version.releaseYear, country: version.country },
     condition: { code: source.condition.code, name: source.condition.name },
     price: { amount: source.price, currency: "EUR" },

@@ -3,6 +3,12 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Partner covers are always full addresses
+- **Decision:** in the partner format (stories 42, 47), a seller's photo stored as a path on Spindle (`/photos/…`) is sent with Spindle's address in front (`https://spindle-three.vercel.app/photos/…`). Full addresses are sent unchanged; no photo still gives the album cover (Q15).
+- **Why:** owner's choice, 12 Dec 2026 (option A), found in the first real request to `GET /api/v1/versions/{id}` (story 50): the seed photos are paths, which OnPlan would read against its own site. Falling back to the album cover (option B) was rejected because OnPlan would lose the photo of that copy.
+- **Consequence:** OnPlan must allow images from `spindle-three.vercel.app`, besides coverartarchive.org and archive.org; the photo shows only while the public deploy is up. Story 42's file is not changed (it has tests).
+- **Links:** stories 42, 47, 50; API contract v1, section 3.
+
 ## 2026-12-12 — Events page: option B, filters above the Next card, no search bar
 - **Decision:** the Events page (story 45) shows, top to bottom: the headline on the page grid, the filters and "Illustrative data", the next event as a wide sand card ("Next · [type]", title, date and time, place, "[n] going", "See the record", the OnPlan link off), then the other events. The desktop header has no search bar on `/events`. Design: `docs/design/events-page-option-b.html`.
 - **Why:** owner's choice, 12 Dec 2026, after seeing the built page: the headline sat off the grid beside a tall cover. Option B was chosen over A (small Next beside the headline) and C (no Next block) because the next event stands out and the page reads top to bottom. The filters sit above the card so choosing one visibly changes it too. With no search bar, the page follows story 38.

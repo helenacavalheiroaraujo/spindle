@@ -69,6 +69,7 @@ describe("partnerListing · cover (use case 5, Q15)", () => {
   it.each([
     ["https://photos.example/cover-of-this-copy.jpg", "https://photos.example/cover-of-this-copy.jpg"], // this copy
     [null, "https://photos.example/album-cover.jpg"], // older listing without a photo: the album cover
+    ["/photos/cover.svg", "https://spindle-three.vercel.app/photos/cover.svg"], // a path on Spindle: Spindle's full address (DECISIONS 2026-12-12)
   ])("seller's photo %j → %s", (coverPhotoUrl, expected) => {
     expect(found({ ...base, coverPhotoUrl }).cover_url).toBe(expected);
   });

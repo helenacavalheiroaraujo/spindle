@@ -175,7 +175,7 @@ Response `204`. Errors: `403 forbidden` (the event is not that seller's), `404 n
 
 ### GET /versions/{id}
 
-Replaces the draft's `GET /listings/{id}` (changed: DECISIONS 2026-12-11, "OnPlan contract: events link to a version"). Format built and tested in story 47 (`lib/rules/partnerVersion.ts`); each copy uses the story 42 format (`lib/rules/partnerListing.ts`). **The endpoint itself is not built yet.**
+Replaces the draft's `GET /listings/{id}` (changed: DECISIONS 2026-12-11, "OnPlan contract: events link to a version"). Format built and tested in story 47 (`lib/rules/partnerVersion.ts`); each copy uses the story 42 format (`lib/rules/partnerListing.ts`). Endpoint built in story 50 (`app/api/v1/versions/[id]/route.ts`).
 
 Response `200`:
 ```json
@@ -208,7 +208,7 @@ Response `200`:
 - No traffic light, check results or claimed version (story 42, Q6, Q12): the purchase always happens in Spindle.
 - `seller.name`: the shop name or "Private seller".
 - An unknown version → `404 not_found`.
-- Covers come from coverartarchive.org (redirects to archive.org): OnPlan must allow both domains.
+- Covers come from coverartarchive.org (redirects to archive.org) or, for a copy's own photo, spindle-three.vercel.app: OnPlan must allow all three domains (changed: DECISIONS 2026-12-12, "Partner covers are always full addresses").
 
 ### GET /sellers/{id}/listings (optional, Flow C)
 

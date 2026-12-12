@@ -46,7 +46,7 @@ Shared checklist agreed with Sofia (7 Dec 2026), translated, with Spindle's stat
 - [ ] Public deploy working and URL confirmed with Sofia (stories 47, 49 not pushed yet)
 
 ## APIs and integration (12–16 Dec), Spindle side
-- [ ] Endpoint `GET /api/v1/versions/{id}`, with the API key and the common error format
+- [x] Endpoint `GET /api/v1/versions/{id}`, with the API key and the common error format (story 50, 12 Dec; OnPlan must allow images from spindle-three.vercel.app)
 - [ ] Connect OnPlan calls `POST /api/v1/account-links`
 - [ ] Create event calls `POST /api/v1/events` and stores the returned id in `listing_events`
 - [ ] Version and listing pages read OnPlan's events, with a 2-second timeout, 60-second cache and error state

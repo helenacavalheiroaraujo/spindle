@@ -1,5 +1,5 @@
 // A pressing as a partner app (OnPlan) reads it (story 47 · API contract v1, 11 Dec 2026): covered by
-// tests/unit/partnerVersion.test.ts. No endpoint yet: GET /api/v1/versions/{id} comes in the API phase.
+// tests/unit/partnerVersion.test.ts. Served by GET /api/v1/versions/{id} (story 50, app/api/v1/versions/[id]/route.ts).
 // Never in the format: the traffic light, the check results and the claimed version (Q6, Q12).
 import { isActiveFor } from "@/lib/rules/activeListings";
 import { listingsForVersion, type ListingForList } from "@/lib/rules/listingOrder";
