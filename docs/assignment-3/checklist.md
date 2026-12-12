@@ -23,7 +23,7 @@ Shared checklist agreed with Sofia (7 Dec 2026), translated, with Spindle's stat
 - [x] Spindle's stack confirmed with Sofia
 - [x] Path and flows sent to the teacher
 - [x] One repository each; the same API contract in both (OnPlan's `docs/API.md` is the reference)
-- [ ] API contract written together: draft in [`api-contract-v1.md`](api-contract-v1.md); **Sofia's updated version not received yet**
+- [x] API contract written together: [`api-contract-v1.md`](api-contract-v1.md) is the agreed v1 (confirmed by Sofia, 12 Dec)
 - [x] Common error format (in the contract)
 - [ ] Generate one API key per side and exchange them outside the repository: **Spindle's side done** (`ONPLAN_API_KEY` set in Vercel; `GET /api/v1/versions/{id}` answers 401 without a key, checked 12 Dec); OnPlan's key for Spindle still to receive from Sofia
 - [ ] Demo data: a seller, two or three records, the event to show (only OK Computer 2012 Reissue decided)

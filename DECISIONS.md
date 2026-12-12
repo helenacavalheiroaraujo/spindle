@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — The API contract in this repository is the agreed v1
+- **Decision:** `docs/assignment-3/api-contract-v1.md` is the agreed contract v1 between Spindle and OnPlan: Sofia's draft of 11 Dec with the decisions of 11 Dec applied. No newer version is expected from OnPlan.
+- **Why:** confirmed by Sofia on 12 Dec 2026. Waiting for "Sofia's updated version" kept the contract open with no reason.
+- **Consequence:** any change to the API is agreed by both and recorded in this file first. Still open: the Inbox notice on cancel, the demo data, the keys exchanged outside the repository.
+
 ## 2026-12-12 — Events page: a date-led list
 - **Decision:** all events, the soonest included, show in one list, soonest first. Each row: the day and month on the left, then the cover, type, title, time, place, "[n] going", "See the record" and the OnPlan link off. The soonest row has the sand background and "Next" under its date. One column on phone and desktop. Filters and "Illustrative data" stay above the list.
 - **Why:** owner's choice, 12 Dec 2026: the wide Next card looked like a different thing, so it was not clear why it stood out. In a list ordered by date, the first row is plainly the next one. Chosen over A (section titles) and B (a "Next" pill).

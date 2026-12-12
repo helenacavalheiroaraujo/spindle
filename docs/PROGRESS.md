@@ -140,5 +140,5 @@ Not counted in the figures above.
 - Remove the hand-made test listing (OK Computer 2012 Reissue, seller "Ana Reis", 12 Dec) before the demo (owner's OK)
 - Story 40 open point: `POST /events` has no field for the type (Listening session / Demonstration), to agree with Sofia before the API phase
 - Story 43: the code format is a proposal to be confirmed by OnPlan (Sofia)
-- Open questions: Q10 (shops), the fields of `POST /events` (type, end time), one or two repositories (Sofia's OK; ask the teacher); contract section 6 items 1–4
+- Open questions: Q10 (shops), the fields of `POST /events` (type, end time), one or two repositories (Sofia's OK; ask the teacher); contract section 6 items 1–3
 - The full end-to-end suite must start its own dev server (stop any preview server on port 3000 first), or the MusicBrainz and iTunes tests fail; only one session at a time runs end-to-end tests (one shared database, port 3000)

@@ -3,8 +3,7 @@
 Contract between OnPlan (Sofia) and Spindle (Helena), Assignment 3 (ASI).
 
 **Source and status**
-- Based on Sofia's draft of 11 Dec 2026 (translated). Sofia's `docs/API.md` in the OnPlan repository is the reference copy; any change is agreed by both and copied here.
-- Sofia's updated version (after the decisions of 11 Dec) has **not arrived yet**. Until it does, this file applies the decisions already recorded in `DECISIONS.md` on top of the draft. Each such change is marked **(changed: DECISIONS 2026-12-11, "…")**.
+- This file is the agreed contract v1 (12 Dec 2026, confirmed by Sofia): Sofia's draft of 11 Dec with the decisions of 11 Dec applied, marked **(changed: DECISIONS 2026-12-11, "…")**. Any change is agreed by both and recorded here.
 - **[to confirm]** marks what is still open.
 
 ## 1. Common rules
@@ -236,8 +235,9 @@ Only if story 44 (shops) is built. Not planned.
 
 Answered on 11 Dec 2026 (DECISIONS, "OnPlan contract: events link to a version"): Spindle's base address; the pressing format; a sold copy does not cancel the event; `participation_mode` and `places_left` added; demo id (OK Computer 2012 Reissue); duplicates after a timeout; cover domains.
 
+Answered on 12 Dec 2026: this file is the agreed contract v1 (confirmed by Sofia).
+
 Still open:
-1. **[to confirm]** Sofia's updated document matches this file.
-2. **[to confirm]** Inbox notice on OnPlan when an event is cancelled.
-3. **[to confirm]** The demo data: the seller, the other two records and the event to show.
-4. **[to confirm]** Keys exchanged outside the repository.
+1. **[to confirm]** Inbox notice on OnPlan when an event is cancelled.
+2. **[to confirm]** The demo data: the seller, the other two records and the event to show.
+3. **[to confirm]** Keys exchanged outside the repository.
