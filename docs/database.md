@@ -18,6 +18,7 @@
 | 3 · Seller | no new tables: a price limit on `listings`, the `listing-photos` bucket in Storage and `create_listing(...)` | 8 | `0003_sell.sql` |
 | 4 · If time allows | `reviews` (story 18); `albums.genre` (story 12, with Classical added in story 24); `cart_items` (story 20); `addresses` (bug 9); `order_messages` (bug 8); no new table for story 39: a `cancelled` status and `cancel_order(...)` | 18, 12, 20, 24, 39 | `0007_reviews.sql` (story 18), `0006_genres.sql` (story 12), `0012_classical_genre.sql` (story 24), `0009_cart.sql` (story 20), `0010_addresses.sql` (bug 9), `0011_order_messages.sql` (bug 8), `0013_cancel_order.sql` (story 39) |
 | 5 · OnPlan integration | `listing_events` (story 41; created and cancelled from story 40); `listing_events.version_id` (story 48); `onplan_links` (story 43) | 41, 48, 43, 40 | `0014_listing_events.sql`, `0015_event_version.sql` (story 48), `0016_onplan_links.sql` (story 43), `0017_create_cancel_event.sql` (story 40) |
+| 4 · If time allows (artists) | `artists` (stories 51, 52) | 51, 52 | `0018_artists.sql` |
 
 ## Diagram (phase 1)
 
@@ -252,3 +253,17 @@ The version page and every listing page of that version read the published event
 | `created_at` | timestamp | |
 
 The code typed by the seller is checked by `lib/rules/onplanLink.ts` and never stored. `disconnect_onplan(seller)` cancels the seller's published events that have not started yet, removes the link, and returns how many events it cancelled, all or nothing. RLS on, no public policies.
+
+### `artists` (created: `0018_artists.sql`, stories 51 and 52)
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, primary key | |
+| `name` | text, unique | as written in `albums.artist`: the link to the albums is by name (no foreign key) |
+| `slug` | text, unique | the address of the artist page, `/artists/[slug]`: lowercase letters, digits and `-` |
+| `genre` | text | set by hand (owner's choice, 12 Dec 2026); the same genres as `albums.genre` |
+| `photo_url` | text, optional | one photo from Wikimedia Commons, shown cropped to a circle |
+| `photo_author`, `photo_licence` | text, optional | the credit on the "Photo credits" page |
+| `photo_licence_url` | text, optional | the licence; empty for public domain |
+| `photo_source_url` | text, optional | the photo's page on Wikimedia Commons |
+
+The photo columns are all empty (no photo: the newest album's cover is shown) or all filled, except `photo_licence_url`. The migration inserts the 11 artists of the seed (illustrative data; credits in `docs/artist-photo-credits.md`). "[n] records" counts the albums whose `artist` equals `name` exactly (`lib/rules/artists.ts`). Read only through `lib/db/artists.ts` with the server key; RLS on, no public policies.

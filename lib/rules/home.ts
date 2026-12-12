@@ -48,9 +48,15 @@ export function crates(albums: AlbumFacts[]): { genre: Genre; count: number }[] 
   );
 }
 
+// Newest first (as in the search results). The sort is stable: two albums from the same year keep the order they came in.
+// Shared by the genre page and the artist page (story 52).
+export function newestFirst<T extends { releaseYear: number }>(albums: T[]): T[] {
+  return [...albums].sort((a, b) => b.releaseYear - a.releaseYear);
+}
+
 // The albums of one genre, newest first (as in the search results).
 export function albumsInGenre<T extends AlbumFacts>(albums: T[], genre: Genre): T[] {
-  return albums.filter((a) => a.genre === genre.name).sort((a, b) => b.releaseYear - a.releaseYear);
+  return newestFirst(albums.filter((a) => a.genre === genre.name));
 }
 
 // "This weekend": among the albums that open, the one with the most active listings; the newest on a tie.
