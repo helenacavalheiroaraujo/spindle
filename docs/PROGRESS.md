@@ -1,13 +1,13 @@
 <!-- page: https://claude.ai/artifact/W2xGvu3nfNcfcuxAv3hYsn -->
 # MVP progress
 
-Updated 2026-12-12 after stories 52 (an artist's albums in one place) and 51 (browse the artists) · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **6 days left**
+Updated 2026-12-12 after story 54 (the artists on a page of their own; replaces the panel of story 51) · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **6 days left**
 
 ## Summary
-- **Stories:** 43 of 43 stories in the build order built (17 with gaps), 0 in progress, 0 not started. Story 44 (only if time is left) has no story file, so it is not counted. Story 53 is built but not in the build order (owner decides)
-- **Tests:** unit 1083/1083 (this run, 53 files) · stories 51 and 52: `artistsPanel.spec.ts`, `artistPage.spec.ts`, and the updated `menu.spec.ts` and `footer.spec.ts` 35 passed, 0 failed, 15 skipped at both sizes (12 Dec, 59 s) · story 40 area: 31 passed, 0 failed, 1 skipped (12 Dec) · story 53's `recommendationEvents.spec.ts` still not run · last full end-to-end run (12 Dec, before story 43's screen and the menu fix): 487 passed, 0 failed, 35 skipped (21.0 min). The full suite runs again before the push
+- **Stories:** 43 of 43 stories in the build order built (17 with gaps), 0 in progress, 0 not started. Story 44 (only if time is left) has no story file, so it is not counted. Stories 53 and 54 are built but not in the build order (owner decides)
+- **Tests:** unit 1089/1089 (this run, 53 files) · story 54: `artistsPage.spec.ts` (rewritten from `artistsPanel.spec.ts`) and the updated `menu.spec.ts` written, **not run** (end-to-end only on the owner's request) · stories 51 and 52 (before story 54): `artistsPanel.spec.ts`, `artistPage.spec.ts`, and the updated `menu.spec.ts` and `footer.spec.ts` 35 passed, 0 failed, 15 skipped at both sizes (12 Dec, 59 s) · story 40 area: 31 passed, 0 failed, 1 skipped (12 Dec) · story 53's `recommendationEvents.spec.ts` still not run · last full end-to-end run (12 Dec, before story 43's screen and the menu fix): 487 passed, 0 failed, 35 skipped (21.0 min). The full suite runs again before the push
 - **Demo:** the Assignment 2 happy path passes. The seller's half is now in the interface: connect OnPlan (story 43), create a listening event from a listing, see and cancel it in the Events tab (story 40); the buyer sees it on the listing, version and recommendation pages and on `/events` (41, 48, 53, 45). Local only: nothing is sent to OnPlan yet (`POST /events` not built). `GET /api/v1/versions/{id}` now answers 403 to a wrong key (12 Dec, this run), so `ONPLAN_API_KEY` is set in Vercel
-- **Next:** stories 51 and 52 are merged into main and pushed (12 Dec). Then the calls to OnPlan (`POST /events`, with timeout and error state), the demo script and the rehearsal with Sofia (17 Dec)
+- **Next:** story 54 (Artists page, replaces the panel) committed to main, not pushed; its end-to-end tests to run before the push. Then the calls to OnPlan (`POST /events`, with timeout and error state), the demo script and the rehearsal with Sofia (17 Dec)
 - **Risk:** 6 days for the calls to OnPlan, contract tests on the real servers, the demo with Sofia, the presentation and a push with a full end-to-end run. Tight but possible. Cut first: story 44 (51 and 52 are built; leave them out of the demo). Never cut the combined flow, the API or the testing evidence. A test listing (OK Computer 2012 Reissue, seller "Ana Reis", made by hand on 12 Dec without its checks) must be removed before the demo: its listing page shows an error
 - **Brief:** 0 of 6 criteria done, 5 partly, 1 missing; R1 partly; report items S1–S5 not started as a report
 
@@ -16,11 +16,11 @@ Updated 2026-12-12 after stories 52 (an artist's albums in one place) and 51 (br
 |---|---|---|
 | 1 · Rationale and value of the integration | Partly | DECISIONS 2026-12-11 (Spindle and OnPlan stay separate) and `docs/assignment-3/prep-proposal.md`; no "stronger together" text for the report yet |
 | 2 · REST APIs and the decisions behind them | Partly | First endpoint built: `GET /api/v1/versions/{id}` (story 50) with `X-Api-Key`, the common error format and `/api/v1`; API contract v1 in `docs/assignment-3/api-contract-v1.md`; story 40 saves events locally, ready for `POST /events`; Spindle's calls to OnPlan not built |
-| 3 · Testing strategy and evidence | Partly | Unit 1083/1083 incl. decision tables for stories 40, 51 and 52 and a data test for the artists; story 40 end-to-end 31 passed at both sizes; stories 51 and 52 end-to-end 35 passed at both sizes; real local requests for 200, 401, 403, 404, 405; last full end-to-end run (12 Dec): 487 passed, 0 failed, 35 skipped; no contract tests on the real servers, no tests for OnPlan slow or down |
+| 3 · Testing strategy and evidence | Partly | Unit 1089/1089 incl. decision tables for stories 40, 51 and 52 and a data test for the artists; story 40 end-to-end 31 passed at both sizes; stories 51 and 52 end-to-end 35 passed at both sizes; real local requests for 200, 401, 403, 404, 405; last full end-to-end run (12 Dec): 487 passed, 0 failed, 35 skipped; no contract tests on the real servers, no tests for OnPlan slow or down |
 | 4 · Coherent UX and final demo | Partly | "Hear it before you buy" is on the version page, the listing page (stories 41 and 48, design approved 11 Dec) and the recommendation page (story 53, option B, 12 Dec); the Events page is built (story 45, approved design); connect OnPlan is built (story 43); the seller's events are built (story 40, designs approved 12 Dec); `docs/demo-script.md` is the Assignment 2 script; not rehearsed with Sofia |
 | 5 · LLM good practices, individual contribution | Partly | SPEC, `specs/`, CLAUDE.md, ARCHITECTURE, DECISIONS, `docs/AI_USAGE.md`, tests;  who did what (Spindle vs OnPlan) not written down |
 | 6 · Originality and final presentation | Missing | No presentation yet |
-| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app/events answers 200 and `/api/v1/versions/{id}` answers 403 to a wrong key (12 Dec, this run); stories 53, 40, 51 and 52 pushed (12 Dec); OnPlan's address not in the repo |
+| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app/events answers 200 and `/api/v1/versions/{id}` answers 403 to a wrong key (12 Dec, this run); stories 53, 40, 51 and 52 pushed (12 Dec); story 54 not pushed; not re-checked in this run; OnPlan's address not in the repo |
 | S1 · Links to the apps and repository | Partly | Spindle's address known; OnPlan's address and the repository link to confirm (Q: one or two repositories, ask the teacher) |
 | S2 · Partner choice and why stronger together | Missing | No report draft |
 | S3 · The APIs created | Partly | `GET /api/v1/versions/{id}` built (story 50) and described in the contract; no report text yet |
@@ -41,7 +41,7 @@ Updated 2026-12-12 after stories 52 (an artist's albums in one place) and 51 (br
 | 2 · Purchase | 9, 7, 2 (save to account) | Done with gaps |
 | 3 · Seller | Story 8 | Done with gaps |
 | 4 · If time allows | 7 step 3, 17, 4, 18, 16, 15, 19, 20, 14, 22, 24, 21, 23, 25, 26, 27, 28, 31, 30, 32, 33, 29, 34 | Done with gaps |
-| 5 · Assignment 3 · OnPlan integration (local data first) | 46, 42, 47, 41, 49, 48, 45, 50, 43, 40; 51, 52, 44 only if time is left | Done (10 of 10); 51 and 52 done with gaps; 44 has no story file |
+| 5 · Assignment 3 · OnPlan integration (local data first) | 46, 42, 47, 41, 49, 48, 45, 50, 43, 40; 51, 52, 44 only if time is left | Done (10 of 10); 51 and 52 done with gaps (51's panel replaced by story 54); 44 has no story file |
 
 ## Stories
 | Story | Status | Requirements with automated test | Open findings |
@@ -87,7 +87,7 @@ Updated 2026-12-12 after stories 52 (an artist's albums in one place) and 51 (br
 | 50 · OnPlan reads a pressing | Built | 4 of 4 | — |
 | 43 · Connect my OnPlan account | Built | 5 of 5 | — |
 | 40 · An event about my pressing | Built | 9 of 9 | — |
-| 51 · Browse the artists (only if time is left) | Built with gaps | 4 of 5 | — |
+| 51 · Browse the artists (only if time is left; panel replaced by story 54) | Built with gaps | 4 of 5 | — |
 | 52 · An artist's albums in one place (only if time is left) | Built with gaps | 2 of 3 | — |
 | 44 · Shops (only if time is left) | Not started | No story file yet | — |
 
@@ -105,6 +105,7 @@ Not counted in the figures above.
 | 38 · No search bar on the purchase and account pages | `specs/stories/story-38-no-search-on-purchase-pages.md` | Built (2 of 2) | Needs a place in the build order (owner decides) |
 | 39 · Cancel an order while it is "Paid" | `specs/stories/story-39-cancel-order.md` | Built (5 of 5) | Needs a place in the build order (owner decides) |
 | 53 · Hear the recommended pressing | `specs/stories/story-53-recommendation-events.md` | Built (4 of 4; end-to-end test written, not run) | Needs a place in the build order (owner decides) |
+| 54 · The artists on a page of their own | `specs/stories/story-54-artists-page.md` | Built with gaps (2 of 3; end-to-end tests written, not run) | Replaces story 51's panel (DECISIONS 2026-12-12); needs a place in the build order (owner decides) |
 
 ### Not in this MVP
 | Story | Spec file | What the repo says |
@@ -132,6 +133,7 @@ Not counted in the figures above.
 - Story 31: Loading mask and error screen with "Try again" per tab
 - Story 51: Loading mask and error screen with "Try again" inside the Artists panel
 - Story 52: Loading mask and error screen with "Try again" on the artist page and the credits page
+- Story 54: Loading mask and error screen with "Try again" on the Artists page
 - Bug 29: album details from live MusicBrainz (manual test M25; the automated tests use a local stub)
 - Story 34: previews from live iTunes (the automated tests use a local stub)
 - Bug 30: real browser or password-manager autofill (the test sets the value without an event; check on the device where it was seen)

@@ -1,4 +1,4 @@
-// The Artists panel (story 51): the order of the artists, the genre pills and the "[n] records" count.
+// The Artists page (story 54; the panel of story 51 before it): the order of the artists, the genre pills and the "[n] records" count.
 // Covered by tests/unit/artistsPanel.test.ts.
 import { artistAlbums, artistImage, artistLine, sortByName, type Artist } from "./artists";
 

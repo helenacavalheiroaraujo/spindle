@@ -13,8 +13,6 @@ import { parsePriorities } from "@/lib/rules/priorities";
 import { getEventsWithRecords, getVersionEvents } from "@/lib/db/listingEvents";
 import { eventsPage, type EventsPage } from "@/lib/rules/eventsPage";
 import { eventCards, type EventCard } from "@/lib/rules/listingEvents";
-import { listArtists } from "@/lib/db/artists";
-import type { Artist } from "@/lib/rules/artists";
 
 export type SearchResponse = { albums: AlbumSummary[]; suggestions: AlbumSummary[] };
 
@@ -86,10 +84,4 @@ export async function homeData(): Promise<HomeData> {
 // the shared error screen with "Try again". type: the filter in the address.
 export async function eventsPageData(type?: string): Promise<EventsPage> {
   return eventsPage(await getEventsWithRecords(), new Date(), type);
-}
-
-// The Artists panel (story 51): every artist and the albums' facts; lib/rules/artistsPanel decides what shows.
-export async function loadArtistsPanel(): Promise<{ artists: Artist[]; albums: { artist: string; releaseYear: number; coverUrl: string }[] }> {
-  const [artists, albums] = await Promise.all([listArtists(), listAlbumSummaries()]);
-  return { artists, albums: albums.map((a) => ({ artist: a.artist, releaseYear: a.releaseYear, coverUrl: a.coverUrl })) };
 }

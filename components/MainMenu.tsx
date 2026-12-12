@@ -1,8 +1,8 @@
 "use client";
 // The menu (stories 15, 19). Desktop: cells in the top row of the header (MenuRow), each a link plus a chevron whose box
 // says there is nothing there yet. Phone: a ☰ button, top left, that opens a side drawer (MenuDrawer), each row with a
-// chevron too. The items come from lib/rules/menuItems; "Soon" items are not links. "Artists" opens the Artists
-// panel (story 51) from both.
+// chevron too. The items come from lib/rules/menuItems; "Soon" items are not links. "Artists" links to the Artists
+// page (story 54; the panel of story 51 is gone).
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { desktopMenu, menuItems, type DesktopCell, type MenuItem } from "@/lib/rules/menuItems";
@@ -12,7 +12,6 @@ import { CartIcon } from "./CartIcon";
 import { LoginWindowLink } from "./LoginWindowLink";
 import { useAccountEmail, useAccountName, useCartCount, useSignedIn } from "./SignedIn";
 import { AccountMenu } from "./AccountMenu";
-import { ARTISTS_PANEL_ID, closeArtistsPanel, openArtistsPanel, useArtistsPanelOpen } from "./ArtistsPanel";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -78,15 +77,14 @@ function Cell({ cell }: { cell: DesktopCell }) {
       onMouseLeave={() => setHover(false)}
       className={`relative flex items-center rounded-full hover:bg-white/10 ${cell.cta ? "border-[1.5px] border-cream hover:bg-white/10" : ""}`}
     >
-      {cell.panel ? (
-        <ArtistsToggle className={text} />
-      ) : cell.href ? (
+      {cell.href ? (
         // Signed out, "Log in" and "Sell for free" open the log-in window (story 27).
         <LoginWindowLink
           href={cell.href}
           aria-label={cell.accountLabel ?? undefined}
           aria-current={cell.current ? "page" : undefined}
-          className={`${text} ${cell.cta ? "pl-[18px]" : ""}`}
+          // Story 54: the current page is underlined, as the Artists panel was while open (Artists and Events).
+          className={`${text} ${cell.cta ? "pl-[18px]" : ""} ${cell.current && !cell.cta ? "underline decoration-2 underline-offset-[10px]" : ""}`}
         >
           {cell.label}
         </LoginWindowLink>
@@ -123,23 +121,6 @@ function Cell({ cell }: { cell: DesktopCell }) {
   );
 }
 
-// "Artists" (story 51): opens and closes the Artists panel; selected (underlined) while it is open.
-function ArtistsToggle({ className }: { className: string }) {
-  const isOpen = useArtistsPanelOpen();
-  return (
-    <button
-      type="button"
-      data-artists-toggle
-      aria-expanded={isOpen}
-      aria-controls={ARTISTS_PANEL_ID}
-      onClick={(e) => (isOpen ? closeArtistsPanel() : openArtistsPanel(e.currentTarget))}
-      className={`${className} ${isOpen ? "underline decoration-2 underline-offset-[10px]" : ""}`}
-    >
-      Artists
-    </button>
-  );
-}
-
 export function MenuRow() {
   const signedIn = useSignedIn();
   const name = useAccountName();
@@ -168,29 +149,18 @@ function DrawerRow({
   onToggle,
   onNavigate,
   onLoginWindow,
-  onArtists,
 }: {
   item: MenuItem;
   open: boolean;
   onToggle: () => void;
   onNavigate: () => void;
   onLoginWindow: () => HTMLElement | null;
-  onArtists: () => void;
 }) {
   const boxId = useId();
   return (
     <>
       <div className="flex items-center">
-        {item.panel ? (
-          // Story 51: closes the drawer and opens the Artists panel under the header.
-          <button
-            type="button"
-            onClick={onArtists}
-            className="flex min-h-14 flex-1 items-center rounded-xl px-3 text-left text-base font-semibold hover:bg-sand"
-          >
-            {item.label}
-          </button>
-        ) : item.href ? (
+        {item.href ? (
           <LoginWindowLink
             href={item.href}
             onClick={onNavigate}
@@ -312,11 +282,6 @@ export function MenuDrawer() {
                     onLoginWindow={() => {
                       setExpanded(null);
                       return opener.current;
-                    }}
-                    onArtists={() => {
-                      setOpen(false);
-                      setExpanded(null);
-                      openArtistsPanel(opener.current);
                     }}
                   />
                 </li>

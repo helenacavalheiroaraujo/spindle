@@ -87,6 +87,7 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 51 · Browse the artists | [`specs/stories/story-51-artists-panel.md`](specs/stories/story-51-artists-panel.md) |
 | Story 52 · An artist's albums in one place | [`specs/stories/story-52-artist-page.md`](specs/stories/story-52-artist-page.md) |
 | Story 53 · Hear the recommended pressing | [`specs/stories/story-53-recommendation-events.md`](specs/stories/story-53-recommendation-events.md) |
+| Story 54 · The artists on a page of their own | [`specs/stories/story-54-artists-page.md`](specs/stories/story-54-artists-page.md) |
 
 ---
 
@@ -351,3 +352,6 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 51 | Data test: every `artists.name` matches at least one `albums.artist` exactly | `supabase/migrations/0018_artists.sql`, `supabase/seed.sql` | `tests/unit/artistsPanel.test.ts` |
 | 51 | Desktop "›" (44 px or more, accessible name) shows the artists that do not fit; closes with Esc, a click or tap outside and (desktop) another click on "Artists", focus back; choosing an artist opens `/artists/[slug]`; keyboard only | `components/ArtistsPanel.tsx`, `components/MainMenu.tsx` | `tests/e2e/artistsPanel.spec.ts` |
 | 51 | Loading: the shared `LoadingMask`; error: the shared `ErrorScreen` with "Try again", inside the panel; 375 px and 1280 px | `components/ArtistsPanel.tsx` | 375 / 1280: `tests/e2e/artistsPanel.spec.ts` (phone and desktop projects); loading and error: not tested automatically |
+| 54 | "Artists" in the desktop menu and the phone drawer is a link to `/artists`, selected there and on an artist's page; no panel; the menu items still come from one rule (replaces the panel of story 51, DECISIONS 2026-12-12) | `lib/rules/menuItems.ts`, `components/MainMenu.tsx`, `components/Header.tsx` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts`, `tests/e2e/artistsPage.spec.ts` |
+| 54 | The page: "11 artists · Illustrative data", the pills in order, the 11 artists alphabetically in a grid (3 per row on phone); a pill shows only that genre and the count keeps the total; choosing an artist opens `/artists/[slug]` | `app/artists/page.tsx`, `components/ArtistsGrid.tsx`, `lib/rules/artistsPanel.ts` | `tests/unit/artistsPanel.test.ts`, `tests/e2e/artistsPage.spec.ts` |
+| 54 | Loading mask and error screen with "Try again"; 375 px and 1280 px | `app/artists/loading.tsx`, `app/artists/error.tsx` | 375 / 1280: `tests/e2e/artistsPage.spec.ts` (phone and desktop projects); loading and error: not tested automatically |

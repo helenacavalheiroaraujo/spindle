@@ -3,6 +3,12 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Artists: a page of its own, no panel
+- **Decision:** "Artists" in the menu links to a page, `/artists`, with the genre pills and a grid of every artist (story 54). The Artists panel of story 51 is removed.
+- **Why:** owner's choice, 12 Dec 2026, after seeing the live panel: a strip over the page did not read as a place of its own. Grid (option A) rather than rows by genre (B): it reuses the story 51 rule, and with 11 artists most genre rows would hold one artist. Removing the panel rather than keeping it with "See all": one way to reach the artists, less to test before the demo.
+- **Replaces:** the panel part of "Artists: a working panel and an artist page, no following" (same day). Story 51's file is not changed (it has tests).
+- **Links:** stories 51, 52, 54; `docs/design/artists-page-approved.html`.
+
 ## 2026-12-12 — Create a listening event, not connected: connect OnPlan on the page
 - **Decision:** when the seller is not connected to OnPlan, the page has no "Back to your listing" and no header search. Under the title, a wide sand card sells listening events and OnPlan (heading, one line, three reasons) and holds the OnPlan connect card from Account details. Connecting there reloads the page with the form. The header search is also gone when the form shows; the form keeps its back link.
 - **Why:** owner's choice, 12 Dec 2026, after seeing the live page: the back link and search led away from the one thing to do, and sending the seller to Account details lost them. Replaces the "link to Account details" in story 40 (built, so the story file stays as it is).

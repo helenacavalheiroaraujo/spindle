@@ -1,12 +1,11 @@
 // The items of the menu (story 15, story 19): one place, covered by tests/unit/menuItems.test.ts.
-// Sell, Your account (Log in when signed out) and Cart (story 20) work. Artists opens the Artists panel (story 51): no link,
-// no "Soon" (DECISIONS 2026-12-12 replaces the "Soon" item of stories 15, 19 and 46).
+// Sell, Your account (Log in when signed out) and Cart (story 20) work. Artists links to the Artists page (story 54), and is
+// current there and on an artist's page; the panel of story 51 is gone (DECISIONS 2026-12-12).
 // No item has a chevron box any more (DECISIONS 2026-12-12): the box only said there was nothing there yet.
 import { withReturn } from "./login";
 
 export type MenuNote = { title: string; text: string };
 // count: the records in the cart, shown on the Cart cell only (story 20); 0 shows no number.
-// panel: the item opens the Artists panel instead of a page (story 51).
 // note: null = a working link with no chevron (Log in, DECISIONS: the chevron box said "Nothing here yet" on a link that works).
 export type MenuItem = {
   label: string;
@@ -15,7 +14,6 @@ export type MenuItem = {
   soon: boolean;
   note: MenuNote | null;
   count: number;
-  panel?: boolean;
 };
 
 
@@ -32,7 +30,7 @@ export function menuItems(signedIn: boolean, path: string, query = "", cartCount
       ? { label: "Your account", href: "/account", current: under("/account") || under("/my-listings"), soon: false, note: null, count: 0 }
       : { label: "Log in", href: withReturn("/login", next), current: under("/login") || under("/signup"), soon: false, note: null, count: 0 },
     { label: "Cart", href: "/cart", current: under("/cart"), soon: false, note: null, count: cartCount },
-    { label: "Artists", href: null, current: false, soon: false, note: null, count: 0, panel: true },
+    { label: "Artists", href: "/artists", current: under("/artists"), soon: false, note: null, count: 0 },
     // Story 45: right after Artists, where "All genres and formats" was (story 46).
     { label: "Events", href: "/events", current: under("/events"), soon: false, note: null, count: 0 },
   ];

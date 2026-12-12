@@ -23,14 +23,17 @@ describe("menuItems", () => {
     [true, "/sellers", null], // a prefix is not a match
     [false, "/events", "Events"], // story 45
     [true, "/events", "Events"],
+    [false, "/artists", "Artists"], // story 54
+    [true, "/artists/nas", "Artists"], // an artist's page
+    [true, "/artistsx", null], // a prefix is not a match
   ] as const)("signed in %s, on %s → current: %s", (signedIn, path, expected) => {
     expect(current(signedIn, path)).toBe(expected);
   });
 
-  it("Artists opens the Artists panel (story 51): no 'Soon', no link, the only item with a panel; no item is 'Soon'", () => {
+  it("Artists links to the Artists page (story 54, no panel); no item is 'Soon'", () => {
     for (const signedIn of [false, true]) {
-      expect(menuItems(signedIn, "/")[4]).toMatchObject({ label: "Artists", href: null, soon: false, panel: true });
-      expect(menuItems(signedIn, "/").filter((i) => i.panel).map((i) => i.label)).toEqual(["Artists"]);
+      expect(menuItems(signedIn, "/")[4]).toMatchObject({ label: "Artists", href: "/artists", soon: false });
+      expect(menuItems(signedIn, "/")[4]).not.toHaveProperty("panel");
       for (const item of menuItems(signedIn, "/")) expect(item.soon).toBe(false);
     }
   });
@@ -121,9 +124,9 @@ describe("desktopMenu (story 19)", () => {
     expect(desktopMenu(true, "/", "", "RC", "Rui Costa")[2].accountLabel).toBe("Your account, signed in as Rui Costa");
   });
 
-  it("Artists opens the panel (story 51, no 'Soon'); Sell for free is the outline cell; one divider before Log in", () => {
+  it("Artists links to its page (story 54, no 'Soon'); Sell for free is the outline cell; one divider before Log in", () => {
     const cells = desktopMenu(false, "/");
-    expect(cells.slice(0, 2).map((c) => [c.href, c.soon, c.cta, c.panel ?? false])).toEqual([[null, false, false, true], ["/events", false, false, false]]);
+    expect(cells.slice(0, 2).map((c) => [c.href, c.soon, c.cta])).toEqual([["/artists", false, false], ["/events", false, false]]);
     expect(cells[3]).toMatchObject({ label: "Sell for free", href: "/sell", cta: true, soon: false });
     expect(cells.filter((c) => c.divider).map((c) => c.label)).toEqual(["Log in"]);
     expect(desktopMenu(false, "/login").filter((c) => c.divider).map((c) => c.label)).toEqual(["Sell for free"]); // no Log in: the divider moves

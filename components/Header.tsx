@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { HeaderSearch } from "./HeaderSearch";
 import { MenuDrawer, MenuRow } from "./MainMenu";
-import { ArtistsPanel } from "./ArtistsPanel";
 
 // Shared top bar with the Spindle logo (back to the home page). Desktop (stories 19, 22): a navy top row, 56 px high,
 // with the logo on the left and the menu (MenuRow) on the right, in cream; under it a cream strip with the search (64 px).
@@ -28,8 +27,6 @@ export function Header() {
       <Suspense>
         <MenuDrawer />
       </Suspense>
-      {/* Story 51: the Artists panel, a strip under the header, over the page. */}
-      <ArtistsPanel />
     </header>
   );
 }
