@@ -70,7 +70,8 @@ test("the card shows name, email, the three links and Log out; Esc, a tap outsid
   await expect(pill(page)).toHaveAttribute("aria-expanded", "true");
   await expect(card(page)).toContainText("Rita Lopes");
   await expect(card(page)).toContainText(email);
-  await expect(card(page).getByRole("link")).toHaveText(["Orders", "For sale", "Account details"].map((t) => new RegExp(`^${t}`)));
+  // Events was added by story 40.
+  await expect(card(page).getByRole("link")).toHaveText(["Orders", "For sale", "Events", "Account details"].map((t) => new RegExp(`^${t}`)));
   await expect(card(page).getByRole("button", { name: "Log out" })).toBeVisible();
   for (const row of await card(page).locator("a, button").all()) expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await screenshot(page, 32, "menu-open");
@@ -81,6 +82,8 @@ test("the card shows name, email, the three links and Log out; Esc, a tap outsid
     await expect(card(page).getByRole("link", { name: "Orders" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(card(page).getByRole("link", { name: "For sale" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(card(page).getByRole("link", { name: "Events" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(card(page).getByRole("link", { name: "Account details" })).toBeFocused();
     await page.keyboard.press("Tab");

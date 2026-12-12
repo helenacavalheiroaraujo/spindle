@@ -10,13 +10,13 @@ test("Radiohead: the banner, the albums newest first, and the same rows as the g
   await expect(page.getByText("Newest first · Illustrative data")).toBeVisible();
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(4);
-  await expect(rows.locator("span.font-semibold")).toHaveText(["In Rainbows", "Kid A", "OK Computer", "The Bends"]);
+  await expect(rows.locator("span.block.font-semibold")).toHaveText(["In Rainbows", "Kid A", "OK Computer", "The Bends"]);
   await expect(page.getByRole("main").getByRole("link", { name: "Photo credits" })).toBeVisible(); // at both sizes
   await screenshot(page, 52, "artist");
 
-  // OK Computer opens what it opens on the genre page: its priorities screen.
+  // OK Computer opens what it opens on the genre page: its album page (DECISIONS 2026-11-14, story 28).
   await rows.filter({ hasText: "OK Computer" }).getByRole("link").click();
-  await expect(page).toHaveURL(/\/albums\/[^/]+\/priorities/);
+  await expect(page).toHaveURL(/\/albums\/[^/]+$/);
 });
 
 test("an album nobody sells opens its 'Nobody is selling' page, as on the genre page", async ({ page }) => {
@@ -31,7 +31,7 @@ test("an album nobody sells opens its 'Nobody is selling' page, as on the genre 
 test("David Bowie shows every album, Let's Dance (Soul and funk) included, under Rock", async ({ page }) => {
   await page.goto("/artists/david-bowie");
   await expect(page.getByText("Rock · 4 records")).toBeVisible();
-  await expect(page.getByRole("main").getByRole("listitem").locator("span.font-semibold")).toHaveText([
+  await expect(page.getByRole("main").getByRole("listitem").locator("span.block.font-semibold")).toHaveText([
     "Blackstar",
     "Let's Dance",
     "The Rise and Fall of Ziggy Stardust and the Spiders from Mars",

@@ -80,6 +80,7 @@ test("desktop: another click on 'Artists' closes it; the keyboard alone opens an
   await artists.focus();
   await page.keyboard.press("Enter");
   await expect(panel(page)).toBeVisible();
+  await expect(panel(page).getByRole("button", { name: "All" })).toBeVisible(); // the panel loads its artists again on every opening
   await page.keyboard.press("Tab"); // into the panel: the first pill
   await expect(panel(page).getByRole("button", { name: "All" })).toBeFocused();
 });
