@@ -3,6 +3,13 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — No chevron boxes in the menu; menu text at 16 px
+- **Decision:** no menu cell has a chevron or a box, on desktop or in the phone drawer. The hover highlight stays. Desktop menu text goes from 15 px to 16 px (option B).
+- **Why:** every box said "Nothing here yet" or "Coming soon": it promised options that do not exist. 16 px matches the running text of the app.
+- **Replaces:** story 19's chevrons and boxes on every cell (and today's entry for Events).
+- **Open:** Artists keeps "Soon" and no link; its page and link are handled in another session.
+- **Links:** stories 15, 19, 45; bug 24; `lib/rules/menuItems.ts`, `components/MainMenu.tsx`.
+
 ## 2026-12-12 — "Events" in the menu has no chevron box
 - **Decision:** "Events" is a working link, so its menu cell has no chevron and no box, as "Log in" and the account cell. When there are no events, the Events page shows its own empty state (story 45).
 - **Why:** on hover the box said "Nothing here yet" on a link that works (found by the Product Owner, 12 Dec 2026).

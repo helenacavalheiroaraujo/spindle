@@ -87,34 +87,19 @@ test("desktop: the search is in a cream strip under the menu row on every page, 
   await screenshot(page, 22, "header-search-strip");
 });
 
-test("desktop: the chevron opens a box by hover, click and Enter; Esc and a click outside close it", async ({ page }, info) => {
+test("desktop: no cell has a chevron or a box; a cell still lights up on hover; 16 px text (DECISIONS 2026-12-12)", async ({ page }, info) => {
   desktopOnly(info);
   await page.goto("/");
   await expect(page.getByText("This week at the shop")).toBeVisible();
-  const artists = page.getByRole("button", { name: "More about Artists" });
-  const sell = page.getByRole("button", { name: "More about Sell for free" });
-  const box = (text: string) => page.getByText(text, { exact: true });
-  const chevronWidth = (await artists.boundingBox())!.width;
-  expect(chevronWidth).toBeGreaterThanOrEqual(40);
-  await artists.hover(); // hover opens it, and it says Coming soon
-  await expect(box("Coming soon")).toBeVisible();
-  await expect(artists).toHaveAttribute("aria-expanded", "true");
+  await expect(row(page).getByRole("button", { name: /^More about/ })).toHaveCount(0);
+  const events = row(page).getByRole("link", { name: "Events" });
+  const cell = events.locator("..");
+  const before = await cell.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await events.hover();
+  await expect(page.getByText("Nothing here yet")).toHaveCount(0);
+  await expect.poll(() => cell.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(before); // the hover highlight stays
+  expect(await events.evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px");
   await screenshot(page, 19, "menu-box");
-  await page.keyboard.press("Escape");
-  await expect(box("Coming soon")).toBeHidden();
-  await page.mouse.move(10, 400); // away from the cell
-  await sell.click(); // click opens it
-  await expect(box("Nothing here yet")).toBeVisible();
-  await page.mouse.move(10, 400);
-  await expect(box("Nothing here yet")).toBeVisible(); // a click keeps it open
-  await page.mouse.click(10, 400); // outside
-  await expect(box("Nothing here yet")).toBeHidden();
-  await sell.focus(); // the keyboard: Enter opens, Esc closes and the focus stays on the chevron
-  await page.keyboard.press("Enter");
-  await expect(box("Nothing here yet")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(box("Nothing here yet")).toBeHidden();
-  await expect(sell).toBeFocused();
 });
 
 test("phone: ☰ opens the drawer; items, current page and 'Coming soon'; a link closes it", async ({ page }, info) => {
@@ -137,19 +122,13 @@ test("phone: ☰ opens the drawer; items, current page and 'Coming soon'; a link
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Log in to sell" })).toBeVisible();
 });
 
-test("phone: the chevron of a row opens the same message under the row, and a second tap closes it", async ({ page }, info) => {
+test("phone: no drawer row has a chevron or a message", async ({ page }, info) => {
   phoneOnly(info);
   await page.goto("/");
   await openMenu(page);
-  const chevron = drawer(page).getByRole("button", { name: "More about Sell for free" });
-  expect((await chevron.boundingBox())!.width).toBeGreaterThanOrEqual(48);
-  await chevron.click();
-  await expect(drawer(page).getByText("Nothing here yet")).toBeVisible();
+  await expect(drawer(page).getByRole("button", { name: /^More about/ })).toHaveCount(0);
+  await expect(drawer(page).getByText("Nothing here yet")).toHaveCount(0);
   await screenshot(page, 19, "menu-open-box");
-  await chevron.click();
-  await expect(drawer(page).getByText("Nothing here yet")).toBeHidden();
-  await drawer(page).getByRole("button", { name: "More about Artists" }).click();
-  await expect(drawer(page).getByText("Coming soon", { exact: true }).last()).toBeVisible();
 });
 
 test("phone: Esc, the close button and tapping the dark area close the drawer", async ({ page }, info) => {

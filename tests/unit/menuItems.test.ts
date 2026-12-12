@@ -58,17 +58,9 @@ describe("menuItems", () => {
   });
 });
 
-describe("every item has a chevron box (story 19)", () => {
-  it("working items say 'Nothing here yet'; Artists says 'Coming soon'", () => {
-    const [home, sell, login, cart, artists, events] = menuItems(false, "/");
-    for (const item of [home, sell, cart]) expect(item.note).toEqual({ title: "Nothing here yet", text: "More options will appear here in the future." });
-    for (const item of [artists]) expect(item.note).toEqual({ title: "Coming soon", text: "This will open more options in the future." });
-    expect(login.label).toBe("Log in");
-    expect(events.note).toBeNull(); // a working link: no "Nothing here yet" box (story 45)
-    expect(login.note).toBeNull(); // a working link: no chevron box (the box said "Nothing here yet", which was wrong)
-    const [, , account] = menuItems(true, "/");
-    expect(account.label).toBe("Your account");
-    expect(account.note).toBeNull(); // a working link like Log in: no chevron box (bug 24)
+describe("no item has a chevron box (DECISIONS 2026-12-12, replaces story 19's boxes)", () => {
+  it("signed out and signed in, every item has no note", () => {
+    for (const item of [...menuItems(false, "/"), ...menuItems(true, "/")]) expect(item.note).toBeNull();
   });
 });
 
