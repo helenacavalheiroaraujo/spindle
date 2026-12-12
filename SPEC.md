@@ -85,6 +85,7 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 50 · OnPlan reads a pressing | [`specs/stories/story-50-onplan-reads-a-pressing.md`](specs/stories/story-50-onplan-reads-a-pressing.md) |
 | Story 51 · Browse the artists | [`specs/stories/story-51-artists-panel.md`](specs/stories/story-51-artists-panel.md) |
 | Story 52 · An artist's albums in one place | [`specs/stories/story-52-artist-page.md`](specs/stories/story-52-artist-page.md) |
+| Story 53 · Hear the recommended pressing | [`specs/stories/story-53-recommendation-events.md`](specs/stories/story-53-recommendation-events.md) |
 
 ---
 
