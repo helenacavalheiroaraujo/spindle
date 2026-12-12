@@ -179,7 +179,7 @@ test("keyboard: the focus starts on Close, stays inside the open drawer, and ret
   await expect(drawer(page).getByRole("link", { name: "Home" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Shift+Tab"); // from the first control back to the last link: the focus does not leave
-  await expect(drawer(page).getByRole("button", { name: "More about Events" })).toBeFocused(); // Events is the last item (story 45)
+  await expect(drawer(page).getByRole("link", { name: "Events" })).toBeFocused(); // Events is the last item (story 45), a link with no chevron
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
   await page.keyboard.press("Enter");

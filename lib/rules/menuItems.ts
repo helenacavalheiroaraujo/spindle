@@ -25,7 +25,7 @@ export function menuItems(signedIn: boolean, path: string, query = "", cartCount
     { label: "Cart", href: "/cart", current: under("/cart"), soon: false, note: NOTHING_YET, count: cartCount },
     { label: "Artists", href: null, current: false, soon: true, note: COMING_SOON, count: 0 },
     // Story 45: right after Artists, where "All genres and formats" was (story 46).
-    { label: "Events", href: "/events", current: under("/events"), soon: false, note: NOTHING_YET, count: 0 },
+    { label: "Events", href: "/events", current: under("/events"), soon: false, note: null, count: 0 }, // a working link: no chevron box (as Log in)
   ];
 }
 

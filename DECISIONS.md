@@ -3,6 +3,12 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — "Events" in the menu has no chevron box
+- **Decision:** "Events" is a working link, so its menu cell has no chevron and no box, as "Log in" and the account cell. When there are no events, the Events page shows its own empty state (story 45).
+- **Why:** on hover the box said "Nothing here yet" on a link that works (found by the Product Owner, 12 Dec 2026).
+- **Replaces:** story 19's rule of a chevron on every cell, for Events.
+- **Links:** stories 19, 45; bug 24; `lib/rules/menuItems.ts`.
+
 ## 2026-12-12 — Partner covers are always full addresses
 - **Decision:** in the partner format (stories 42, 47), a seller's photo stored as a path on Spindle (`/photos/…`) is sent with Spindle's address in front (`https://spindle-three.vercel.app/photos/…`). Full addresses are sent unchanged; no photo still gives the album cover (Q15).
 - **Why:** owner's choice, 12 Dec 2026 (option A), found in the first real request to `GET /api/v1/versions/{id}` (story 50): the seed photos are paths, which OnPlan would read against its own site. Falling back to the album cover (option B) was rejected because OnPlan would lose the photo of that copy.
