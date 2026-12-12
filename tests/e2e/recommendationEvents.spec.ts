@@ -1,6 +1,6 @@
 // Story 53 · Hear the recommended pressing — critical flow, run on phone and desktop (playwright.config.ts).
-// The recommendation page shows the events of the recommended version: below the listings on desktop,
-// after the buttons on phone (option A, 12 Dec 2026). No upcoming events → no area.
+// The recommendation page shows the events of the recommended version: beside the recommendation on desktop
+// (tops level, owner's choice 12 Dec 2026), after the buttons on phone. No upcoming events → no area.
 // Uses the illustrative events in supabase/seed.sql.
 import { expect, test, type Page } from "@playwright/test";
 import { screenshot } from "./screenshot";
@@ -24,7 +24,7 @@ test("the same events, in the same order, as on the version page of the recommen
   expect(await titles(page)).toEqual(onVersion);
   await expect(area(page).getByText("Illustrative data", { exact: true })).toBeVisible();
 
-  // Place: below the listings (desktop); after the buttons, before "Based on · Change" (phone).
+  // Place: beside the recommendation, tops level, above the listings (desktop); after the buttons, before "Based on · Change" (phone).
   const box = (await area(page).boundingBox())!;
   if (isMobile) {
     const buttons = (await page.getByRole("link", { name: "Compare pressings" }).boundingBox())!;
@@ -33,7 +33,12 @@ test("the same events, in the same order, as on the version page of the recommen
     expect(box.y + box.height).toBeLessThanOrEqual(change.y);
   } else {
     const listings = (await page.getByRole("complementary", { name: "Verified listings for this version" }).boundingBox())!;
-    expect(box.y).toBeGreaterThanOrEqual(listings.y + listings.height);
+    const getThisOne = (await page.getByText("Get this one", { exact: true }).boundingBox())!;
+    const reasons = (await page.getByRole("list", { name: "Why this one" }).boundingBox())!;
+    expect(Math.abs(box.y - getThisOne.y)).toBeLessThan(4); // tops level
+    expect(box.x).toBeGreaterThanOrEqual(reasons.x + reasons.width); // to the right of the recommendation
+    expect(Math.abs(box.x + box.width - (listings.x + listings.width))).toBeLessThan(2); // right edges level
+    expect(box.y + box.height).toBeLessThanOrEqual(listings.y); // the listings start below
   }
   await area(page).scrollIntoViewIfNeeded();
   await screenshot(page, 53, "recommendation-events");

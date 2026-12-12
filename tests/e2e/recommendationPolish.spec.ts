@@ -7,7 +7,7 @@ const url = `/albums/${ZIGGY_ID}/recommendation?priorities=price,sound`;
 // Desktop and phone each render some blocks; only the copy that is on screen counts.
 const shown = (page: Page, text: string | RegExp) => page.getByText(text).and(page.locator(":visible"));
 
-test("desktop: the track list sits under the cover, and the reasons are three cards side by side", async ({ page, isMobile }) => {
+test("desktop: the track list sits under the cover; beside the events the reasons stack as cards", async ({ page, isMobile }) => {
   test.skip(isMobile, "Desktop layout only (story 25, option A4).");
   await page.goto(url);
   const cover = page.locator('img[width="400"]');
@@ -29,13 +29,15 @@ test("desktop: the track list sits under the cover, and the reasons are three ca
   expect(t!.y).toBeGreaterThan(c!.y + c!.height - 1);
   expect(t!.x + t!.width).toBeLessThanOrEqual(first!.x);
 
-  // Every reason is a card on one row, left to right.
+  // The 2012 Remaster has events, which sit beside the recommendation (owner's choice, 12 Dec 2026):
+  // the column is too narrow for three cards side by side, so the reason cards stack, one under the other.
+  await expect(page.getByRole("region", { name: "Hear it before you buy" })).toBeVisible();
   const all = await reasons.all();
   expect(all.length).toBeGreaterThanOrEqual(2);
   const boxes = await Promise.all(all.map((l) => l.boundingBox()));
-  for (const b of boxes) expect(Math.abs(b!.y - boxes[0]!.y)).toBeLessThan(2);
-  for (let i = 1; i < boxes.length; i++) expect(boxes[i]!.x).toBeGreaterThan(boxes[i - 1]!.x);
-  expect(last!.x).toBeGreaterThan(first!.x);
+  for (const b of boxes) expect(Math.abs(b!.x - boxes[0]!.x)).toBeLessThan(2);
+  for (let i = 1; i < boxes.length; i++) expect(boxes[i]!.y).toBeGreaterThan(boxes[i - 1]!.y);
+  expect(last!.y).toBeGreaterThan(first!.y);
 
   // "Get this one" starts level with the top of the cover.
   expect(Math.abs(head!.y - c!.y)).toBeLessThan(4);

@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Recommendation: the events sit beside the recommendation on desktop
+- **Decision:** on desktop, "Hear it before you buy" sits to the right of the recommendation (from "Get this one" to "Based on · Change"), tops level; the listings start below both and span the full right column, so the right edges line up. Beside the events, the reason cards stack; with no upcoming events the recommendation takes the whole row and the reasons sit side by side again. Phone unchanged.
+- **Why:** owner's choice, 12 Dec 2026, after seeing the live page: below the listings the events were too far down to be seen. Replaces the desktop "Place: below the listings" of story 53 (built, so the story file stays as it is).
+- **Links:** stories 25, 53.
+
 ## 2026-12-12 — Artists: a page of its own, no panel
 - **Decision:** "Artists" in the menu links to a page, `/artists`, with the genre pills and a grid of every artist (story 54). The Artists panel of story 51 is removed.
 - **Why:** owner's choice, 12 Dec 2026, after seeing the live panel: a strip over the page did not read as a place of its own. Grid (option A) rather than rows by genre (B): it reuses the story 51 rule, and with 11 artists most genre rows would hold one artist. Removing the panel rather than keeping it with "See all": one way to reach the artists, less to test before the demo.

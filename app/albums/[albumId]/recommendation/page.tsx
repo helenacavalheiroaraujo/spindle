@@ -100,7 +100,11 @@ export default async function RecommendationPage({
           )}
         </div>
 
-        <div className="flex flex-col lg:max-w-[40rem] lg:pt-14">
+        <div className="flex flex-col lg:pt-14">
+          {/* Desktop (owner's choice, 12 Dec 2026): the recommendation and its events side by side, tops level.
+              No upcoming events → the recommendation takes the whole row. Phone: one column, as before. */}
+          <div className="contents lg:grid lg:grid-flow-col lg:auto-cols-fr lg:items-start lg:gap-10">
+          <div className="contents lg:block lg:@container">
           <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-navy/70 lg:mt-0">Get this one</p>
           <h1 className="font-heading text-4xl leading-tight sm:text-5xl">
             <GlossaryText text={version.name} terms={glossary} />
@@ -122,8 +126,9 @@ export default async function RecommendationPage({
             </ul>
           )}
 
-          {/* Desktop (story 25, option A4): the three reasons are cards side by side, in sand, line and cream. */}
-          <ul aria-label="Why this one" className="mt-5 space-y-3 lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0">
+          {/* Desktop (story 25, option A4): the three reasons are cards side by side, in sand, line and cream.
+              Beside the events the column is too narrow for three, so they stack (container query). */}
+          <ul aria-label="Why this one" className="mt-5 space-y-3 lg:grid lg:gap-4 lg:space-y-0 @xl:grid-cols-3">
             {reasons.map((sentence, i) => (
               <li
                 key={sentence}
@@ -165,6 +170,11 @@ export default async function RecommendationPage({
 
           {/* Desktop: "Based on … Change" sits under the reasons, before the listings. */}
           {basedOn()}
+          </div>
+
+          {/* Story 53 · desktop: beside the recommendation. Phone: after the buttons, before "Based on · Change" (CSS order). */}
+          <ListingEvents versionId={version.id} hideWhenEmpty className="order-1 mt-8 lg:order-none lg:mt-0" />
+          </div>
 
           {/* Desktop: the listings, the fair price and Compare pressings continue the same column (story 3 · Scope, finding #21). */}
           <div className="lg:mt-8">
@@ -202,9 +212,6 @@ export default async function RecommendationPage({
             )}
           </div>
 
-          {/* Story 53 · below the listings (desktop) and after the buttons (phone, option A, 12 Dec 2026).
-              The events of the recommended version; no upcoming events → no area. */}
-          <ListingEvents versionId={version.id} hideWhenEmpty className="mt-8" />
         </div>
       </div>
     </main>
