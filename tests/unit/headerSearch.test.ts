@@ -23,6 +23,8 @@ describe("showsHeaderSearch", () => {
     ["account root", "/account", false],
     ["sell", "/sell", false],
     ["sell, one version", "/sell/versions/v1", false],
+    ["events (DECISIONS 2026-12-12)", "/events", false],
+    ["a page that only starts like events", "/eventsx", true],
   ])("%s → %s", (_name, path, expected) => {
     expect(showsHeaderSearch(path)).toBe(expected);
   });

@@ -16,16 +16,13 @@ const ev = (id: string, startsAt: string, over: Partial<PageEvent> = {}): PageEv
   goingCount: 8,
   status: "published",
   versionId: "v-ziggy",
-  albumTitle: "Ziggy Stardust",
   coverUrl: "/cover.jpg",
-  country: "EU",
-  releaseYear: 2012,
   ...over,
 });
 
 const SESSION_SOON = ev("s1", "2026-12-19T16:00:00Z");
 const DEMO_MID = ev("d1", "2026-12-26T18:30:00Z", { kind: "demonstration" });
-const SESSION_LATE = ev("s2", "2027-01-09T17:00:00Z", { versionId: "v-ok", albumTitle: "OK Computer", place: "Lisboa · Rua do Norte 40" });
+const SESSION_LATE = ev("s2", "2027-01-09T17:00:00Z", { versionId: "v-ok", place: "Lisboa · Rua do Norte 40" });
 const PAST = ev("p", "2026-12-08T16:00:00Z");
 const CANCELLED = ev("c", "2026-12-20T16:00:00Z", { status: "cancelled" });
 const ALL = [SESSION_LATE, CANCELLED, DEMO_MID, PAST, SESSION_SOON];
@@ -95,10 +92,5 @@ describe("eventsPage · each cell", () => {
 
   it("'See the record' opens the version page of the event", () => {
     expect(eventsPage([SESSION_LATE], NOW).next!.recordHref).toBe("/versions/v-ok");
-  });
-
-  it("the record line for 'Next': album, country and year, city", () => {
-    expect(eventsPage([SESSION_SOON], NOW).next!.record).toBe("Ziggy Stardust, EU 2012, Porto");
-    expect(eventsPage([SESSION_LATE], NOW).next!.record).toBe("OK Computer, EU 2012, Lisboa");
   });
 });

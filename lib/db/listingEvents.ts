@@ -27,10 +27,10 @@ export async function getVersionEvents(versionId: string): Promise<ListingEvent[
 export async function getEventsWithRecords(): Promise<PageEvent[]> {
   const result = await db()
     .from("listing_events")
-    .select("id, kind, title, starts_at, place, going_count, status, version_id, version:versions (country, release_year, album:albums (title, cover_url))");
+    .select("id, kind, title, starts_at, place, going_count, status, version_id, version:versions (album:albums (cover_url))");
   if (result.error) throw result.error;
   return (result.data ?? []).map((r) => {
-    const v = r.version as unknown as { country: string; release_year: number; album: { title: string; cover_url: string } };
+    const v = r.version as unknown as { album: { cover_url: string } };
     return {
       id: r.id,
       kind: r.kind,
@@ -40,10 +40,7 @@ export async function getEventsWithRecords(): Promise<PageEvent[]> {
       goingCount: r.going_count,
       status: r.status,
       versionId: r.version_id,
-      albumTitle: v.album.title,
       coverUrl: v.album.cover_url,
-      country: v.country,
-      releaseYear: v.release_year,
     };
   });
 }

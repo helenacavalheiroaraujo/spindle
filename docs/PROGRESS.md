@@ -5,9 +5,9 @@ Updated 2026-12-11 after story 45 · Deadline 18 Dec 2026 (Assignment 3 presenta
 
 ## Summary
 - **Stories:** 38 of 41 stories in the build order built (15 with gaps), 0 in progress, 3 not started (phase 5: 43, 40, and 44 only if time is left)
-- **Tests:** unit 925/925 (this run) · end-to-end, story 45's area (phone and desktop, this session): `events.spec.ts`, `menu.spec.ts`, `accountMenu`, `navyHeader`, `footer`, `search` 73 passed, 17 skipped; story 48's area earlier this session: `versionEvents.spec.ts` 24/24 over 3 repeats, listing and version pages 71 passed, 1 skipped · last full end-to-end run (11 Dec, after story 49, before story 48): 468 passed, **1 failed**, 35 skipped. The failure is story 49's own test (`versionNoPriorities.spec.ts`, desktop): it reads the page's texts before they load, so it is flaky (failed 2 of 3 alone, then passed in story 48's area run). Not fixed (owner's choice, 11 Dec); the push waits for a green full run
+- **Tests:** unit 925/925 (this run) · end-to-end, story 45's area (phone and desktop, this session): `events.spec.ts`, `menu.spec.ts`, `accountMenu`, `navyHeader`, `footer`, `search` 73 passed, 17 skipped; story 48's area earlier this session: `versionEvents.spec.ts` 24/24 over 3 repeats, listing and version pages 71 passed, 1 skipped · last full end-to-end run (11 Dec, after story 45 and the story 49 test fix): 484 passed, 1 failed, 35 skipped. The failure: the menu test's log-in step (desktop) did not move on within 5 s; it passed 6 of 6 alone (the known occasional log-in failure, DECISIONS: one real log-in per account). Story 49's test is fixed (20 of 20). Pushed to GitHub on 11 Dec (owner's choice)
 - **Demo:** the Assignment 2 happy path passes. The buyer's half of the combined flow is in the interface: "Hear it before you buy" on the version page and on every listing of that version (stories 41 and 48), and every upcoming event on the Events page, opened from "Events" in the menu (story 45), with illustrative events; joining is off until OnPlan is connected. The demo runs signed out until "Buy" (DECISIONS 2026-12-11)
-- **Next:** stories 43 (connect OnPlan) and 40 (events about a record): no story files and no approved designs yet, so they cannot start. Meanwhile: the REST endpoints (`GET /api/v1/versions/{id}` first), and story 49's flaky test, so a full run is green and the unpushed commits can go out
+- **Next:** stories 43 (connect OnPlan) and 40 (events about a record): no story files and no approved designs yet, so they cannot start. Meanwhile: the REST endpoints (`GET /api/v1/versions/{id}` first)
 - **Risk:** 7 days for 2 stories (43, 40) that still need story files and designs, the endpoints (authentication, errors and versioning agreed in `docs/assignment-3/api-contract-v1.md`), the calls to OnPlan, contract tests, the demo with Sofia and the presentation. It is tight. Cut first: story 44 (shops). Never cut the combined flow, the API or the testing evidence
 - **Brief:** 0 of 6 criteria done, 5 partly, 1 missing; R1 partly; report items S1–S5 not started as a report
 
@@ -16,11 +16,11 @@ Updated 2026-12-11 after story 45 · Deadline 18 Dec 2026 (Assignment 3 presenta
 |---|---|---|
 | 1 · Rationale and value of the integration | Partly | DECISIONS 2026-12-11 (Spindle and OnPlan stay separate) and `docs/assignment-3/prep-proposal.md`; no "stronger together" text for the report yet |
 | 2 · REST APIs and the decisions behind them | Partly | The listing and pressing formats OnPlan reads are fixed and tested (story 42, `lib/rules/partnerListing.ts`; story 47, `lib/rules/partnerVersion.ts`); no endpoint yet (`app/api/` does not exist); API contract v1 saved in `docs/assignment-3/api-contract-v1.md` (authentication `X-Api-Key`, common error format, `/api/v1`); Sofia's updated version not received yet |
-| 3 · Testing strategy and evidence | Partly | Unit 925/925 incl. 16 for story 41, 16 for story 42, 19 for story 47 and 18 for story 45; story 48 end-to-end 24/24 over 3 repeats at both sizes; story 45 end-to-end at both sizes; tests by level decided (DECISIONS 2026-12-11); last full end-to-end run (11 Dec, after story 49): 468 passed, 1 flaky failure (story 49's test); no contract tests, no tests for OnPlan slow or down |
+| 3 · Testing strategy and evidence | Partly | Unit 925/925 incl. 16 for story 41, 16 for story 42, 19 for story 47 and 18 for story 45; story 48 end-to-end 24/24 over 3 repeats at both sizes; story 45 end-to-end at both sizes; tests by level decided (DECISIONS 2026-12-11); last full end-to-end run (11 Dec, after story 45): 484 passed, 1 failure (log-in step, passed 6 of 6 alone); no contract tests, no tests for OnPlan slow or down |
 | 4 · Coherent UX and final demo | Partly | "Hear it before you buy" is on the version page and the listing page (stories 41 and 48, design approved 11 Dec); the Events page is built (story 45, approved design); no design for connect OnPlan (43) or the seller's events (40); `docs/demo-script.md` is the Assignment 2 script; not rehearsed with Sofia |
 | 5 · LLM good practices, individual contribution | Partly | SPEC, `specs/`, CLAUDE.md, ARCHITECTURE, DECISIONS, `docs/AI_USAGE.md`, tests;  who did what (Spindle vs OnPlan) not written down |
 | 6 · Originality and final presentation | Missing | No presentation yet |
-| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app opens (11 Dec, this run; the menu has no "All genres and formats", so story 46 is online); commits not pushed (stories 47, 48, 45, 49, the demo decision and AI usage); no API endpoint online; OnPlan's address not in the repo |
+| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app opens (11 Dec, this run; the menu has no "All genres and formats", so story 46 is online); stories 47, 48, 45 and 49 pushed on 11 Dec; no API endpoint online; OnPlan's address not in the repo |
 | S1 · Links to the apps and repository | Partly | Spindle's address known; OnPlan's address and the repository link to confirm (Q: one or two repositories, ask the teacher) |
 | S2 · Partner choice and why stronger together | Missing | No report draft |
 | S3 · The APIs created | Missing | Only the listing and pressing formats (stories 42, 47); no endpoints |
@@ -33,7 +33,6 @@ Updated 2026-12-11 after story 45 · Deadline 18 Dec 2026 (Assignment 3 presenta
 3. Testing evidence: contract tests; OnPlan slow or down; authentication between systems.
 4. Demo script for 18 Dec, rehearsed with Sofia; the presentation.
 5. Report (23 Dec): S1–S5.
-6. Push stories 47, 48, 45 and 49 after a green full end-to-end run (story 49's flaky test fixed first).
 
 ## Build phases
 | Phase | Stories | Status |
@@ -132,7 +131,7 @@ Not counted in the figures above.
 - Bug 30: real browser or password-manager autofill (the test sets the value without an event; check on the device where it was seen)
 
 ## Before the next story can start
-- End-to-end: story 49's test (`versionNoPriorities.spec.ts`, desktop) is flaky: it reads texts before the page loads (failed 2 of 3 alone). Not fixed yet (owner's choice, 11 Dec); a green full run is needed before the push. The fixed-header test (bug 38) passed in the last full run
+- End-to-end: one occasional failure in real log-in steps remains (menu test, desktop; passed 6 of 6 alone); watch it in the next full run
 - Before parallel agents and the API phase: decide authentication between the systems and the API errors
 - Stories 43 and 40: no story files and no approved designs yet (drafts in `docs/assignment-3/prep-proposal.md`)
 - Open questions: Q10 (shops), the fields of `POST /events` (type, end time), a 60-second cache, one or two repositories (Sofia's OK; ask the teacher)

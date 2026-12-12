@@ -6,10 +6,7 @@ import { eventWhen, upcomingEvents, type ListingEvent, type ListingEventKind } f
 // An event with the record it is about (story 48: events link to a version).
 export type PageEvent = ListingEvent & {
   versionId: string;
-  albumTitle: string;
   coverUrl: string;
-  country: string;
-  releaseYear: number;
 };
 
 export type EventFilter = "all" | ListingEventKind;
@@ -23,9 +20,7 @@ export type EventCell = {
   place: string;
   going: string; // "8 going"
   coverUrl: string;
-  albumTitle: string;
   recordHref: string; // the version page (DECISIONS 2026-12-11: events link to a version)
-  record: string; // "Ziggy Stardust, EU 2012, Porto", for the "Next" block
 };
 
 export type EventsPage = {
@@ -57,9 +52,7 @@ function cellOf(e: PageEvent): EventCell {
     place: e.place,
     going: `${e.goingCount} going`,
     coverUrl: e.coverUrl,
-    albumTitle: e.albumTitle,
     recordHref: `/versions/${e.versionId}`,
-    record: `${e.albumTitle}, ${e.country} ${e.releaseYear}, ${e.place.split(" · ")[0]}`,
   };
 }
 

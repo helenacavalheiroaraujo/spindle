@@ -3,6 +3,12 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Events page: option B, filters above the Next card, no search bar
+- **Decision:** the Events page (story 45) shows, top to bottom: the headline on the page grid, the filters and "Illustrative data", the next event as a wide sand card ("Next · [type]", title, date and time, place, "[n] going", "See the record", the OnPlan link off), then the other events. The desktop header has no search bar on `/events`. Design: `docs/design/events-page-option-b.html`.
+- **Why:** owner's choice, 12 Dec 2026, after seeing the built page: the headline sat off the grid beside a tall cover. Option B was chosen over A (small Next beside the headline) and C (no Next block) because the next event stands out and the page reads top to bottom. The filters sit above the card so choosing one visibly changes it too. With no search bar, the page follows story 38.
+- **Consequence:** the soonest event can now be opened ("See the record"). The layout part of `events-page-approved.html` is replaced; its cell and the empty state still apply. Story 45's file is not changed (it has tests).
+- **Links:** stories 38, 45.
+
 ## 2026-12-11 — The demo runs signed out until "Buy"
 - **Decision:** the live demo starts signed out and logs in only at "Continue to checkout" (`docs/demo-script.md`, step 7), then goes straight to checkout.
 - **Why:** owner's choice, 11 Dec 2026. The version page is never shown signed in, so the missing fit block for a signed-in buyer (story 49) never appears and the script needs no extra line.
