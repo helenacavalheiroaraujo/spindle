@@ -79,6 +79,7 @@ In build order. Each story has its own file in `specs/stories/` (bugs are in `sp
 | Story 41 · Hear it before you buy | [`specs/stories/story-41-hear-before-you-buy.md`](specs/stories/story-41-hear-before-you-buy.md) |
 | Story 46 · No "All genres and formats" in the menu | [`specs/stories/story-46-remove-genres-menu-item.md`](specs/stories/story-46-remove-genres-menu-item.md) |
 | Story 45 · Vinyl events in one place | [`specs/stories/story-45-events-page.md`](specs/stories/story-45-events-page.md) |
+| Story 43 · Connect my OnPlan account | [`specs/stories/story-43-connect-onplan.md`](specs/stories/story-43-connect-onplan.md) |
 | Story 47 · A pressing others can read | [`specs/stories/story-47-partner-version.md`](specs/stories/story-47-partner-version.md) |
 | Story 48 · Hear a pressing, wherever you look at it | [`specs/stories/story-48-pressing-events.md`](specs/stories/story-48-pressing-events.md) |
 | Story 49 · A pressing's page, even before I say what matters | [`specs/stories/story-49-version-page-without-priorities.md`](specs/stories/story-49-version-page-without-priorities.md) |
@@ -302,6 +303,11 @@ Every requirement maps to at least one feature and one automated test (Class 2, 
 | 45 | "Events" in the menu after Artists opens `/events` | `lib/rules/menuItems.ts` | `tests/unit/menuItems.test.ts`, `tests/e2e/events.spec.ts`, `tests/e2e/menu.spec.ts` |
 | 45 | Empty state; error with the shared `ErrorScreen` and "Try again"; "Illustrative data" | `app/events/EventsList.tsx` | `tests/unit/eventsPage.test.ts` (empty), `tests/e2e/events.spec.ts` (error) |
 | 45 | 375 px (one column) and 1280 px (two columns) | `app/events/EventsList.tsx` | `tests/e2e/events.spec.ts` (phone and desktop projects) |
+| 43 | An empty code, or one that is not 8 capital letters and digits, is refused with a message; lowercase and spaces refused, not corrected | `lib/rules/onplanLink.ts`, `app/account/OnplanSection.tsx` | `tests/unit/onplanLink.test.ts`, `tests/e2e/onplanConnect.spec.ts` |
+| 43 | After connecting: "Connected as @onplan.demo" with "Illustrative data"; one link per seller, for my account only | `lib/db/onplanLinks.ts`, `supabase/migrations/0016_onplan_links.sql`, `app/account/OnplanSection.tsx` | `tests/unit/onplanLink.test.ts`, `tests/e2e/onplanConnect.spec.ts` |
+| 43 | Disconnect asks first ("Keep it" keeps the link); Disconnect goes back to "Connect OnPlan" | `app/account/OnplanSection.tsx`, `app/account/actions.ts` | `tests/e2e/onplanConnect.spec.ts` |
+| 43 | Disconnect cancels my published events that have not started (past ones stay); the window says how many | `supabase/migrations/0016_onplan_links.sql`, `lib/rules/onplanLink.ts` | `tests/unit/onplanLink.test.ts`, `tests/e2e/onplanConnect.spec.ts` |
+| 43 | Shared `LoadingMask` and `ErrorScreen` with "Try again"; 375 px and 1280 px | `app/account/OnplanSection.tsx` | `tests/e2e/onplanConnect.spec.ts` (phone and desktop projects) |
 | 46 | Desktop menu cells: Artists, Log in (or the initials), Sell for free; no "All genres and formats" | `lib/rules/menuItems.ts` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts` |
 | 46 | Phone drawer has no "All genres and formats" row; Artists keeps "Coming soon" | `lib/rules/menuItems.ts`, `components/MainMenu.tsx` | `tests/unit/menuItems.test.ts`, `tests/e2e/menu.spec.ts` |
 | 47 | Every field with its type, with copies and with `copies: []`; an unknown version gives "not found" | `lib/rules/partnerVersion.ts` | `tests/unit/partnerVersion.test.ts` |

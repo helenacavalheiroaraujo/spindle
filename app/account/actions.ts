@@ -14,6 +14,8 @@ import { addReview } from "@/lib/db/reviews";
 import { isValidRating } from "@/lib/rules/sellerRating";
 import { saveRanking } from "@/lib/db/preferences";
 import { parsePriorities } from "@/lib/rules/priorities";
+import { connectOnplan, disconnectOnplan } from "@/lib/db/onplanLinks";
+import { onplanCodeError } from "@/lib/rules/onplanLink";
 
 export type LogOutState = { failed: boolean };
 
@@ -173,5 +175,39 @@ export async function saveRankingAction(_prev: RankingState, form: FormData): Pr
     return { status: "failed" };
   }
   revalidatePath("/account", "layout"); // every tab and the counts (story 31)
+  return { status: "done" };
+}
+
+// "Connect" (story 43): a well-formed code links the illustrative OnPlan username; nothing is sent to OnPlan in this phase.
+// "ready" with `error`: the code is refused (nothing saved). "failed": anything unexpected (the shared error with "Try again").
+export type OnplanConnectState = { status: "ready" | "done" | "failed"; error?: string };
+
+export async function connectOnplanAction(_prev: OnplanConnectState, form: FormData): Promise<OnplanConnectState> {
+  const code = String(form.get("onplanCode") ?? "");
+  const error = onplanCodeError(code);
+  if (error) return { status: "ready", error };
+  try {
+    const user = await currentUser();
+    if (!user) return { status: "failed" };
+    await connectOnplan(user.id, user.name);
+  } catch {
+    return { status: "failed" };
+  }
+  revalidatePath("/account/details");
+  return { status: "done" };
+}
+
+// "Disconnect" (story 43): cancels the seller's events that have not started and removes the link, all or nothing.
+export type OnplanDisconnectState = { status: "ready" | "done" | "failed" };
+
+export async function disconnectOnplanAction(_prev: OnplanDisconnectState): Promise<OnplanDisconnectState> {
+  try {
+    const userId = await currentUserId();
+    if (!userId) return { status: "failed" };
+    await disconnectOnplan(userId);
+  } catch {
+    return { status: "failed" };
+  }
+  revalidatePath("/", "layout"); // the cancelled events leave the Events page, version and listing pages
   return { status: "done" };
 }

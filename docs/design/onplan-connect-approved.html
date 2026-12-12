@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect OnPlan: approved design (story 43)</title>
+<!-- Approved by the owner on 12 Dec 2026 (drawn in the chat, option 2 of 3, then two adjustments).
+     Where: Account details (/account/details), a card "OnPlan" after Delivery address and before Log out.
+     Not connected: the line "Paste the code from OnPlan (Profile → Connected apps).", the code field and "Connect".
+       Phone (375 px): the field above the button. Desktop (1280 px): field and button on one row.
+     Invalid code: red field border and, under it, "The code has 8 characters: capital letters and digits only."
+       Lowercase letters and spaces are refused, not corrected (story 43).
+     Connected: "Connected as @onplan.demo", the "Illustrative data" pill and an outlined "Disconnect".
+     Disconnect: a window, the same as "Remove this listing?" in My listings (dark backdrop, cream card, two buttons side by side,
+       also on the phone): "Disconnect OnPlan?", the line "Your [n] active events will be cancelled." (no line when there are none),
+       "Keep it" (outlined) and "Disconnect" (navy).
+     Illustrative data. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.row-of{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;padding:20px}
+.phone{width:375px;font-size:15px;line-height:1.45}
+.desk{width:752px;font-size:16px;line-height:1.5}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1}
+.mu{color:#5b6070}
+.card{background:#faf8f3;border:1px solid #e2dacb;border-radius:16px;padding:20px;margin-bottom:16px}
+.card h2{font-size:24px;margin-bottom:8px}
+.ghost{opacity:.4}
+.field{height:48px;border:1px solid #e2dacb;background:#fffdf9;border-radius:14px;padding:0 14px;display:flex;align-items:center;font-family:ui-monospace,monospace;color:#8a8f9c;flex:1}
+.field.bad{border-color:#a32d2d;color:#1d2433}
+.err{color:#a32d2d;font-size:14px;margin-top:6px}
+.btn{min-height:48px;border-radius:999px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 24px}
+.navy{background:#1d2433;color:#faf8f3}
+.line{border:1px solid #1d2433;color:#1d2433}
+.pill{display:inline-block;border:1px solid #e2dacb;border-radius:999px;padding:2px 10px;font-size:13px;color:#5b6070}
+.out{border:1px solid #1d2433;border-radius:999px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.back{background:rgba(29,36,51,.5);border-radius:16px;padding:120px 24px;width:375px}
+.win{background:#f4efe6;border-radius:24px;padding:24px}
+.win h2{font-size:30px}
+.two{display:flex;gap:12px;margin-top:20px}.two>*{flex:1;padding:0}
+</style></head><body>
+
+<p class="cap">Phone · 375 px · not connected</p>
+<div class="row-of">
+<div class="page phone">
+  <div class="card ghost"><h2 class="bc">Delivery address</h2></div>
+  <div class="card"><h2 class="bc">OnPlan</h2>
+    <p class="mu">Paste the code from OnPlan (Profile → Connected apps).</p>
+    <div class="field" style="margin-top:10px">7KQ2M9XP</div>
+    <div class="btn navy" style="margin-top:12px">Connect</div></div>
+  <div class="out">Log out</div>
+</div>
+
+<div class="page phone">
+  <p class="cap" style="margin-bottom:10px">Invalid code</p>
+  <div class="card"><h2 class="bc">OnPlan</h2>
+    <p class="mu">Paste the code from OnPlan (Profile → Connected apps).</p>
+    <div class="field bad" style="margin-top:10px">7kq2 m9xp</div>
+    <p class="err">The code has 8 characters: capital letters and digits only.</p>
+    <div class="btn navy" style="margin-top:12px">Connect</div></div>
+</div>
+
+<div class="page phone">
+  <p class="cap" style="margin-bottom:10px">Connected</p>
+  <div class="card"><h2 class="bc">OnPlan</h2>
+    <p>Connected as <b>@onplan.demo</b></p>
+    <span class="pill" style="margin-top:6px">Illustrative data</span>
+    <div class="btn line" style="margin-top:14px">Disconnect</div></div>
+</div>
+</div>
+
+<p class="cap">Phone · 375 px · disconnect window (with active events; with none, no line about events)</p>
+<div class="back"><div class="win">
+  <h2 class="bc">Disconnect OnPlan?</h2>
+  <p class="mu" style="font-size:14px;margin-top:4px">Your 2 active events will be cancelled.</p>
+  <div class="two"><div class="btn line">Keep it</div><div class="btn navy">Disconnect</div></div>
+</div></div>
+
+<p class="cap">Desktop · 1280 px · the card in the Account details column (max width as the other cards)</p>
+<div class="page desk">
+  <div class="card"><h2 class="bc">OnPlan</h2>
+    <p class="mu">Paste the code from OnPlan (Profile → Connected apps).</p>
+    <div style="display:flex;gap:12px;margin-top:10px"><div class="field bad">7kq2 m9xp</div><div class="btn navy">Connect</div></div>
+    <p class="err">The code has 8 characters: capital letters and digits only.</p></div>
+  <div class="card"><h2 class="bc">OnPlan</h2>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="flex:1"><p>Connected as <b>@onplan.demo</b></p><span class="pill" style="margin-top:6px">Illustrative data</span></div>
+      <div class="btn line">Disconnect</div></div></div>
+</div>
+
+</body></html>

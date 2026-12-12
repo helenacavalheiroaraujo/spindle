@@ -1,14 +1,14 @@
 <!-- page: https://claude.ai/artifact/W2xGvu3nfNcfcuxAv3hYsn -->
 # MVP progress
 
-Updated 2026-12-12 after story 50 · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **6 days left**
+Updated 2026-12-12 after story 43 (and the Events menu fix) · Deadline 18 Dec 2026 (Assignment 3 presentation and live demo; report 23 Dec) · **6 days left**
 
 ## Summary
-- **Stories:** 39 of 42 stories in the build order built (15 with gaps), 0 in progress, 3 not started (phase 5: 43, 40, and 44 only if time is left)
-- **Tests:** unit 958/958 (this run) · story 50: 19 rule tests and 12 route tests (one per use case), plus real requests to the local server: 200 for the demo version, 401, 403, 404 (unknown and non-UUID id), 405 · last full end-to-end run (12 Dec, before story 50, after the Events page option B): 487 passed, 0 failed, 35 skipped (21.9 min). Story 50 has no screen, so no end-to-end area tests. Pushed to GitHub on 12 Dec (Events page option B and AI usage); story 50 not committed yet
-- **Demo:** the Assignment 2 happy path passes. The buyer's half of the combined flow is in the interface (stories 41, 48, 45, illustrative events); joining is off until OnPlan is connected. OnPlan can now read a pressing through `GET /api/v1/versions/{id}`, but only locally: the endpoint is online after the story 50 push and once `ONPLAN_API_KEY` is set in Vercel
-- **Next:** stories 43 (connect OnPlan) and 40 (events about a record): no story files and no approved designs yet, so they cannot start. Meanwhile: `ONPLAN_API_KEY` in Vercel and the key to Sofia (outside the repo); the calls to OnPlan
-- **Risk:** 6 days for 2 stories (43, 40) that still need story files and designs, the calls to OnPlan (account links, events, with timeout and cache), contract tests on the real servers, the demo with Sofia and the presentation. It is tight. Cut first: story 44 (shops). Never cut the combined flow, the API or the testing evidence
+- **Stories:** 40 of 42 stories in the build order built (15 with gaps), 0 in progress, 2 not started (phase 5: 40, and 44 only if time is left)
+- **Tests:** unit 977/977 (this run) · story 43 area: `onplanConnect.spec.ts` 10 of 10 and `menu.spec.ts` 9 passed, 7 skipped (phone-only or desktop-only), at 375 px and 1280 px (12 Dec, this session) · last full end-to-end run (12 Dec, before story 43's screen and the menu fix): 487 passed, 0 failed, 35 skipped (21.0 min). The full suite runs again before the push
+- **Demo:** the Assignment 2 happy path passes. The buyer's half of the combined flow is in the interface (stories 41, 48, 45, illustrative events); the seller can connect OnPlan locally (story 43, illustrative `@onplan.demo`). `GET /api/v1/versions/{id}` is online but answers 500 to everyone: `ONPLAN_API_KEY` is not set in Vercel yet (checked 12 Dec)
+- **Next:** story 40 (events about a record): needs its story file and an approved design before it starts. Meanwhile: `ONPLAN_API_KEY` in Vercel and the key to Sofia (outside the repo); the calls to OnPlan
+- **Risk:** 6 days for story 40 (no story file or design yet), the calls to OnPlan (account links, events, with timeout and cache), contract tests on the real servers, the demo with Sofia and the presentation. It is tight. Cut first: story 44 (shops). Never cut the combined flow, the API or the testing evidence
 - **Brief:** 0 of 6 criteria done, 5 partly, 1 missing; R1 partly; report items S1–S5 not started as a report
 
 ## Against the brief
@@ -16,11 +16,11 @@ Updated 2026-12-12 after story 50 · Deadline 18 Dec 2026 (Assignment 3 presenta
 |---|---|---|
 | 1 · Rationale and value of the integration | Partly | DECISIONS 2026-12-11 (Spindle and OnPlan stay separate) and `docs/assignment-3/prep-proposal.md`; no "stronger together" text for the report yet |
 | 2 · REST APIs and the decisions behind them | Partly | First endpoint built: `GET /api/v1/versions/{id}` (story 50, `app/api/v1/versions/[id]/route.ts`) with `X-Api-Key`, the common error format and `/api/v1`; covers are full addresses (DECISIONS 2026-12-12); API contract v1 in `docs/assignment-3/api-contract-v1.md`; Sofia's updated version not received yet; Spindle's calls to OnPlan not built |
-| 3 · Testing strategy and evidence | Partly | Unit 958/958 incl. 31 for story 50 (key, errors, one test per use case against the route); real local requests for 200, 401, 403, 404, 405; last full end-to-end run (12 Dec): 487 passed, 0 failed, 35 skipped; no contract tests on the real servers, no tests for OnPlan slow or down |
-| 4 · Coherent UX and final demo | Partly | "Hear it before you buy" is on the version page and the listing page (stories 41 and 48, design approved 11 Dec); the Events page is built (story 45, approved design); no design for connect OnPlan (43) or the seller's events (40); `docs/demo-script.md` is the Assignment 2 script; not rehearsed with Sofia |
+| 3 · Testing strategy and evidence | Partly | Unit 977/977 incl. 31 for story 50 and 19 for story 43 (key, errors, one test per use case against the route); real local requests for 200, 401, 403, 404, 405; last full end-to-end run (12 Dec): 487 passed, 0 failed, 35 skipped; no contract tests on the real servers, no tests for OnPlan slow or down |
+| 4 · Coherent UX and final demo | Partly | "Hear it before you buy" is on the version page and the listing page (stories 41 and 48, design approved 11 Dec); the Events page is built (story 45, approved design); connect OnPlan is built (story 43, design approved 12 Dec); no design for the seller's events (40); `docs/demo-script.md` is the Assignment 2 script; not rehearsed with Sofia |
 | 5 · LLM good practices, individual contribution | Partly | SPEC, `specs/`, CLAUDE.md, ARCHITECTURE, DECISIONS, `docs/AI_USAGE.md`, tests;  who did what (Spindle vs OnPlan) not written down |
 | 6 · Originality and final presentation | Missing | No presentation yet |
-| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app/events answers 200 (12 Dec, this run); everything up to the Events page option B pushed on 12 Dec; `/api/v1/versions/{id}` not online yet (story 50 not pushed; `ONPLAN_API_KEY` not set in Vercel); OnPlan's address not in the repo |
+| R1 · Both systems reachable through REST APIs | Partly | https://spindle-three.vercel.app/events answers 200 (12 Dec, this run); everything up to the Events page option B pushed on 12 Dec; `/api/v1/versions/{id}` is online but answers 500 (12 Dec, this run): `ONPLAN_API_KEY` not set in Vercel; OnPlan's address not in the repo |
 | S1 · Links to the apps and repository | Partly | Spindle's address known; OnPlan's address and the repository link to confirm (Q: one or two repositories, ask the teacher) |
 | S2 · Partner choice and why stronger together | Missing | No report draft |
 | S3 · The APIs created | Partly | `GET /api/v1/versions/{id}` built (story 50) and described in the contract; no report text yet |
@@ -28,8 +28,8 @@ Updated 2026-12-12 after story 50 · Deadline 18 Dec 2026 (Assignment 3 presenta
 | S5 · Main problems and decisions | Partly | DECISIONS.md and `prep-proposal.md` hold them; not written for the report |
 
 ### Missing for the brief, by impact on the grade
-1. The combined flow visible in the interface: stories 41, 49, 48 and 45 done; stories 43, 40 left; 43 and 40 need approved designs.
-2. Story 50 online (push, `ONPLAN_API_KEY` in Vercel, key to Sofia); the calls to OnPlan (account links, events) with timeout, cache and error state.
+1. The combined flow visible in the interface: stories 41, 49, 48, 45 and 43 done; story 40 left; it needs a story file and an approved design.
+2. Story 50 usable by OnPlan (`ONPLAN_API_KEY` in Vercel, key to Sofia); the calls to OnPlan (account links, events) with timeout, cache and error state.
 3. Testing evidence: contract tests; OnPlan slow or down; authentication between systems.
 4. Demo script for 18 Dec, rehearsed with Sofia; the presentation.
 5. Report (23 Dec): S1–S5.
@@ -41,7 +41,7 @@ Updated 2026-12-12 after story 50 · Deadline 18 Dec 2026 (Assignment 3 presenta
 | 2 · Purchase | 9, 7, 2 (save to account) | Done with gaps |
 | 3 · Seller | Story 8 | Done with gaps |
 | 4 · If time allows | 7 step 3, 17, 4, 18, 16, 15, 19, 20, 14, 22, 24, 21, 23, 25, 26, 27, 28, 31, 30, 32, 33, 29, 34 | Done with gaps |
-| 5 · Assignment 3 · OnPlan integration (local data first) | 46, 42, 47, 41, 49, 48, 45, 50, 43, 40; 44 only if time is left | In progress (8 of 11) |
+| 5 · Assignment 3 · OnPlan integration (local data first) | 46, 42, 47, 41, 49, 48, 45, 50, 43, 40; 44 only if time is left | In progress (9 of 11) |
 
 ## Stories
 | Story | Status | Requirements with automated test | Open findings |
@@ -85,7 +85,7 @@ Updated 2026-12-12 after story 50 · Deadline 18 Dec 2026 (Assignment 3 presenta
 | 48 · Hear a pressing, wherever you look at it | Built | 4 of 4 | — |
 | 45 · Vinyl events in one place | Built | 6 of 6 | — |
 | 50 · OnPlan reads a pressing | Built | 4 of 4 | — |
-| 43 · Connect OnPlan | Not started | No story file yet | — |
+| 43 · Connect my OnPlan account | Built | 5 of 5 | — |
 | 40 · Events about a record | Not started | No story file yet | — |
 | 44 · Shops (only if time is left) | Not started | No story file yet | — |
 
@@ -132,8 +132,9 @@ Not counted in the figures above.
 - Bug 30: real browser or password-manager autofill (the test sets the value without an event; check on the device where it was seen)
 
 ## Before the next story can start
-- Story 50 online: push it, then set `ONPLAN_API_KEY` in Vercel settings (the owner; without it the endpoint answers 500 to everyone, by design) and give the same key to Sofia outside the repo
+- Story 50 usable: set `ONPLAN_API_KEY` in Vercel settings (the owner; without it the endpoint answers 500 to everyone, by design) and give the same key to Sofia outside the repo
 - To send to Sofia (the owner sends): OnPlan must allow images from spindle-three.vercel.app (DECISIONS 2026-12-12)
-- Stories 43 and 40: no story files and no approved designs yet (drafts in `docs/assignment-3/prep-proposal.md`)
+- Story 40: no story file and no approved design yet (draft in `docs/assignment-3/prep-proposal.md`)
+- Story 43: the code format is a proposal to be confirmed by OnPlan (Sofia)
 - Open questions: Q10 (shops), the fields of `POST /events` (type, end time), one or two repositories (Sofia's OK; ask the teacher); contract section 6 items 1–4
 - The full end-to-end suite must start its own dev server (stop any preview server on port 3000 first), or the MusicBrainz and iTunes tests fail; only one session at a time runs end-to-end tests (one shared database, port 3000)

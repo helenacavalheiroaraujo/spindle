@@ -17,7 +17,7 @@
 | 2 · Purchase | `user_preferences` (story 2), `orders` (story 7); story 9 adds no table, the app fills `profiles.user_id` at sign-up | 9, 7, 2 | `0002_orders.sql` (story 7), `0004_preferences.sql` (story 2) |
 | 3 · Seller | no new tables: a price limit on `listings`, the `listing-photos` bucket in Storage and `create_listing(...)` | 8 | `0003_sell.sql` |
 | 4 · If time allows | `reviews` (story 18); `albums.genre` (story 12, with Classical added in story 24); `cart_items` (story 20); `addresses` (bug 9); `order_messages` (bug 8); no new table for story 39: a `cancelled` status and `cancel_order(...)` | 18, 12, 20, 24, 39 | `0007_reviews.sql` (story 18), `0006_genres.sql` (story 12), `0012_classical_genre.sql` (story 24), `0009_cart.sql` (story 20), `0010_addresses.sql` (bug 9), `0011_order_messages.sql` (bug 8), `0013_cancel_order.sql` (story 39) |
-| 5 · OnPlan integration | `listing_events` (story 41; created and cancelled from story 40); `listing_events.version_id` (story 48) | 41, 48 | `0014_listing_events.sql`, `0015_event_version.sql` (story 48) |
+| 5 · OnPlan integration | `listing_events` (story 41; created and cancelled from story 40); `listing_events.version_id` (story 48); `onplan_links` (story 43) | 41, 48, 43 | `0014_listing_events.sql`, `0015_event_version.sql` (story 48), `0016_onplan_links.sql` (story 43) |
 
 ## Diagram (phase 1)
 
@@ -239,3 +239,12 @@ No new tables. Story 8 writes to `listings`, `check_results` and `profiles` (cit
 | `created_at`, `cancelled_at` | timestamp | `cancelled_at` is set exactly when the status is `cancelled` |
 
 The version page and every listing page of that version read the published events of the version that have not started, soonest first (story 48; story 41 read them by listing). Creating and cancelling them is story 40.
+
+### `onplan_links` (created: `0016_onplan_links.sql`, story 43)
+| Column | Type | Notes |
+|---|---|---|
+| `seller_id` | → `profiles`, primary key | one link per seller |
+| `onplan_username` | text | `@` then lowercase letters, digits, `.` or `_`; in this phase always the illustrative `@onplan.demo` |
+| `created_at` | timestamp | |
+
+The code typed by the seller is checked by `lib/rules/onplanLink.ts` and never stored. `disconnect_onplan(seller)` cancels the seller's published events that have not started yet, removes the link, and returns how many events it cancelled, all or nothing. RLS on, no public policies.
