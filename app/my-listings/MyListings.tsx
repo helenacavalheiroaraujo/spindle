@@ -364,6 +364,13 @@ function Sheet({
             >
               Save changes
             </button>
+            {/* DECISIONS 2026-12-12: the For sale panel also opens the event form (story 40), so the Events tab is not a dead end. */}
+            <Link
+              href={`/listings/${l.id}/events/new`}
+              className="mt-3 flex min-h-12 w-full items-center justify-center rounded-full border border-navy px-6 font-semibold"
+            >
+              Create a listening event
+            </Link>
             <button
               type="button"
               onClick={() => setConfirming(true)}

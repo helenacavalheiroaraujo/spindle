@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Create a listening event from the For sale panel
+- **Decision:** the listing panel in Your account › For sale also has "Create a listening event" (outlined, between "Save changes" and "Remove listing"). It opens the same form as the button on the listing page (`/listings/{id}/events/new`). Only listings on sale open the panel, so the rule of story 40 is unchanged.
+- **Why:** owner's choice (option A), 12 Dec 2026, after a manual test: the Events tab sends the seller to For sale ("Open one of your listings…"), but the panel there had no way to create an event, a dead end. Option B (a link to the listing page) kept an extra step; option C (a listing picker in the Events tab) needed a new design.
+- **Consequence:** story 40's file is not changed (it has tests). The panel now has three full-width buttons; Remove still asks first. No approved design for the button: it reuses the style of the one on the listing page.
+
 ## 2026-12-12 — The API contract in this repository is the agreed v1
 - **Decision:** `docs/assignment-3/api-contract-v1.md` is the agreed contract v1 between Spindle and OnPlan: Sofia's draft of 11 Dec with the decisions of 11 Dec applied. No newer version is expected from OnPlan.
 - **Why:** confirmed by Sofia on 12 Dec 2026. Waiting for "Sofia's updated version" kept the contract open with no reason.

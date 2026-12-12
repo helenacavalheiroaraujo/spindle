@@ -118,6 +118,13 @@ test("Events tab with no events: 'No events yet' and 'See your listings'", async
   await expect(page.getByText("Open one of your listings to create a listening event.")).toBeVisible();
   await expect(page.getByRole("link", { name: "See your listings" })).toHaveAttribute("href", "/account/for-sale");
   await screenshot(page, 40, "tab-empty");
+
+  // DECISIONS 2026-12-12: "See your listings" leads to a panel that opens the form (no dead end).
+  await page.getByRole("link", { name: "See your listings" }).click();
+  await page.getByRole("list", { name: "On sale" }).getByRole("listitem").first().getByRole("button").click();
+  const panel = page.getByRole("region", { name: "Listing details" });
+  await expect(panel.getByRole("link", { name: "Create a listening event" })).toHaveAttribute("href", `/listings/${listingId}/events/new`);
+  await screenshot(page, 40, "for-sale-panel");
 });
 
 test("connected: missing, too long and past are refused by the field, and what was typed stays", async ({ page }) => {
