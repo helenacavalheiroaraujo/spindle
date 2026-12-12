@@ -107,11 +107,17 @@ test("not connected to OnPlan: the button shows; the form's page sells events an
   await expect(page.getByRole("link", { name: "Back to your listing" })).toHaveCount(0);
   await expect(page.getByTestId("header-search-strip")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Let buyers hear it before they buy" })).toBeVisible();
-  await expect(page.getByText("connect your OnPlan account first")).toBeVisible();
+  await expect(page.getByText("Connect your OnPlan account to publish it.")).toBeVisible();
+  // DECISIONS 2026-12-12: a preview of the event, labelled illustrative, built from the listing.
+  const preview = page.getByRole("figure", { name: "Event preview" });
+  await expect(preview.getByText("Preview · illustrative")).toBeVisible();
+  await expect(preview.getByText(/^Listening event: /)).toBeVisible();
+  await expect(preview.getByRole("list", { name: "Filled in the next step" }).getByRole("listitem")).toHaveText(["Date", "Place", "Spots"]);
   const onplan = page.getByRole("form", { name: "OnPlan" });
   await expect(onplan.getByLabel("OnPlan code")).toBeVisible();
   await expect(onplan.getByRole("button", { name: "Connect" })).toBeVisible();
   await expect(form(page)).toHaveCount(0);
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0)); // the album cover has loaded
   await screenshot(page, 40, "not-connected");
 });
 

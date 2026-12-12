@@ -9,12 +9,12 @@ import { ErrorScreen } from "@/components/ErrorScreen";
 import { LoadingMask } from "@/components/LoadingMask";
 import { KIND_OPTIONS, type EventField } from "@/lib/rules/newEvent";
 import { createEventAction, type CreateEventState } from "./actions";
-import { NotConnected } from "./NotConnected";
+import { NotConnected, type EventPreview } from "./NotConnected";
 
 const initial: CreateEventState = { status: "ready", errors: {} };
 const FIELD = "mt-1 min-h-12 w-full rounded-2xl border bg-white/70 px-4";
 
-export function EventForm({ listingId }: { listingId: string }) {
+export function EventForm({ listingId, preview }: { listingId: string; preview: EventPreview }) {
   const router = useRouter();
   // A lost connection rejects the call: it becomes "failed" here, so the form (and what was typed) stays.
   const [state, action, pending] = useActionState(
@@ -36,7 +36,7 @@ export function EventForm({ listingId }: { listingId: string }) {
     if (state.status === "back_to_listing") router.replace(`/listings/${listingId}`);
   }, [state, router, listingId]);
 
-  if (state.status === "not_connected") return <NotConnected />;
+  if (state.status === "not_connected") return <NotConnected {...preview} />;
   if (state.status === "failed" && dismissed !== state) {
     return (
       <div className="mt-5">

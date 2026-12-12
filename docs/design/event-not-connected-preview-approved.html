@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a listening event, not connected: approved design (option B, preview)</title>
+<!-- Approved by the owner on 12 Dec 2026 (option B of three, drawn in the chat). Story 40, not-connected state.
+     Why: the page talked about the event but never showed it; the demo starts disconnected and connects live.
+     Keeps: title, "Album · Version" line, the wide sand card, the OnPlan connect card (unchanged, from Account details).
+     Changes: the three reasons are replaced by a preview of the event card as it will look on OnPlan, built from the
+     listing (album cover, album title, version, the seller's name). Date, place and spots are placeholders: they are
+     filled in the next step. The preview is always labelled "Preview · illustrative".
+     Desktop: preview left, connect card right. Phone: heading, preview, then the connect card, one column.
+     Options A (stepper) and C (locked form) were not chosen. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#e9e3d8;color:#1d2433;padding:32px;display:grid;gap:16px;justify-items:start}
+.cap{font-size:14px;font-weight:600;color:#4a5163}
+.page{background:#f4efe6;border:1px solid #e2dacb;border-radius:16px;overflow:hidden}
+.phone{width:375px;padding:16px}
+.desk{width:1280px;padding:32px 260px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:34px;line-height:1.1}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:40px;line-height:1.05}
+.phone h2{font-size:30px}
+.mu{color:#5b6070;font-size:14px}
+.sand{background:#ebe2cf;border:1px solid #e2dacb;border-radius:16px;padding:40px;margin-top:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
+.phone .sand{padding:20px;grid-template-columns:1fr;gap:20px}
+.lead{margin:12px 0 20px;color:#4a5163;line-height:1.6}
+.prev{background:#fbf8f2;border:1.5px dashed #b9ad97;border-radius:14px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:14px}
+.tag{grid-column:1/-1;font-size:12px;font-weight:600;color:#5b6070}
+.cover{width:96px;height:96px;border-radius:8px;background:#2b2b2b}
+.prev b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px}
+.ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ph span{border:1px dashed #b9ad97;border-radius:999px;padding:3px 10px;font-size:12px;color:#5b6070}
+.card{background:#fbf8f2;border:1px solid #e2dacb;border-radius:14px;padding:20px}
+.card b{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row input{flex:1;min-width:0;border:1px solid #e2dacb;border-radius:999px;padding:12px 16px;font:14px monospace;background:#fff}
+.row button{border:0;border-radius:999px;background:#1d2433;color:#f4efe6;font-weight:600;padding:12px 20px}
+</style></head>
+<body>
+<p class="cap">Desktop · 1280 px</p>
+<div class="page desk">
+  <h1>Create a listening event</h1><p class="mu">The Wall · First pressing</p>
+  <div class="sand">
+    <div>
+      <h2>Let buyers hear it before they buy</h2>
+      <p class="lead">This is how your event will look on OnPlan. Connect your OnPlan account to publish it.</p>
+      <div class="prev">
+        <p class="tag">Preview · illustrative</p>
+        <div class="cover"></div>
+        <div><b>Listening event: The Wall</b><p class="mu">First pressing · hosted by Helena</p>
+          <div class="ph"><span>Date</span><span>Place</span><span>Spots</span></div></div>
+      </div>
+    </div>
+    <div class="card"><b>OnPlan</b><p class="mu">Paste the code from OnPlan (Profile → Connected apps).</p>
+      <div class="row"><input placeholder="7KQ2M9XP"><button>Connect</button></div></div>
+  </div>
+</div>
+<p class="cap">Phone · 375 px</p>
+<div class="page phone">
+  <h1>Create a listening event</h1><p class="mu">The Wall · First pressing</p>
+  <div class="sand">
+    <div>
+      <h2>Let buyers hear it before they buy</h2>
+      <p class="lead">This is how your event will look on OnPlan. Connect your OnPlan account to publish it.</p>
+      <div class="prev">
+        <p class="tag">Preview · illustrative</p>
+        <div class="cover"></div>
+        <div><b>Listening event: The Wall</b><p class="mu">First pressing · hosted by Helena</p>
+          <div class="ph"><span>Date</span><span>Place</span><span>Spots</span></div></div>
+      </div>
+    </div>
+    <div class="card"><b>OnPlan</b><p class="mu">Paste the code from OnPlan (Profile → Connected apps).</p>
+      <div class="row"><input placeholder="7KQ2M9XP"><button>Connect</button></div></div>
+  </div>
+</div>
+</body></html>

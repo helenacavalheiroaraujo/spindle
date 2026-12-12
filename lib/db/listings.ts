@@ -124,6 +124,7 @@ export type ListingCheckData = ListingDetails & {
   albumId: string;
   albumTitle: string;
   artist: string;
+  albumCoverUrl: string;
   photos: { cover: string | null; record: string | null; matrix: string | null };
 };
 
@@ -135,7 +136,7 @@ export async function getListingCheck(listingId: string): Promise<ListingCheckDa
       `id, price, seller_id, seller_city, seller_shop_name, cover_photo_url, record_photo_url, ${LISTING_FACTS_COLUMNS},
        profiles (shop_name, city),
        condition_grades (code, name, explanation),
-       claimed:versions!listings_claimed_version_id_fkey (name, albums (id, title, artist)),
+       claimed:versions!listings_claimed_version_id_fkey (name, albums (id, title, artist, cover_url)),
        actual:versions!listings_actual_version_id_fkey (name, typical_price_min, typical_price_max)`,
     )
     .eq("id", listingId)
@@ -149,7 +150,10 @@ export async function getListingCheck(listingId: string): Promise<ListingCheckDa
     { sellerCity: l.seller_city, sellerShopName: l.seller_shop_name },
     { city: profile.city, shopName: profile.shop_name },
   );
-  const claimed = l.claimed as unknown as { name: string; albums: { id: string; title: string; artist: string } };
+  const claimed = l.claimed as unknown as {
+    name: string;
+    albums: { id: string; title: string; artist: string; cover_url: string };
+  };
   const ratings = await sellerRatings([l.seller_id]);
   return {
     ...toListingFacts(l as unknown as ListingRow),
@@ -166,6 +170,7 @@ export async function getListingCheck(listingId: string): Promise<ListingCheckDa
     albumId: claimed.albums.id,
     albumTitle: claimed.albums.title,
     artist: claimed.albums.artist,
+    albumCoverUrl: claimed.albums.cover_url,
     photos: { cover: l.cover_photo_url, record: l.record_photo_url, matrix: l.matrix_photo_url },
     cover: l.cover_photo_url,
   };
