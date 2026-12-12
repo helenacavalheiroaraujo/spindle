@@ -173,6 +173,21 @@ test("the listing sheet has no fake drag bar and closes with Close, Escape and (
     await open();
     await page.mouse.click(180, 60); // on the dimmed page above the sheet
     await expect(sheet(page)).toHaveCount(0);
+  } else {
+    // DECISIONS 2026-12-12: one column; the panel opens right under the tapped listing, the next listing below it,
+    // and tapping the listing again closes it.
+    const second = onSale(page).nth(1);
+    await second.getByRole("button").first().click();
+    await expect(second.getByRole("region", { name: "Listing details" })).toBeVisible();
+    const panel = (await sheet(page).boundingBox())!;
+    const tapped = (await second.getByRole("button").first().boundingBox())!;
+    const next = (await onSale(page).nth(2).boundingBox())!;
+    expect(panel.y).toBeGreaterThan(tapped.y + tapped.height - 1);
+    expect(next.y).toBeGreaterThan(panel.y + panel.height - 1);
+    expect(Math.abs(panel.width - tapped.width)).toBeLessThan(2); // full width
+    await screenshot(page, 8, "my-listings-panel-under");
+    await second.getByRole("button").first().click();
+    await expect(sheet(page)).toHaveCount(0);
   }
 });
 

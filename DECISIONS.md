@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — For sale on desktop: one column, the panel opens under the listing
+- **Decision:** on desktop, Your account › For sale is one column. Tapping a listing on sale opens its panel (condition, photos, price, "Save changes", "Create a listening event", "Remove listing") right under that listing, full width, with its content in two columns; the listings after it move down. "Close" or tapping the listing again closes it. Only one panel is open at a time. "Sell a record" stays at the end of the list. The phone keeps the sheet from the bottom.
+- **Why:** owner's choice (option C, panel under the tapped listing), 12 Dec 2026, after seeing the live page: the short listing column beside the tall panel left two columns of very different heights. Under the tapped listing, rather than at the end of the list, so a seller with many listings sees what opened.
+- **Consequence:** replaces the "On desktop the sheet becomes a panel beside the list" part of finding #74; `docs/design/my-listings-desktop.html` no longer shows the desktop layout. Story 8's file is not changed (it has tests). The list breaks in two while a panel is open.
+
 ## 2026-12-12 — Create a listening event from the For sale panel
 - **Decision:** the listing panel in Your account › For sale also has "Create a listening event" (outlined, between "Save changes" and "Remove listing"). It opens the same form as the button on the listing page (`/listings/{id}/events/new`). Only listings on sale open the panel, so the rule of story 40 is unchanged.
 - **Why:** owner's choice (option A), 12 Dec 2026, after a manual test: the Events tab sends the seller to For sale ("Open one of your listings…"), but the panel there had no way to create an event, a dead end. Option B (a link to the listing page) kept an extra step; option C (a listing picker in the Events tab) needed a new design.

@@ -47,6 +47,20 @@ export function MyListings({ onSale, sold, messages }: { onSale: MyListing[]; so
     });
   }
 
+  // DECISIONS 2026-12-12: on desktop the panel opens right under the tapped listing (one column); on phone it is
+  // the sheet from the bottom. If the open listing left this tab (just sold), the panel shows under the list.
+  function sheet(l: MyListing) {
+    return (
+      <Sheet
+        key={l.id}
+        listing={l}
+        onClose={() => setOpenId(null)}
+        onChanged={() => router.refresh()}
+        onRemoved={() => (setOpenId(null), setRemoved(l.id), router.refresh())}
+      />
+    );
+  }
+
   if (undoFailed) {
     return (
       <div className="mt-6">
@@ -56,7 +70,7 @@ export function MyListings({ onSale, sold, messages }: { onSale: MyListing[]; so
   }
 
   return (
-    <div className="relative mt-4 lg:grid lg:grid-cols-[1fr_400px] lg:items-start lg:gap-10">
+    <div className="relative mt-4">
       {pending && <LoadingMask label="Saving…" />}
       <div>
         <div role="tablist" aria-label="My listings" className="flex gap-2">
@@ -87,12 +101,14 @@ export function MyListings({ onSale, sold, messages }: { onSale: MyListing[]; so
               <li key={l.id}>
                 <button
                   type="button"
-                  onClick={() => setOpenId(l.id)}
+                  onClick={() => setOpenId(openId === l.id ? null : l.id)}
+                  aria-expanded={openId === l.id}
                   aria-label={`${l.albumTitle}, ${l.versionName}, ${formatPrice(l.price)}`}
                   className={`w-full rounded-2xl border bg-white/60 p-4 text-left ${openId === l.id ? "border-navy ring-1 ring-navy" : "border-line"}`}
                 >
                   <Row listing={l} chevron />
                 </button>
+                {open?.id === l.id && sheet(open)}
               </li>
             ) : (
               <li key={l.id} className="rounded-2xl border border-line bg-white/40 p-4">
@@ -124,15 +140,7 @@ export function MyListings({ onSale, sold, messages }: { onSale: MyListing[]; so
         )}
       </div>
 
-      {open && (
-        <Sheet
-          key={open.id}
-          listing={open}
-          onClose={() => setOpenId(null)}
-          onChanged={() => router.refresh()}
-          onRemoved={() => (setOpenId(null), setRemoved(open.id), router.refresh())}
-        />
-      )}
+      {open && !rows.some((l) => l.id === open.id) && sheet(open)}
 
       {removed && (
         <div
@@ -177,7 +185,7 @@ function Row({ listing: l, chevron = false }: { listing: MyListing; chevron?: bo
   );
 }
 
-// Detail sheet (phone: from the bottom; desktop: panel beside the list). Edit the condition, price (finding #80)
+// Detail sheet (phone: from the bottom; desktop: panel under the tapped listing, content in two columns). Edit the condition, price (finding #80)
 // and photos (bug 10), or remove. The version cannot be changed. The rules come from lib/rules/sellForm.
 function Sheet({
   listing: l,
@@ -257,7 +265,7 @@ function Sheet({
       <div aria-hidden onClick={onClose} className="fixed inset-0 z-30 bg-navy/40 lg:hidden" />
       <section
         aria-label="Listing details"
-        className="fixed inset-x-0 bottom-0 z-30 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-line bg-cream p-5 shadow-2xl lg:sticky lg:top-6 lg:z-0 lg:max-h-none lg:rounded-3xl lg:bg-white/60 lg:shadow-none"
+        className="fixed inset-x-0 bottom-0 z-30 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-line bg-cream p-5 shadow-2xl lg:static lg:mt-3 lg:z-0 lg:max-h-none lg:rounded-3xl lg:bg-white/60 lg:shadow-none"
       >
         {pending && <LoadingMask label="Saving…" />}
         <div className="flex items-start gap-3">
@@ -285,100 +293,103 @@ function Sheet({
             {JUST_SOLD_MESSAGE}
           </p>
         ) : (
-          <>
-            <ConditionPicker name="edit-condition" value={condition} onChange={(c) => (setCondition(c), setResult(null))} columns="grid-cols-2" />
+          <div className="lg:grid lg:grid-cols-2 lg:gap-10">
+            <div>
+              <ConditionPicker name="edit-condition" value={condition} onChange={(c) => (setCondition(c), setResult(null))} columns="grid-cols-2" />
 
-            <fieldset className="mt-6">
-              <legend className="text-sm font-semibold">Photos</legend>
-              <div className="mt-2 grid grid-cols-3 gap-3">
-                {PHOTO_SLOTS.map((s) => (
-                  <PhotoSlot
-                    key={s.kind}
-                    {...s}
-                    file={photos[s.kind]}
-                    currentUrl={saved[s.kind]}
-                    error={photoErrors[s.kind]}
-                    onPick={(f) => pick(s.kind, f)}
-                  />
-                ))}
-              </div>
-              {PHOTO_SLOTS.map(
-                (s) =>
-                  photoErrors[s.kind] && (
-                    <p key={s.kind} role="alert" className="mt-2 text-sm font-medium text-red-800">
-                      {s.label}: {photoErrors[s.kind]}
-                    </p>
-                  ),
-              )}
-            </fieldset>
-
-            <label htmlFor="edit-price" className="mt-6 block text-sm font-semibold">
-              Price
-            </label>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="flex min-h-12 w-32 items-center rounded-2xl border border-line bg-white/70 px-4 focus-within:border-navy">
-                <span aria-hidden>€</span>
-                <input
-                  id="edit-price"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  value={typed}
-                  onChange={(e) => (setTyped(e.target.value), setResult(null))}
-                  className="w-full bg-transparent pl-1 outline-none"
-                />
-              </span>
-              {hasRange && (
-                <span className="text-sm text-navy/70">
-                  Typical for this pressing: {formatPrice(l.typicalRange.min!)}–{formatPrice(l.typicalRange.max!)}
-                </span>
-              )}
-              {label && (
-                <span className="whitespace-nowrap rounded-full border border-line bg-white/70 px-2.5 py-0.5 text-xs font-semibold">
-                  {label}
-                </span>
-              )}
+              <fieldset className="mt-6">
+                <legend className="text-sm font-semibold">Photos</legend>
+                <div className="mt-2 grid grid-cols-3 gap-3 lg:max-w-sm">
+                  {PHOTO_SLOTS.map((s) => (
+                    <PhotoSlot
+                      key={s.kind}
+                      {...s}
+                      file={photos[s.kind]}
+                      currentUrl={saved[s.kind]}
+                      error={photoErrors[s.kind]}
+                      onPick={(f) => pick(s.kind, f)}
+                    />
+                  ))}
+                </div>
+                {PHOTO_SLOTS.map(
+                  (s) =>
+                    photoErrors[s.kind] && (
+                      <p key={s.kind} role="alert" className="mt-2 text-sm font-medium text-red-800">
+                        {s.label}: {photoErrors[s.kind]}
+                      </p>
+                    ),
+                )}
+              </fieldset>
             </div>
-            {!checked.ok && checked.message && (
-              <p role="alert" className="mt-2 text-sm font-medium text-red-800">
-                {checked.message}
+            <div>
+              <label htmlFor="edit-price" className="mt-6 block text-sm font-semibold">
+                Price
+              </label>
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="flex min-h-12 w-32 items-center rounded-2xl border border-line bg-white/70 px-4 focus-within:border-navy">
+                  <span aria-hidden>€</span>
+                  <input
+                    id="edit-price"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    value={typed}
+                    onChange={(e) => (setTyped(e.target.value), setResult(null))}
+                    className="w-full bg-transparent pl-1 outline-none"
+                  />
+                </span>
+                {hasRange && (
+                  <span className="text-sm text-navy/70">
+                    Typical for this pressing: {formatPrice(l.typicalRange.min!)}–{formatPrice(l.typicalRange.max!)}
+                  </span>
+                )}
+                {label && (
+                  <span className="whitespace-nowrap rounded-full border border-line bg-white/70 px-2.5 py-0.5 text-xs font-semibold">
+                    {label}
+                  </span>
+                )}
+              </div>
+              {!checked.ok && checked.message && (
+                <p role="alert" className="mt-2 text-sm font-medium text-red-800">
+                  {checked.message}
+                </p>
+              )}
+              <p className="mt-2 text-sm">
+                {checked.ok ? `No commission: you receive ${formatPrice(checked.price)}` : "No commission: you receive the full price"}
               </p>
-            )}
-            <p className="mt-2 text-sm">
-              {checked.ok ? `No commission: you receive ${formatPrice(checked.price)}` : "No commission: you receive the full price"}
-            </p>
-            {result === "ok" && (
-              <p role="status" className="mt-2 text-sm font-semibold">
-                Changes saved
-              </p>
-            )}
-            {result === "invalid" && (
-              <p role="alert" className="mt-2 text-sm font-medium text-red-800">
-                Check the condition, price and photos, then save again.
-              </p>
-            )}
-            <button
-              type="button"
-              onClick={save}
-              disabled={!valid || !changed || pending}
-              className="mt-4 min-h-12 w-full rounded-full bg-navy px-6 font-semibold text-cream disabled:cursor-not-allowed disabled:bg-navy/40"
-            >
-              Save changes
-            </button>
-            {/* DECISIONS 2026-12-12: the For sale panel also opens the event form (story 40), so the Events tab is not a dead end. */}
-            <Link
-              href={`/listings/${l.id}/events/new`}
-              className="mt-3 flex min-h-12 w-full items-center justify-center rounded-full border border-navy px-6 font-semibold"
-            >
-              Create a listening event
-            </Link>
-            <button
-              type="button"
-              onClick={() => setConfirming(true)}
-              className="mt-3 min-h-12 w-full rounded-full border border-[#9a3b2a] px-6 font-semibold text-[#9a3b2a]"
-            >
-              Remove listing
-            </button>
-          </>
+              {result === "ok" && (
+                <p role="status" className="mt-2 text-sm font-semibold">
+                  Changes saved
+                </p>
+              )}
+              {result === "invalid" && (
+                <p role="alert" className="mt-2 text-sm font-medium text-red-800">
+                  Check the condition, price and photos, then save again.
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={save}
+                disabled={!valid || !changed || pending}
+                className="mt-4 min-h-12 w-full rounded-full bg-navy px-6 font-semibold text-cream disabled:cursor-not-allowed disabled:bg-navy/40"
+              >
+                Save changes
+              </button>
+              {/* DECISIONS 2026-12-12: the For sale panel also opens the event form (story 40), so the Events tab is not a dead end. */}
+              <Link
+                href={`/listings/${l.id}/events/new`}
+                className="mt-3 flex min-h-12 w-full items-center justify-center rounded-full border border-navy px-6 font-semibold"
+              >
+                Create a listening event
+              </Link>
+              <button
+                type="button"
+                onClick={() => setConfirming(true)}
+                className="mt-3 min-h-12 w-full rounded-full border border-[#9a3b2a] px-6 font-semibold text-[#9a3b2a]"
+              >
+                Remove listing
+              </button>
+            </div>
+          </div>
         )}
       </section>
 
