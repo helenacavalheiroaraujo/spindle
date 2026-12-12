@@ -43,15 +43,15 @@ const openMenu = async (page: Page) => {
   }).toPass();
 };
 
-test("desktop: the menu is in the top row above the search; cells Artists, Log in, Sell for free (no All genres, story 46); no link twice; Artists is 'Soon'", async ({ page }, info) => {
+test("desktop: the menu is in the top row above the search; cells Artists, Log in, Sell for free (no All genres, story 46); no link twice; Artists opens the panel (story 51)", async ({ page }, info) => {
   desktopOnly(info);
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
   await expect(row(page).getByRole("link")).toHaveText(["Events", "Log in", "Sell for free", ""]); // Home is the logo; Events after Artists (story 45); the last link is the cart icon (story 20), which has no text
   await expect(row(page).getByText("Artists")).toBeVisible();
   await expect(row(page).getByText("All genres and formats")).toHaveCount(0); // story 46
-  await expect(row(page).getByText("Soon", { exact: true })).toHaveCount(1);
-  await expect(row(page).getByRole("link", { name: /Artists/ })).toHaveCount(0); // not tappable
+  await expect(row(page).getByText("Soon", { exact: true })).toHaveCount(0); // story 51: Artists works
+  await expect(row(page).getByRole("button", { name: "Artists" })).toBeVisible(); // a button that opens the panel, not a link
   await expect(page.getByRole("link", { name: "Sell for free", exact: true })).toHaveCount(1); // not repeated anywhere
   await expect(page.getByRole("link", { name: "Log in", exact: true })).toHaveCount(1);
   const search = await page.getByRole("searchbox", { name: "Album or artist" }).boundingBox();
@@ -102,7 +102,7 @@ test("desktop: no cell has a chevron or a box; a cell still lights up on hover; 
   await screenshot(page, 19, "menu-box");
 });
 
-test("phone: ☰ opens the drawer; items, current page and 'Coming soon'; a link closes it", async ({ page }, info) => {
+test("phone: ☰ opens the drawer; items, current page, Artists without 'Coming soon' (story 51); a link closes it", async ({ page }, info) => {
   phoneOnly(info);
   await page.goto("/");
   await expect(row(page)).toBeHidden();
@@ -110,9 +110,9 @@ test("phone: ☰ opens the drawer; items, current page and 'Coming soon'; a link
   await openMenu(page);
   await expect(drawer(page).getByRole("link")).toHaveText(["Home", "Sell for free", "Log in", "Cart", "Events"]); // story 20: the Cart cell; story 45: Events after Artists
   await expect(drawer(page).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
-  await expect(drawer(page).getByText("Coming soon")).toHaveCount(1);
+  await expect(drawer(page).getByText("Coming soon")).toHaveCount(0); // story 51
+  await expect(drawer(page).getByRole("button", { name: "Artists" })).toBeVisible();
   await expect(drawer(page).getByText("All genres and formats")).toHaveCount(0); // story 46
-  await expect(drawer(page).getByRole("link", { name: /Artists/ })).toHaveCount(0);
   const tap = await drawer(page).getByRole("link", { name: "Sell for free" }).boundingBox();
   expect(tap!.height).toBeGreaterThanOrEqual(44); // large enough to tap
   await screenshot(page, 15, "menu-open");

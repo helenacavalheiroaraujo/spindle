@@ -9,7 +9,7 @@
 - Desktop: a click on "Artists" opens the Artists panel, a full-width strip under the header, over the page. It closes with Esc, a click outside, another click on "Artists", or when an artist is chosen. While open, "Artists" shows as selected.
 - Phone: "Artists" in the ☰ drawer closes the drawer and opens the same panel under the header. It closes with Esc, a tap outside, or when an artist is chosen.
 - The panel: the heading "Artists", "[n] artists · Illustrative data", genre pills, then one item per artist: round photo, name, "[Genre] · [n] records". Desktop: one row and a round "›" button that shows the next artists. Phone: the pills and the artists scroll sideways.
-- Pills: "All" plus each genre that has at least one artist, in the order of the genre crates on the home page (story 24). "All" is chosen when the panel opens. A pill shows only the artists of that genre.
+- Pills: "All" plus each genre that has at least one artist, in this order: Rock, Classical, Electronic, Jazz, Fado, Hip-hop (as in the approved design; owner's choice, 12 Dec 2026). "All" is chosen when the panel opens. A pill shows only the artists of that genre.
 - Artists in alphabetical order, ignoring case and accents.
 - Choosing an artist opens their page (story 52).
 - No Follow button: Spindle has no following (DECISIONS 2026-12-12).
