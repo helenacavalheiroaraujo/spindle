@@ -174,7 +174,7 @@ test("signed in: 'Your account' replaces 'Log in', on the same pages, and opens 
   if (info.project.name === "phone") await openMenu(page);
   const phone = info.project.name === "phone";
   // Desktop: the account is the pill that opens the account menu (story 32), then Sell for free and the cart icon (no text).
-  await expect(items.getByRole("link")).toHaveText(phone ? ["Home", "Sell for free", "Your account", "Cart", "Events"] : ["Events", "Sell for free", ""]);
+  await expect(items.getByRole("link")).toHaveText(phone ? ["Home", "Sell for free", "Your account", "Cart", "Artists", "Events"] : ["Artists", "Events", "Sell for free", ""]); // story 54: Artists is a link
   await expect(items.getByRole("link", { name: "Log in" })).toHaveCount(0);
   if (phone) await items.getByRole("link", { name: /Your account/ }).click();
   else {
