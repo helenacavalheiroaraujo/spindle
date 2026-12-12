@@ -126,13 +126,13 @@ export default async function RecommendationPage({
             </ul>
           )}
 
-          {/* Desktop (story 25, option A4): the three reasons are cards side by side, in sand, line and cream.
+          {/* Desktop (story 25, option A4): the three reasons are cards side by side, all in sand (owner's choice, 12 Dec 2026).
               Beside the events the column is too narrow for three, so they stack (container query). */}
           <ul aria-label="Why this one" className="mt-5 space-y-3 lg:grid lg:gap-4 lg:space-y-0 @xl:grid-cols-3">
-            {reasons.map((sentence, i) => (
+            {reasons.map((sentence) => (
               <li
                 key={sentence}
-                className={`flex gap-3 lg:flex-col lg:gap-0 lg:rounded-[20px] lg:border lg:border-line lg:p-5 ${["lg:bg-sand", "lg:bg-line", "lg:bg-cream"][i % 3]}`}
+                className="flex gap-3 lg:flex-col lg:gap-0 lg:rounded-[20px] lg:border lg:border-line lg:bg-sand lg:p-5"
               >
                 {/* Phone: an open circle as before. Desktop (design option A): a tick, so the reasons do not look like tasks. */}
                 <span
@@ -173,7 +173,7 @@ export default async function RecommendationPage({
           </div>
 
           {/* Story 53 · desktop: beside the recommendation. Phone: after the buttons, before "Based on · Change" (CSS order). */}
-          <ListingEvents versionId={version.id} hideWhenEmpty className="order-1 mt-8 lg:order-none lg:mt-0" />
+          <ListingEvents versionId={version.id} hideWhenEmpty compact className="order-1 mt-8 lg:order-none lg:mt-0" />
           </div>
 
           {/* Desktop: the listings, the fair price and Compare pressings continue the same column (story 3 · Scope, finding #21). */}

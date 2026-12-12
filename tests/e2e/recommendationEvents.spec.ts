@@ -40,6 +40,12 @@ test("the same events, in the same order, as on the version page of the recommen
     expect(Math.abs(box.x + box.width - (listings.x + listings.width))).toBeLessThan(2); // right edges level
     expect(box.y + box.height).toBeLessThanOrEqual(listings.y); // the listings start below
   }
+  // Compact form on desktop (owner's choice, 12 Dec 2026): the "Joining opens…" line once under the list; phone: once per card.
+  await expect(area(page).getByText("Joining opens once Spindle and OnPlan are connected.").filter({ visible: true })).toHaveCount(
+    isMobile ? 2 : 1,
+  );
+  await expect(cards(page).getByRole("button", { name: "See more and join on OnPlan" })).toHaveCount(2);
+  for (const b of await cards(page).getByRole("button", { name: "See more and join on OnPlan" }).all()) await expect(b).toBeDisabled();
   await area(page).scrollIntoViewIfNeeded();
   await screenshot(page, 53, "recommendation-events");
 });

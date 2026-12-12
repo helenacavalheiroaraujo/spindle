@@ -3,6 +3,16 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-12 — Recommendation: compact events and one colour for the reasons on desktop
+- **Decision:** on desktop, the recommendation page shows its events as short rows in one bordered list: type, title, date and time, place, "[n] going" and "See more and join on OnPlan" as a small off link; the line "Joining opens once Spindle and OnPlan are connected." shows once under the list. The reason cards are all sand. Phone and the other pages keep the approved event card.
+- **Why:** owner's choice, 12 Dec 2026 (layout option C): the full cards were taller than the recommendation and left a gap under it; three card colours read as a patchwork. Story 53's "same card" stays true for content; only the form is compact. Replaces the sand/line/cream reasons of story 25 (option A4) on this page.
+- **Links:** stories 25, 41, 48, 53.
+
+## 2026-12-12 — Create a listening event, not connected: a preview of the event
+- **Decision:** in the sand card, the three reasons are replaced by a preview of the event card as it will look on OnPlan (album cover, title, version, seller's name; Date, Place and Spots as placeholders), labelled "Preview · illustrative". The OnPlan connect card is unchanged.
+- **Why:** owner's choice (option B of three), 12 Dec 2026: the page talked about the event but never showed it. The demo starts disconnected and connects live, so the preview is seen.
+- **Consequence:** story 40's file is not changed (it has tests). Design: `docs/design/event-not-connected-preview-approved.html`.
+
 ## 2026-12-12 — Artists page: no search bar
 - **Decision:** the desktop header has no search bar on `/artists` (story 54). An artist's page (`/artists/[slug]`) keeps it.
 - **Why:** owner's choice, 12 Dec 2026, after seeing the built page: it is a page to browse artists, and the search competed with the genre pills, as on the Events page. An artist's page is a list of albums, like a genre page, so it keeps the search.
