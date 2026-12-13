@@ -22,6 +22,8 @@ export default async function AccountLayout({ children }: { children: React.Reac
   return (
     <main className="px-4 pb-24 page-main">
       <Header />
+      {/* Desktop: the whole account in one centred column (owner's choice, 13 Dec 2026). */}
+      <div className="lg:mx-auto lg:max-w-[820px]">
       <div className="mt-4 flex items-center gap-3 lg:mt-7 lg:gap-[18px]">
         <span
           aria-hidden
@@ -46,6 +48,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
       </div>
       <AccountTabs counts={counts} />
       {children}
+      </div>
     </main>
   );
 }

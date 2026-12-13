@@ -11,7 +11,7 @@ import { cancelEventAction, type CancelEventState } from "../actions";
 
 export function MyEvents({ rows }: { rows: MyEventRow[] }) {
   return (
-    <ul aria-label="Your events" className="mt-2 grid gap-2.5 lg:max-w-2xl">
+    <ul aria-label="Your events" className="mt-2 grid gap-2.5">
       {rows.map((r) => (
         <EventRow key={r.id} row={r} />
       ))}

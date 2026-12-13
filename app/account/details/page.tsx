@@ -17,7 +17,7 @@ export default async function DetailsTab() {
   const [saved, ranking, onplan] = await Promise.all([getSavedAddresses(user.id), getSavedRanking(user.id), getOnplanLink(user.id)]);
 
   return (
-    <div className="lg:max-w-2xl">
+    <div>
       {ranking && ranking.length > 0 && <PrioritiesSection saved={ranking} />}
       <PasswordForm />
       <AddressesForm saved={saved} />

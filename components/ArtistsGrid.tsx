@@ -33,7 +33,7 @@ export function ArtistsGrid({ artists, albums }: { artists: Artist[]; albums: Al
           </button>
         ))}
       </div>
-      <ul aria-label="Artist list" className="mt-6 grid grid-cols-3 gap-x-2 gap-y-5 lg:mt-8 lg:grid-cols-[repeat(auto-fill,minmax(132px,1fr))] lg:gap-x-4 lg:gap-y-7">
+      <ul aria-label="Artist list" className="mt-6 grid grid-cols-3 gap-x-2 gap-y-5 lg:mt-8 lg:grid-cols-[repeat(auto-fill,minmax(184px,1fr))] lg:gap-x-4 lg:gap-y-7">
         {page.artists.map((a) => (
           <li key={a.slug}>
             <Link href={`/artists/${a.slug}`} className="block rounded-xl py-1 text-center hover:bg-sand/60">
@@ -44,10 +44,10 @@ export function ArtistsGrid({ artists, albums }: { artists: Artist[]; albums: Al
                   alt=""
                   width={92}
                   height={92}
-                  className="mx-auto mb-2.5 block h-[92px] w-[92px] rounded-full border-4 border-cream bg-[#c4a26c] object-cover object-[50%_25%] shadow-[0_0_0_1px_#e2dacb]"
+                  className="mx-auto mb-2.5 block h-[92px] w-[92px] lg:h-40 lg:w-40 rounded-full border-4 border-cream bg-[#c4a26c] object-cover object-[50%_25%] shadow-[0_0_0_1px_#e2dacb]"
                 />
               ) : (
-                <span aria-hidden className="mx-auto mb-2.5 block h-[92px] w-[92px] rounded-full border-4 border-cream bg-[#c4a26c] shadow-[0_0_0_1px_#e2dacb]" />
+                <span aria-hidden className="mx-auto mb-2.5 block h-[92px] w-[92px] lg:h-40 lg:w-40 rounded-full border-4 border-cream bg-[#c4a26c] shadow-[0_0_0_1px_#e2dacb]" />
               )}
               <span className="block text-[15px] font-semibold leading-tight">{a.name}</span>
               <span className="mt-0.5 block text-[13px] text-navy/70">{a.line}</span>
