@@ -3,7 +3,7 @@
 // Never in the format: the traffic light, the check results and the claimed version (Q6, Q12).
 import { isActiveFor } from "@/lib/rules/activeListings";
 import { listingsForVersion, type ListingForList } from "@/lib/rules/listingOrder";
-import { partnerListing, SPINDLE_SITE_URL, type PartnerListing, type PartnerListingSource } from "@/lib/rules/partnerListing";
+import { fullAddress, partnerListing, SPINDLE_SITE_URL, type PartnerListing, type PartnerListingSource } from "@/lib/rules/partnerListing";
 
 export type PartnerVersionSource = {
   id: string;
@@ -44,7 +44,7 @@ export function partnerVersion(
     url: `${siteUrl.replace(/\/+$/, "")}/versions/${version.id}`,
     artist: version.album.artist,
     album: version.album.title,
-    cover_url: version.album.coverUrl,
+    cover_url: fullAddress(version.album.coverUrl, siteUrl),
     pressing: {
       name: version.name,
       label: version.label,

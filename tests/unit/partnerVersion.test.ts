@@ -81,6 +81,16 @@ describe("partnerVersion · the whole format (use cases 1–2)", () => {
   });
 });
 
+describe("partnerVersion · cover (DECISIONS 2026-12-12, full addresses)", () => {
+  it("an album cover stored as a path gets Spindle's address, on the version and on a copy without a photo", () => {
+    const album = { ...version.album, coverUrl: "/photos/cover.svg" };
+    const result = found(partnerVersion({ ...version, album }, [copy("a", 40, { album })]));
+    const full = "https://spindle-three.vercel.app/photos/cover.svg";
+    expect(result.cover_url).toBe(full);
+    expect(result.copies[0].cover_url).toBe(full);
+  });
+});
+
 describe("partnerVersion · unknown version (use case 3)", () => {
   it("no version → not_found", () => {
     expect(partnerVersion(null, [copy("a", 40)])).toBe("not_found");

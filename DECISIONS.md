@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Every album has a real cover
+- **Decision:** the 22 albums with the placeholder image get their cover from coverartarchive.org; an album cover stored as a path is also sent to partners with Spindle's address in front.
+- **Why:** OnPlan received `/photos/cover.svg` for the pressing of the first real event; extends "Partner covers are always full addresses" (12 Dec).
+- **Links:** stories 47, 50, 56; migration 0020.
+
 ## 2026-12-13 — Story 56: events come from OnPlan
 - **Decision:** (1) a card shows the type only for events Spindle created; (2) the OnPlan link opens in a new tab; (3) answers are cached for 60 s and dropped on create or cancel; (4) at most 50 events; started events are hidden; (5) the recommendation page is included.
 - **Why:** OnPlan has no type field and limits each request to 50; the contract allows the cache.
