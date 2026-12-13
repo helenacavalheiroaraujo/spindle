@@ -83,10 +83,11 @@ export default async function VersionPage({
   return (
     <main className="px-4 pb-16 page-main">
       <Header />
-      <div className="mt-4 lg:grid lg:grid-cols-[1fr_400px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-4">
-        <div className="space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <section className="rounded-2xl border border-[#d9ccb2] bg-[#ece3d1] p-5">
-            <p className="text-sm text-navy/70">{album.title} · version</p>
+      {/* Desktop (owner's layout, 13 Dec 2026): the record and its events on top, then the track list and the
+          listings across the page. Phone: one column, in the order below. */}
+      <div className="mt-4 space-y-4 lg:grid lg:grid-cols-[1fr_400px] lg:items-start lg:gap-x-8 lg:gap-y-6 lg:space-y-0">
+          <section className="lg:col-start-1 lg:row-start-1 lg:self-stretch rounded-2xl border border-[#d9ccb2] bg-[#ece3d1] p-5">
+            <p className="text-sm text-navy/70">{album.title} · {album.artist} · version</p>
             <h1 className="font-heading text-4xl leading-none lg:text-6xl">
               <GlossaryText text={version.name} terms={glossary} />
             </h1>
@@ -134,6 +135,7 @@ export default async function VersionPage({
             )}
           </section>
 
+        <div className="space-y-4 empty:hidden lg:col-span-2 lg:row-start-2">
           {hasPriorities && (
             <section className="rounded-2xl border border-line bg-[#faf7f1] p-4">
               <h2 className="font-heading text-[22px] leading-tight">
@@ -185,15 +187,15 @@ export default async function VersionPage({
           )}
         </div>
 
-        {/* Story 48 · Option B: just before the listings. Phone: after the track list, before "See verified
-            listings". Desktop: the right column, above the listings. The same with and without priorities. */}
+        {/* Story 48 · Phone: after the track list, before "See verified listings". Desktop: beside the record,
+            at the top. The same with and without priorities. */}
         <ListingEvents
           versionId={version.id}
-          className="mt-4 lg:col-start-2 lg:row-start-1 lg:mt-0"
+          className="lg:col-start-2 lg:row-start-1"
         />
 
         {count > 0 && (
-          <div className="mt-4 lg:hidden">
+          <div className="lg:hidden">
             <Link
               href={`/versions/${version.id}/listings${listingsQuery}`}
               className="flex min-h-14 items-center justify-center rounded-full bg-navy px-6 text-lg font-semibold text-cream"
@@ -207,9 +209,10 @@ export default async function VersionPage({
           </div>
         )}
 
-        {/* Desktop: the listings sit beside the version (story 4 · Scope). */}
-        <div className="lg:col-start-2 lg:row-start-2">
+        {/* Desktop: the listings in a row of three, under the track list. */}
+        <div className="lg:col-span-2 lg:row-start-3">
           <ListingsBeside
+            inRow
             versionId={version.id}
             ranking={ranking}
             typicalRange={{ min: version.typicalMin, max: version.typicalMax }}

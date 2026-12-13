@@ -28,6 +28,7 @@ export function ListingList({
   Heading,
   viewerId,
   priceBar = false,
+  inRow = false,
 }: {
   versionId: string;
   record: { albumTitle: string; versionName: string }; // for the record summary in the log-in window (story 27)
@@ -38,6 +39,7 @@ export function ListingList({
   from: "list" | "recommendation";
   Heading: "h1" | "h2";
   viewerId: string | null;
+  inRow?: boolean; // desktop: the cards side by side, three per row (version page)
   priceBar?: boolean; // the fair price bar above the sentence: only next to the recommendation on desktop (design option A)
 }) {
   const rows = listingsForVersion(listings, versionId);
@@ -61,12 +63,12 @@ export function ListingList({
         </p>
       )}
 
-      <ul aria-label="Verified listings" className={`mt-3 space-y-3 ${from === "list" ? "lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-3 lg:space-y-0" : ""}`}>
+      <ul aria-label="Verified listings" className={`mt-3 space-y-3 ${inRow ? "lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0" : from === "list" ? "lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-3 lg:space-y-0" : ""}`}>
         {rows.map(({ listing: l, light, movedHere, movedToVersionId }) => {
           const label = `${formatPrice(l.price)}, ${l.condition.name}, ${sellerText(l.seller)}`;
           const summary = loginRecord({ ...record, conditionCode: l.condition.code, seller: l.seller, city: l.city, price: l.price, cover: l.cover });
           return (
-            <li key={l.id} aria-label={label} className={`flex flex-wrap items-start gap-x-4 gap-y-3 rounded-2xl border p-4 ${CARD_TINT[light]}`}>
+            <li key={l.id} aria-label={label} className={`flex flex-wrap items-start gap-x-4 gap-y-3 rounded-2xl border p-4 ${inRow ? "lg:content-between" : ""} ${CARD_TINT[light]}`}>
               <span aria-hidden className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy">
                 <span className="h-3 w-3 rounded-full bg-cream" />
               </span>
@@ -103,7 +105,7 @@ export function ListingList({
               </Link>
               </div>
               {light !== "red" && (
-                <div className="flex w-full justify-end lg:w-auto lg:has-[[role=group]]:w-full">
+                <div className={`flex w-full justify-end ${inRow ? "" : "lg:w-auto lg:has-[[role=group]]:w-full"}`}>
                   {isOwnListing(l.sellerId, viewerId) ? (
                     <YourListing />
                   ) : (

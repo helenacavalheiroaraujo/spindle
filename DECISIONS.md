@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Version page: record and events on top, listings in a row
+- **Decision:** on desktop, the record sits beside "Hear it before you buy"; the track list and the listings (three per row) span the page. The record card names the artist. Phone order is unchanged.
+- **Why:** owner's layout, 13 Dec 2026. Events beside the record were chosen over events above or below the listings.
+- **Consequence:** replaces "listings beside the version" (story 4) and the events' place on desktop (DECISIONS 2026-12-11); those story files are not changed.
+
 ## 2026-12-13 — Image domains OnPlan must allow
 - **Decision:** the contract lists every domain a cover can come from, including Supabase Storage (`xgjqjgmlbjaxrojviasj.supabase.co`) and the `*.archive.org` subdomains; to be confirmed by Sofia.
 - **Why:** the first real response showed a seller's uploaded photo on Supabase, a domain the contract did not list, so OnPlan would have blocked it.

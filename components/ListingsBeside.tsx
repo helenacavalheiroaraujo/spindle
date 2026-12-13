@@ -21,12 +21,14 @@ export function ListingsBeside({
   typicalRange,
   compareHref = null,
   priceBar = false,
+  inRow = false,
 }: {
   versionId: string;
   ranking: Priority[];
   typicalRange: TypicalRange;
   compareHref?: string | null; // "Compare pressings" under the listings (recommendation screen, design option A); null = none
   priceBar?: boolean; // the fair price bar (recommendation screen only)
+  inRow?: boolean; // the cards side by side, three per row (version page)
 }) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
@@ -61,6 +63,7 @@ export function ListingsBeside({
             Heading="h2"
             viewerId={state.viewerId}
             priceBar={priceBar}
+            inRow={inRow}
           />
           {compareHref && (
             <Link href={compareHref} className="mt-6 flex min-h-14 items-center justify-center rounded-full border border-navy px-6 text-lg font-semibold">
