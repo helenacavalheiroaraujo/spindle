@@ -76,88 +76,90 @@ export default async function ListingCheckPage({
         </p>
       )}
 
-      <div className="lg:grid lg:grid-cols-2 lg:gap-x-12">
-      <section aria-label="Result" className="mt-4 lg:col-start-2 flex items-center gap-3 rounded-2xl border border-line bg-sand p-4 text-navy">
-        <TrafficLight light={light} />
-        {light === "red" && row.movedToVersionId ? (
-          // Finding #10 (DECISIONS 2026-11-09): "moved to …" opens the listings of the version it moved to.
-          <p className="font-semibold">
-            It&apos;s a different pressing ·{" "}
-            <Link href={`/versions/${row.movedToVersionId}/listings${prioritiesQuery}`} className="underline underline-offset-4">
-              moved to {l.actualVersionName}
-            </Link>
-          </p>
-        ) : (
-          <p className="font-semibold">{summary}</p>
-        )}
-      </section>
+      {/* Layout (owner, 13 Dec 2026): the light and the price come first. Desktop: the record on the left;
+          the purchase card and the events on the right. Phone: card, photos, condition, checklist, events. */}
+      <div className="lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12">
+        <div className="mt-4 rounded-2xl border border-line bg-sand p-4 text-navy lg:col-start-2 lg:row-start-1">
+          <section aria-label="Result" className="flex items-center gap-3 border-b border-line pb-4">
+            <TrafficLight light={light} />
+            {light === "red" && row.movedToVersionId ? (
+              // Finding #10 (DECISIONS 2026-11-09): "moved to …" opens the listings of the version it moved to.
+              <p className="font-semibold">
+                It&apos;s a different pressing ·{" "}
+                <Link href={`/versions/${row.movedToVersionId}/listings${prioritiesQuery}`} className="underline underline-offset-4">
+                  moved to {l.actualVersionName}
+                </Link>
+              </p>
+            ) : (
+              <p className="font-semibold">{summary}</p>
+            )}
+          </section>
 
-      <section aria-labelledby="checklist" className="mt-6 lg:col-start-2">
-        <h2 id="checklist" className="font-heading text-2xl">Checklist</h2>
-        <ul aria-label="Checklist" className="mt-2">
-          {rows.map((r) => {
-            const m = MARK[r.mark];
-            return (
-              <li key={r.item} className="flex items-center gap-3 border-b border-line py-3">
-                <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold ${m.className}`}>
-                  {m.symbol}
-                </span>
-                <span className="flex-1">{r.label}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      {/* Story 41: after the Checklist; before the photos on phone, before price and Buy on desktop (option B).
-          Story 48: the events of the listing's actual version. */}
-      <ListingEvents versionId={l.actualVersionId} className="mt-6 lg:col-start-2" />
-
-      <div className="lg:col-start-1 lg:row-span-4 lg:row-start-1">
-      <section aria-labelledby="photos" className="mt-6 lg:mt-4">
-        <h2 id="photos" className="font-heading text-2xl">The seller&apos;s photos</h2>
-        <PhotoGallery photos={l.photos} />
-      </section>
-
-      <section aria-labelledby="condition" className="mt-6 rounded-2xl border border-line bg-sand p-4 text-navy">
-        <h2 id="condition" className="text-sm text-navy/70">Condition</h2>
-        <p className="mt-1 text-lg font-semibold">
-          {l.condition.code} means {l.condition.name.toLowerCase()}, with {l.condition.explanation.toLowerCase()}
-        </p>
-      </section>
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 lg:col-start-2">
-        <p>
-          <span className="block text-2xl font-bold">{formatPrice(l.price)}</span>
-          <span className="text-sm text-navy/70">
-            <SellerLine seller={l.seller} city={l.city} />
-            <SellerRating rating={l.rating} />
-          </span>
-        </p>
-        {light === "red" ? (
-          <p className="font-semibold">Not for sale here</p>
-        ) : isOwnListing(l.sellerId, viewerId) ? (
-          <YourListing />
-        ) : (
-          <div className="flex flex-col items-end">
-            <BuyButton
-              text="Buy with protection"
-              href={checkoutPath(l.id, versionId)}
-              listingLabel={label}
-              record={loginSummary}
-              warning={light === "yellow" ? yellowWarning(l.checks, l.hasMatrixPhoto, movedHere) : null}
-            />
-            <AddToCart listingId={l.id} listingLabel={label} record={loginSummary} />
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p>
+              <span className="block text-2xl font-bold">{formatPrice(l.price)}</span>
+              <span className="text-sm text-navy/70">
+                <SellerLine seller={l.seller} city={l.city} />
+                <SellerRating rating={l.rating} />
+              </span>
+            </p>
+            {light === "red" ? (
+              <p className="font-semibold">Not for sale here</p>
+            ) : isOwnListing(l.sellerId, viewerId) ? (
+              <YourListing />
+            ) : (
+              <div className="flex flex-col items-end">
+                <BuyButton
+                  text="Buy with protection"
+                  href={checkoutPath(l.id, versionId)}
+                  listingLabel={label}
+                  record={loginSummary}
+                  warning={light === "yellow" ? yellowWarning(l.checks, l.hasMatrixPhoto, movedHere) : null}
+                />
+                <AddToCart listingId={l.id} listingLabel={label} record={loginSummary} />
+              </div>
+            )}
           </div>
-        )}
-      </div>
 
-      {/* Story 40: only on my own listing while it is on sale, whatever its light (a red listing can get an event, Q5). */}
-      {showCreateEvent({ sellerId: l.sellerId, status: l.status }, viewerId) && (
-        <CreateEventLink listingId={l.id} published={one(query.event) === "published"} />
-      )}
+          {/* Story 40: only on my own listing while it is on sale, whatever its light (a red listing can get an event, Q5). */}
+          {showCreateEvent({ sellerId: l.sellerId, status: l.status }, viewerId) && (
+            <CreateEventLink listingId={l.id} published={one(query.event) === "published"} />
+          )}
+        </div>
 
+        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <section aria-labelledby="photos" className="mt-6 lg:mt-4">
+            <h2 id="photos" className="font-heading text-2xl">The seller&apos;s photos</h2>
+            <PhotoGallery photos={l.photos} />
+          </section>
+
+          <section aria-labelledby="condition" className="mt-6 rounded-2xl border border-line bg-sand p-4 text-navy">
+            <h2 id="condition" className="text-sm text-navy/70">Condition</h2>
+            <p className="mt-1 text-lg font-semibold">
+              {l.condition.code} means {l.condition.name.toLowerCase()}, with {l.condition.explanation.toLowerCase()}
+            </p>
+          </section>
+
+          <section aria-labelledby="checklist" className="mt-6">
+            <h2 id="checklist" className="font-heading text-2xl">Checklist</h2>
+            <ul aria-label="Checklist" className="mt-2">
+              {rows.map((r) => {
+                const m = MARK[r.mark];
+                return (
+                  <li key={r.item} className="flex items-center gap-3 border-b border-line py-3">
+                    <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold ${m.className}`}>
+                      {m.symbol}
+                    </span>
+                    <span className="flex-1">{r.label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+
+        {/* Stories 41 and 48: the events of the listing's actual version. */}
+        <ListingEvents versionId={l.actualVersionId} className="mt-6 lg:col-start-2" />
       </div>
 
       <p className="mt-6 text-sm text-navy/70">Check results and photos are illustrative data</p>

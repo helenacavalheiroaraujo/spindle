@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Listing page: the light and the price come first
+- **Decision:** the traffic light, price and buttons share one card at the top. On desktop, photos, condition and checklist are on the left; the card and the events on the right. On phone: card, photos, condition, checklist, events.
+- **Why:** owner's choice, 13 Dec 2026: the light and the price matter most.
+- **Consequence:** replaces the events' place on the listing page (story 41, option B) and, on phone, the order of checklist and photos; the story file is not changed.
+
 ## 2026-12-13 — Bigger artist circles and a centred account
 - **Decision:** on desktop, the artist circles are 160 px (phone stays 92 px) and Your account (header, tabs and content) is one centred column of 820 px.
 - **Why:** owner's choice, 13 Dec 2026: the circles looked too small and the account sat off centre.
