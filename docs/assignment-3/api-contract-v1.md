@@ -207,7 +207,7 @@ Response `200`:
 - No traffic light, check results or claimed version (story 42, Q6, Q12): the purchase always happens in Spindle.
 - `seller.name`: the shop name or "Private seller".
 - An unknown version → `404 not_found`.
-- Covers come from coverartarchive.org (redirects to archive.org) or, for a copy's own photo, spindle-three.vercel.app: OnPlan must allow all three domains (changed: DECISIONS 2026-12-12, "Partner covers are always full addresses").
+- Covers come from coverartarchive.org (redirects to archive.org and its subdomains) or, for a copy's own photo, spindle-three.vercel.app (example photos) or xgjqjgmlbjaxrojviasj.supabase.co (photos uploaded by sellers): OnPlan must allow `coverartarchive.org`, `archive.org`, `*.archive.org`, `spindle-three.vercel.app` and `xgjqjgmlbjaxrojviasj.supabase.co` (changed: DECISIONS 2026-12-13, "Image domains OnPlan must allow"; **[to confirm]** by Sofia).
 
 ### GET /sellers/{id}/listings (optional, Flow C)
 

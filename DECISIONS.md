@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Image domains OnPlan must allow
+- **Decision:** the contract lists every domain a cover can come from, including Supabase Storage (`xgjqjgmlbjaxrojviasj.supabase.co`) and the `*.archive.org` subdomains; to be confirmed by Sofia.
+- **Why:** the first real response showed a seller's uploaded photo on Supabase, a domain the contract did not list, so OnPlan would have blocked it.
+- **Links:** API contract v1, section 3; story 50.
+
 ## 2026-12-13 — Every album has a real cover
 - **Decision:** the 22 albums with the placeholder image get their cover from coverartarchive.org; an album cover stored as a path is also sent to partners with Spindle's address in front.
 - **Why:** OnPlan received `/photos/cover.svg` for the pressing of the first real event; extends "Partner covers are always full addresses" (12 Dec).
