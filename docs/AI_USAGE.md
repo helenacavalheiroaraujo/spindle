@@ -4,6 +4,7 @@
 
 | Date | Tool | Phase | What the AI did | What I did / verified | Kept? |
 |---|---|---|---|---|---|
+| 2026-12-13 | Claude Code (Sonnet 5.5) | UI adjustments · event form | Centred the listening event form on desktop; took screenshots at 375 and 1280 px; recorded the decision; committed and pushed | Spotted the misalignment on the published site; approved the commit and the push | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | Listing page layout | Drew layout alternatives; moved the light and price to a card at the top; ran unit tests and took screenshots; committed and pushed | Spotted the unbalanced columns, set the priority (light and price first), chose the layout, approved the commit and the push | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | UI adjustments | Centred the account column, enlarged the artist circles and fixed an email overflowing on phones; took screenshots; ran unit tests; committed and pushed | Asked for each change from screenshots, signed in for the check, approved the screens, texts, commits and pushes | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | OnPlan integration · contract and version page | Diagnosed with the Vercel logs why OnPlan showed no record; produced a real API response for Sofia; added the missing image domain to the contract; drew three placements for the events and rebuilt the version page layout; ran unit tests; committed and pushed | Read the logs and relayed Sofia's answers; drew the layout; chose option C; approved the texts, commits and pushes | Yes |
