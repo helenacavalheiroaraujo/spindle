@@ -13,6 +13,7 @@ const ev = (id: string, startsAt: string, over: Partial<ListingEvent> = {}): Lis
   place: "Porto · Rua das Flores 12",
   goingCount: 8,
   status: "published",
+  url: "https://onplan.example/events/1",
   ...over,
 });
 
@@ -67,6 +68,7 @@ describe("eventCards · what each card says", () => {
     const [card] = eventCards([ev("a", "2026-12-19T16:00:00Z", { title: "Ziggy Stardust: hear this copy" })], NOW);
     expect(card).toEqual({
       id: "a",
+      url: "https://onplan.example/events/1",
       kind: "Listening session",
       title: "Ziggy Stardust: hear this copy",
       startsAt: "2026-12-19T16:00:00Z",

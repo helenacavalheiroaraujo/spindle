@@ -49,9 +49,9 @@ Shared checklist agreed with Sofia (7 Dec 2026), translated, with Spindle's stat
 - [x] Endpoint `GET /api/v1/versions/{id}`, with the API key and the common error format (story 50, 12 Dec; OnPlan must allow images from spindle-three.vercel.app)
 - [x] Connect OnPlan calls `POST /api/v1/account-links` (story 55; unit-tested, **not yet tried against the real OnPlan**)
 - [x] Create event calls `POST /api/v1/events` and stores the returned id in `listing_events` (story 55; same: not yet tried for real)
-- [ ] Version and listing pages read OnPlan's events, with a 2-second timeout, 60-second cache and error state (story 56, not written yet)
-- [ ] "See more and join on OnPlan" opens the event's public page on OnPlan (story 56)
-- [ ] Events page reads `GET /api/v1/events`, with timeout, cache and error state (story 56)
+- [x] Version and listing pages read OnPlan's events, with a 2-second timeout, 60-second cache and error state (story 56; tried against a fake OnPlan, cache not tested)
+- [x] "See more and join on OnPlan" opens the event's public page on OnPlan (story 56; not yet tried with a real event)
+- [x] Events page reads `GET /api/v1/events`, with timeout, cache and error state (story 56)
 - [x] Seller cancels or disconnects → `DELETE /api/v1/events/{id}` (a sold copy does not cancel; story 55, not yet tried for real)
 
 ## APIs and integration, common

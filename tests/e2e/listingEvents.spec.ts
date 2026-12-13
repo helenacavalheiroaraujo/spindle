@@ -1,5 +1,5 @@
 // Story 41 · "Hear it before you buy" on the listing page — critical flow, run on phone and desktop.
-// Uses the illustrative events in supabase/seed.sql (listing_events).
+// Story 56 · the events come from the fake OnPlan (tests/e2e/onplanStub.mjs).
 import { expect, test, type Page } from "@playwright/test";
 import { screenshot } from "./screenshot";
 
@@ -8,7 +8,7 @@ const GREEN_24_1990 = "40000000-0000-0000-0000-000000000001"; // 1990 Reissue: i
 const area = (page: Page) => page.getByRole("region", { name: "Hear it before you buy" });
 const cards = (page: Page) => area(page).getByRole("list", { name: "Upcoming events" }).getByRole("listitem");
 
-test("upcoming events only, soonest first, each card complete, join off with its line", async ({ page }) => {
+test("upcoming events only, soonest first, each card complete, join opens OnPlan in a new tab", async ({ page }) => {
   await page.goto(`/listings/${YELLOW_36}`);
   await expect(cards(page)).toHaveCount(2); // the past and the cancelled events never show
   await expect(cards(page).nth(0)).toContainText("Ziggy Stardust, 2012 Remaster: hear this copy");
@@ -21,10 +21,10 @@ test("upcoming events only, soonest first, each card complete, join off with its
   await expect(first).toContainText("8 going");
   await expect(cards(page).nth(1)).toContainText("Demonstration");
 
-  const join = first.getByRole("button", { name: "See more and join on OnPlan" });
-  await expect(join).toBeDisabled();
-  await expect(join).toHaveAccessibleDescription("Joining opens once Spindle and OnPlan are connected.");
-  await expect(area(page).getByText("Illustrative data", { exact: true })).toBeVisible();
+  const join = first.getByRole("link", { name: "See more and join on OnPlan" });
+  await expect(join).toHaveAttribute("href", "https://onplan.example/events/990000001");
+  await expect(join).toHaveAttribute("target", "_blank");
+  await expect(area(page).getByText("Illustrative data")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Buy with protection/ })).toBeVisible();
   await screenshot(page, 41, "events");
 });

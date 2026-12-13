@@ -14,7 +14,8 @@ export type EventFilter = "all" | ListingEventKind;
 
 export type EventCell = {
   id: string;
-  kind: string; // "Listening session" / "Demonstration"
+  kind: string | null; // "Listening session" / "Demonstration"; null: no type known
+  url: string;
   title: string;
   startsAt: string; // ISO, for <time dateTime>
   when: string; // "Sat 19 Dec · 16:00", Lisbon time
@@ -50,7 +51,8 @@ function cellOf(e: PageEvent): EventCell {
   const d = eventDateParts(e.startsAt);
   return {
     id: e.id,
-    kind: KIND[e.kind],
+    kind: e.kind ? KIND[e.kind] : null,
+    url: e.url,
     title: e.title,
     startsAt: e.startsAt,
     when: eventWhen(e.startsAt),

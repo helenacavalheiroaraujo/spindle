@@ -1,50 +1,25 @@
-// Events about a pressing (stories 41 and 48, table listing_events). Reads every row of the version
-// (story 48: events link to a version, so selling or removing a listing never hides them);
-// which ones show, and in what order, is the rule in lib/rules/listingEvents.ts.
+// Table listing_events: Spindle's own record of the events its sellers create. Buyers read the events from
+// OnPlan (story 56, lib/flows/onplanEvents.ts); from here they only get the type and the record's cover.
 import { db } from "./client";
-import type { ListingEvent } from "@/lib/rules/listingEvents";
-import type { PageEvent } from "@/lib/rules/eventsPage";
+import type { ListingEventKind } from "@/lib/rules/listingEvents";
 import type { NewEvent } from "@/lib/rules/newEvent";
 import type { MyEvent } from "@/lib/rules/accountEvents";
 
-export async function getVersionEvents(versionId: string): Promise<ListingEvent[]> {
-  const result = await db()
-    .from("listing_events")
-    .select("id, kind, title, starts_at, place, going_count, status")
-    .eq("version_id", versionId);
+// The type of each event Spindle created, by its OnPlan id (story 56).
+export async function getSavedEventKinds(): Promise<Map<string, ListingEventKind>> {
+  const result = await db().from("listing_events").select("onplan_event_id, kind").not("onplan_event_id", "is", null);
   if (result.error) throw result.error;
-  return (result.data ?? []).map((r) => ({
-    id: r.id,
-    kind: r.kind,
-    title: r.title,
-    startsAt: r.starts_at,
-    place: r.place,
-    goingCount: r.going_count,
-    status: r.status,
-  }));
+  return new Map((result.data ?? []).map((r) => [r.onplan_event_id as string, r.kind as ListingEventKind]));
 }
 
-// Every event with the record it is about, for the Events page (story 45). Which ones show, the filters
-// and the order are the rule in lib/rules/eventsPage.ts.
-export async function getEventsWithRecords(): Promise<PageEvent[]> {
-  const result = await db()
-    .from("listing_events")
-    .select("id, kind, title, starts_at, place, going_count, status, version_id, version:versions (album:albums (cover_url))");
+// The album cover of each of these versions that Spindle knows (story 56).
+export async function getVersionCovers(versionIds: string[]): Promise<Map<string, string>> {
+  // An id that is not a UUID cannot be one of ours, and would make the query fail.
+  const ids = versionIds.filter((id) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id));
+  if (ids.length === 0) return new Map();
+  const result = await db().from("versions").select("id, album:albums (cover_url)").in("id", ids);
   if (result.error) throw result.error;
-  return (result.data ?? []).map((r) => {
-    const v = r.version as unknown as { album: { cover_url: string } };
-    return {
-      id: r.id,
-      kind: r.kind,
-      title: r.title,
-      startsAt: r.starts_at,
-      place: r.place,
-      goingCount: r.going_count,
-      status: r.status,
-      versionId: r.version_id,
-      coverUrl: v.album.cover_url,
-    };
-  });
+  return new Map((result.data ?? []).map((r) => [r.id as string, (r.album as unknown as { cover_url: string }).cover_url]));
 }
 
 // ---------------------------------------------------------------------------------------------------------

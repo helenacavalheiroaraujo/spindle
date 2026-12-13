@@ -1,7 +1,8 @@
 "use server";
 // Log out (story 9 · use case 3): signed out, back to the home page.
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { EVENTS_TAG } from "@/lib/external/onplan";
 import { changePassword, currentUser, currentUserId, logOut } from "@/lib/db/session";
 import { saveAddresses } from "@/lib/db/addresses";
 import { sendOrderMessage } from "@/lib/db/messages";
@@ -223,6 +224,7 @@ export async function disconnectOnplanAction(_prev: OnplanDisconnectState): Prom
     return { status: "failed" };
   }
   if (result !== "done") return refused(result);
+  updateTag(EVENTS_TAG);
   revalidatePath("/", "layout"); // the cancelled events leave the Events page, version and listing pages
   return { status: "done" };
 }
@@ -242,6 +244,7 @@ export async function cancelEventAction(eventId: string, _prev: CancelEventState
     return { status: "failed" };
   }
   if (result !== "cancelled" && result !== "not_your_event" && result !== "not_linked") return refused(result);
+  updateTag(EVENTS_TAG);
   revalidatePath("/", "layout"); // the Events tab and its count, and the buyer's pages (listing, version, /events)
   if (result === "not_linked") return { status: "not_linked" };
   return { status: result === "cancelled" ? "done" : "refused" };

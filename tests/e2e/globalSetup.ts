@@ -27,6 +27,15 @@ export default async function globalSetup() {
   const db = createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SECRET_KEY"), {
     auth: { persistSession: false },
   });
+  // Story 56 · the seed's upcoming events get the ids of the fake OnPlan's events, so their type is known.
+  for (const [seedId, onplanId] of [["1", "990000001"], ["2", "990000002"], ["5", "990000003"]]) {
+    const { error: eventError } = await db
+      .from("listing_events")
+      .update({ onplan_event_id: onplanId })
+      .eq("id", `50000000-0000-0000-0000-00000000000${seedId}`);
+    if (eventError) throw new Error(`Seed reset: could not set the OnPlan id of event ${seedId} (${eventError.message})`);
+  }
+
   const seed = seedListingStatuses(readFileSync("supabase/seed.sql", "utf8"));
   const ids = [...seed.keys()];
 

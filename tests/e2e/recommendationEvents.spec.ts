@@ -1,7 +1,7 @@
 // Story 53 · Hear the recommended pressing — critical flow, run on phone and desktop (playwright.config.ts).
 // The recommendation page shows the events of the recommended version: beside the recommendation on desktop
 // (tops level, owner's choice 12 Dec 2026), after the buttons on phone. No upcoming events → no area.
-// Uses the illustrative events in supabase/seed.sql.
+// Story 56 · the events come from the fake OnPlan.
 import { expect, test, type Page } from "@playwright/test";
 import { screenshot } from "./screenshot";
 
@@ -22,7 +22,7 @@ test("the same events, in the same order, as on the version page of the recommen
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("2012 Remaster");
   await expect(cards(page)).toHaveCount(2);
   expect(await titles(page)).toEqual(onVersion);
-  await expect(area(page).getByText("Illustrative data", { exact: true })).toBeVisible();
+  await expect(area(page).getByText("Illustrative data")).toHaveCount(0);
 
   // Place: beside the recommendation, tops level, above the listings (desktop); after the buttons, before "Based on · Change" (phone).
   const box = (await area(page).boundingBox())!;
@@ -40,12 +40,7 @@ test("the same events, in the same order, as on the version page of the recommen
     expect(Math.abs(box.x + box.width - (listings.x + listings.width))).toBeLessThan(2); // right edges level
     expect(box.y + box.height).toBeLessThanOrEqual(listings.y); // the listings start below
   }
-  // Compact form on desktop (owner's choice, 12 Dec 2026): the "Joining opens…" line once under the list; phone: once per card.
-  await expect(area(page).getByText("Joining opens once Spindle and OnPlan are connected.").filter({ visible: true })).toHaveCount(
-    isMobile ? 2 : 1,
-  );
-  await expect(cards(page).getByRole("button", { name: "See more and join on OnPlan" })).toHaveCount(2);
-  for (const b of await cards(page).getByRole("button", { name: "See more and join on OnPlan" }).all()) await expect(b).toBeDisabled();
+  await expect(cards(page).getByRole("link", { name: "See more and join on OnPlan" })).toHaveCount(2);
   await area(page).scrollIntoViewIfNeeded();
   await screenshot(page, 53, "recommendation-events");
 });

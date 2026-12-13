@@ -10,7 +10,7 @@ import { currentProfileId } from "@/lib/db/profiles";
 import { saveRanking } from "@/lib/db/preferences";
 import { currentUserId } from "@/lib/db/session";
 import { parsePriorities } from "@/lib/rules/priorities";
-import { getEventsWithRecords, getVersionEvents } from "@/lib/db/listingEvents";
+import { loadOnplanEvents } from "@/lib/flows/onplanEvents";
 import { eventsPage, type EventsPage } from "@/lib/rules/eventsPage";
 import { eventCards, type EventCard } from "@/lib/rules/listingEvents";
 
@@ -42,7 +42,7 @@ export async function versionListings(
 // "Hear it before you buy" on the version page and the listing page (stories 41 and 48): the events
 // of the pressing, loaded on their own, so a failure only affects that area and Buy keeps working.
 export async function versionEventCards(versionId: string): Promise<EventCard[]> {
-  return eventCards(await getVersionEvents(versionId), new Date());
+  return eventCards(await loadOnplanEvents(versionId), new Date());
 }
 
 // "See recommendation" (story 2 · phase 2): a signed-in buyer's ranking is saved, replacing any saved one
@@ -83,5 +83,5 @@ export async function homeData(): Promise<HomeData> {
 // The Events page (story 45): every upcoming event with its record, loaded on its own, so a failure shows
 // the shared error screen with "Try again". type: the filter in the address.
 export async function eventsPageData(type?: string): Promise<EventsPage> {
-  return eventsPage(await getEventsWithRecords(), new Date(), type);
+  return eventsPage(await loadOnplanEvents(), new Date(), type);
 }

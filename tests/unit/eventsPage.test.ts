@@ -15,6 +15,7 @@ const ev = (id: string, startsAt: string, over: Partial<PageEvent> = {}): PageEv
   place: "Porto · Rua das Flores 12",
   goingCount: 8,
   status: "published",
+  url: "https://onplan.example/events/1",
   versionId: "v-ziggy",
   coverUrl: "/cover.jpg",
   ...over,

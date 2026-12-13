@@ -11,7 +11,8 @@ import { LoadingMask } from "./LoadingMask";
 // Card and empty state: docs/design/events-approved.html (approved 11 Dec 2026).
 // Story 53 · on the recommendation page, hideWhenEmpty: no upcoming events → no area at all (no empty state).
 // compact (recommendation page, desktop only; owner's choice 12 Dec 2026): the same content in one bordered list of
-// short rows, "See more and join on OnPlan" as a small off link, and its line once under the list. Phone keeps the card.
+// short rows, "See more and join on OnPlan" as a small link. Phone keeps the card.
+// Story 56 · the events come from OnPlan; the link opens the event there in a new tab.
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; cards: EventCard[] };
 
@@ -68,7 +69,9 @@ export function ListingEvents({
                 key={c2.id}
                 className={`grid gap-2.5 rounded-2xl border border-line bg-white p-4 ${c("lg:gap-1 lg:rounded-none lg:border-0 lg:bg-transparent")}`}
               >
-                <span className="justify-self-start rounded-full border border-line bg-sand px-2.5 py-0.5 text-xs font-semibold">{c2.kind}</span>
+                {c2.kind && (
+                  <span className="justify-self-start rounded-full border border-line bg-sand px-2.5 py-0.5 text-xs font-semibold">{c2.kind}</span>
+                )}
                 <h3 className={`font-heading text-xl leading-tight ${c("lg:text-lg")}`}>{c2.title}</h3>
                 <p className="grid text-sm">
                   <time dateTime={c2.startsAt}>{c2.when}</time>
@@ -77,27 +80,20 @@ export function ListingEvents({
                 </p>
                 <div className={c("lg:flex lg:items-baseline lg:justify-between lg:gap-3")}>
                   {compact && <span className="hidden text-sm font-semibold lg:inline">{c2.going}</span>}
-                  <button
-                    type="button"
-                    disabled
-                    aria-describedby={`join-note-${c2.id}`}
-                    className={`min-h-12 w-full rounded-full bg-line px-6 font-semibold text-navy/60 ${c("lg:min-h-0 lg:w-auto lg:rounded-none lg:bg-transparent lg:px-0 lg:text-sm lg:underline")}`}
+                  <a
+                    href={c2.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex min-h-12 w-full items-center justify-center rounded-full border border-navy px-6 font-semibold ${c("lg:min-h-0 lg:w-auto lg:rounded-none lg:border-0 lg:px-0 lg:text-sm lg:underline")}`}
                   >
                     See more and join on OnPlan
-                  </button>
+                  </a>
                 </div>
-                <p id={`join-note-${c2.id}`} className={`text-sm text-navy/70 ${c("lg:hidden")}`}>
-                  Joining opens once Spindle and OnPlan are connected.
-                </p>
               </li>
             ))}
           </ul>
         )}
       </div>
-      {compact && state.kind === "ready" && state.cards.length > 0 && (
-        <p className="mt-2 hidden text-sm text-navy/70 lg:block">Joining opens once Spindle and OnPlan are connected.</p>
-      )}
-      <p className="mt-2 text-sm text-navy/70">Illustrative data</p>
     </section>
   );
 }

@@ -270,8 +270,7 @@ test("Events tab: soonest first, past at the end; count shows only published not
   await expect(eventsTab(page)).toHaveText("Events (1)");
 
   await page.goto(`/listings/${listingId}`); // buyers no longer see it
-  await expect(page.getByRole("region", { name: "Hear it before you buy" }).getByRole("listitem").first()).toBeVisible();
-  await expect(page.getByRole("region", { name: "Hear it before you buy" })).not.toContainText("Homogenic on a Rega");
+  await expect(page.getByRole("region", { name: "Hear it before you buy" })).toContainText("Nothing coming up yet");
 });
 
 test("selling the listing leaves its events published; the button and the form's address are gone", async ({ page }) => {
@@ -282,5 +281,5 @@ test("selling the listing leaves its events published; the button and the form's
   await expect(page).toHaveURL(new RegExp(`/listings/${listingId}$`)); // back to the listing, no message
   await expect(createLink(page)).toHaveCount(0);
   await page.goto(`/versions/${V_HOMOGENIC_2017}`);
-  await expect(page.getByRole("region", { name: "Hear it before you buy" })).toContainText("Soon");
+  await expect(page.getByRole("region", { name: "Hear it before you buy" })).toContainText("Nothing coming up yet"); // "Soon" is only in Spindle (story 56)
 });

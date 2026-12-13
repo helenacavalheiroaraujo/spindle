@@ -6,7 +6,8 @@ export type ListingEventStatus = "published" | "cancelled";
 
 export type ListingEvent = {
   id: string;
-  kind: ListingEventKind;
+  kind: ListingEventKind | null; // null: created on OnPlan, not in Spindle (story 56)
+  url: string; // the event's public page on OnPlan
   title: string;
   startsAt: string; // ISO 8601 with time zone, as the database returns it
   place: string;
@@ -16,7 +17,8 @@ export type ListingEvent = {
 
 export type EventCard = {
   id: string;
-  kind: string; // "Listening session" / "Demonstration"
+  kind: string | null; // "Listening session" / "Demonstration"; null: no type known
+  url: string;
   title: string;
   startsAt: string; // ISO, for <time dateTime>
   when: string; // "Sat 19 Dec · 16:00", Lisbon time
@@ -63,7 +65,8 @@ export function eventWhen(startsAt: string): string {
 export function eventCards(events: ListingEvent[], now: Date): EventCard[] {
   return upcomingEvents(events, now).map((e) => ({
     id: e.id,
-    kind: KIND[e.kind],
+    kind: e.kind ? KIND[e.kind] : null,
+    url: e.url,
     title: e.title,
     startsAt: e.startsAt,
     when: eventWhen(e.startsAt),

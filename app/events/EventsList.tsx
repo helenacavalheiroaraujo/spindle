@@ -13,8 +13,6 @@ import { LoadingMask } from "@/components/LoadingMask";
 
 type State = { kind: "loading" } | { kind: "error" } | { kind: "ready"; page: EventsPage };
 
-const JOIN_NOTE = "join-note";
-
 function Cover({ src, className }: { src: string; className: string }) {
   // The plain sand block shows when there is no cover image to load.
   return <img src={src} alt="" className={`aspect-square rounded-md bg-sand object-cover ${className}`} />;
@@ -36,7 +34,7 @@ function Row({ c, isNext }: { c: EventCell; isNext: boolean }) {
       </time>
       <Cover src={c.coverUrl} className="w-full" />
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-navy/70">{c.kind}</p>
+        {c.kind && <p className="text-sm font-semibold text-navy/70">{c.kind}</p>}
         <h2 className="mt-0.5 mb-1 font-heading text-[22px] leading-tight lg:text-[28px]">{c.title}</h2>
         <p className="text-sm text-navy/80 lg:text-[15px]">
           {c.dayTime} · {c.place}
@@ -47,14 +45,14 @@ function Row({ c, isNext }: { c: EventCell; isNext: boolean }) {
         <Link href={c.recordHref} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 lg:text-[15px]">
           See the record
         </Link>
-        <button
-          type="button"
-          disabled
-          aria-describedby={JOIN_NOTE}
-          className="min-h-11 text-left text-sm font-semibold text-navy/45 underline underline-offset-4 lg:text-right lg:text-[15px]"
+        <a
+          href={c.url}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 lg:text-[15px]"
         >
           See more and join on OnPlan
-        </button>
+        </a>
       </div>
     </li>
   );
@@ -96,7 +94,7 @@ export function EventsList({ type }: { type?: string }) {
 
       {/* DECISIONS 2026-12-12 · The filters sit above the list, so choosing one visibly changes "Next" too. */}
       {page && page.filters.length > 0 && (
-        <div className="border-b border-line lg:flex lg:items-baseline lg:justify-between">
+        <div className="border-b border-line">
           <nav aria-label="Event types" className="flex gap-5 overflow-x-auto whitespace-nowrap lg:gap-7">
             {page.filters.map((f) => (
               <Link
@@ -111,7 +109,6 @@ export function EventsList({ type }: { type?: string }) {
               </Link>
             ))}
           </nav>
-          <p className="pt-1 pb-2 text-[13px] italic text-navy/70 lg:text-sm">Illustrative data</p>
         </div>
       )}
 
@@ -127,15 +124,9 @@ export function EventsList({ type }: { type?: string }) {
         <div className="rounded-2xl border border-line bg-sand p-4">
           <h2 className="font-heading text-xl">Nothing coming up yet</h2>
           <p className="mt-1 text-sm">Sellers announce listening sessions and demonstrations on OnPlan. They&apos;ll show up here.</p>
-          <p className="mt-2 text-[13px] italic text-navy/70">Illustrative data</p>
         </div>
       )}
 
-      {next && (
-        <p id={JOIN_NOTE} className="mt-2 pt-4 text-[13px] text-navy/70 lg:text-sm">
-          Joining opens once Spindle and OnPlan are connected.
-        </p>
-      )}
     </div>
   );
 }

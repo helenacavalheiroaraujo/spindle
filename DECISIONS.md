@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Story 56: events come from OnPlan
+- **Decision:** (1) a card shows the type only for events Spindle created; (2) the OnPlan link opens in a new tab; (3) answers are cached for 60 s and dropped on create or cancel; (4) at most 50 events; started events are hidden; (5) the recommendation page is included.
+- **Why:** OnPlan has no type field and limits each request to 50; the contract allows the cache.
+- **Consequences:** an event created on OnPlan appears only under "All"; a new going count can take a minute.
+
 ## 2026-12-13 — Story 55: choices made while building
 - **Decision:** (1) any OnPlan username without spaces is accepted; (2) on `account_not_linked` only the local link is removed, the events stay published; (3) before every create, Spindle looks for an equal event on OnPlan and ignores ids it already has; (4) answers without their own message show the shared `ErrorScreen`; (5) a `404` when unlinking counts as unlinked; (6) if Spindle refuses after OnPlan created the event, it is deleted on OnPlan.
 - **Why:** 1–4 are owner's choices; 5 and 6 keep both sides saying the same.

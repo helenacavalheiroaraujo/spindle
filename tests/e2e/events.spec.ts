@@ -1,6 +1,6 @@
 // Story 45 · Vinyl events in one place — critical flow, run on phone and desktop (playwright.config.ts).
-// Design: docs/design/events-page-agenda.html (DECISIONS 2026-12-12, a date-led list). Uses the illustrative events in supabase/seed.sql:
-// Ziggy Stardust 2012 Remaster has 2 upcoming (a listening session, then a demonstration), 1 past and 1 cancelled;
+// Design: docs/design/events-page-agenda.html (DECISIONS 2026-12-12, a date-led list). Story 56: the events come from the fake OnPlan:
+// Ziggy Stardust 2012 Remaster has 2 (a listening session, then a demonstration);
 // OK Computer 2012 Reissue has 1 upcoming listening session, the soonest of all.
 import { expect, test, type Page } from "@playwright/test";
 import { screenshot } from "./screenshot";
@@ -8,7 +8,11 @@ import { screenshot } from "./screenshot";
 const V_ZIGGY_2012 = "20000000-0000-0000-0000-000000000003";
 const cells = (page: Page) => page.getByRole("list", { name: "Upcoming events" }).getByRole("listitem");
 const filters = (page: Page) => page.getByRole("navigation", { name: "Event types" }).getByRole("link");
-const NOTE = "Joining opens once Spindle and OnPlan are connected.";
+
+// Forget the events other specs created on the fake OnPlan.
+test.beforeEach(async ({ request }) => {
+  await request.delete("http://localhost:4012/created");
+});
 
 test("the Events page: one date-led list, soonest first; the first row is Next; each row complete", async ({ page }) => {
   await page.goto("/events");
@@ -41,11 +45,10 @@ test("the Events page: one date-led list, soonest first; the first row is Next; 
   await expect(second.locator("time")).toHaveText(/^\d{1,2}[A-Z][a-z]{2}$/);
   await expect(second).toContainText(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun) · 16:00 · Porto · Rua das Flores 12/);
   await expect(second).toContainText("8 going");
-  const join = second.getByRole("button", { name: "See more and join on OnPlan" });
-  await expect(join).toBeDisabled();
-  await expect(join).toHaveAccessibleDescription(NOTE);
-  await expect(page.getByText(NOTE, { exact: true })).toHaveCount(1); // once, under the list
-  await expect(page.getByText("Illustrative data", { exact: true })).toBeVisible();
+  const join = second.getByRole("link", { name: "See more and join on OnPlan" });
+  await expect(join).toHaveAttribute("href", "https://onplan.example/events/990000001");
+  await expect(join).toHaveAttribute("target", "_blank");
+  await expect(page.getByText("Illustrative data")).toHaveCount(0);
 
   await expect(filters(page)).toHaveText(["All", "Listening sessions", "Demonstrations"]);
   await expect(filters(page).filter({ hasText: "All" })).toHaveAttribute("aria-current", "page");

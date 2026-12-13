@@ -1,7 +1,8 @@
 "use server";
 // "Publish event" (story 40): checks the form with the rule, then create_listing_event saves it, all or nothing.
 // Published at once (no draft): created on OnPlan first, then saved here (story 55, lib/flows/onplan.ts).
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { EVENTS_TAG } from "@/lib/external/onplan";
 import { currentProfileId } from "@/lib/db/profiles";
 import { publishEvent } from "@/lib/flows/onplan";
 import { currentUserId } from "@/lib/db/session";
@@ -59,6 +60,7 @@ export async function createEventAction(listingId: string, _prev: CreateEventSta
     return message ? { status: "ready", errors: {}, message } : { status: "failed", errors: {} };
   }
 
+  updateTag(EVENTS_TAG);
   revalidatePath("/", "layout"); // the listing and version pages, /events, and the Events tab count
   return { status: "published", errors: {} };
 }

@@ -1,18 +1,8 @@
 // Story 48 · Hear a pressing, wherever you look at it — critical flow, run on phone and desktop (playwright.config.ts).
 // Events link to a version: the same events on the version page and on each listing of that version.
-// Uses the illustrative events in supabase/seed.sql; the "sold listing" test adds its own rows and removes them afterwards.
+// Story 56 · the events come from the fake OnPlan, so they no longer depend on any listing.
 import { expect, test, type Page } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
-import { readFileSync } from "node:fs";
 import { screenshot } from "./screenshot";
-
-function env(name: string) {
-  if (process.env[name]) return process.env[name]!;
-  const line = readFileSync(".env.local", "utf8").split("\n").findLast((l) => l.startsWith(`${name}=`));
-  return line?.slice(name.length + 1).trim() ?? "";
-}
-const admin = () =>
-  createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SECRET_KEY"), { auth: { persistSession: false } });
 
 const V1990 = "20000000-0000-0000-0000-000000000002"; // no events
 const V2012 = "20000000-0000-0000-0000-000000000003"; // Ziggy 2012 Remaster: 2 upcoming, 1 past, 1 cancelled
@@ -32,7 +22,7 @@ test("the same events, in the same order, on the version page and on each listin
   await expect(cards(page)).toHaveCount(2); // the past and the cancelled events never show
   const onVersion = await titles(page);
   expect(onVersion).toEqual(["Ziggy Stardust, 2012 Remaster: hear this copy", "Ziggy Stardust: matrix and label up close"]);
-  await expect(area(page).getByText("Illustrative data", { exact: true })).toBeVisible();
+  await expect(area(page).getByText("Illustrative data")).toHaveCount(0);
 
   // Option B: just before the listings.
   const box = (await area(page).boundingBox())!;
@@ -62,57 +52,13 @@ test("the same events, in the same order, on the version page and on each listin
   }
 });
 
-test.describe("an event whose listing is sold", () => {
-  let listingId = "";
-  let eventId = "";
-  const TITLE = `OK Computer: a session from a sold copy (test ${Date.now()})`;
-
-  test.beforeAll(async () => {
-    const listing = await admin()
-      .from("listings")
-      .insert({
-        seller_id: "30000000-0000-0000-0000-000000000001",
-        claimed_version_id: OK_2012,
-        actual_version_id: OK_2012,
-        condition_code: "VG+",
-        price: 26,
-        status: "sold",
-        cover_photo_url: "/photos/cover.svg",
-        record_photo_url: "/photos/record.svg",
-        matrix_photo_url: "/photos/matrix.svg",
-      })
-      .select("id")
-      .single();
-    if (listing.error) throw listing.error;
-    listingId = listing.data.id;
-    const event = await admin()
-      .from("listing_events")
-      .insert({
-        listing_id: listingId,
-        version_id: OK_2012,
-        kind: "listening_session",
-        title: TITLE,
-        starts_at: new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString(), // after the seed's OK Computer event
-        place: "Lisboa · Rua do Norte 40",
-      })
-      .select("id")
-      .single();
-    if (event.error) throw event.error;
-    eventId = event.data.id;
-  });
-
-  test.afterAll(async () => {
-    await admin().from("listing_events").delete().eq("id", eventId);
-    await admin().from("listings").delete().eq("id", listingId);
-  });
-
-  test("still shows on the version page and on the other listings", async ({ page }) => {
-    for (const url of [`/versions/${OK_2012}`, `/listings/${OK_YELLOW_24}`, `/listings/${OK_VG_27}`]) {
-      await page.goto(url);
-      await expect(cards(page)).toHaveCount(2);
-      expect(await titles(page)).toEqual(["OK Computer, 2012 Reissue: hear this copy", TITLE]); // soonest first
-    }
-  });
+test("the OK Computer event shows on its version page and on its listings", async ({ page, request }) => {
+  await request.delete("http://localhost:4012/created");
+  for (const url of [`/versions/${OK_2012}`, `/listings/${OK_YELLOW_24}`, `/listings/${OK_VG_27}`]) {
+    await page.goto(url);
+    await expect(cards(page)).toHaveCount(1);
+    expect(await titles(page)).toEqual(["OK Computer, 2012 Reissue: hear this copy"]);
+  }
 });
 
 test("a version with no events shows 'Nothing coming up yet' on both pages", async ({ page }) => {
