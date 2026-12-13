@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Header } from "@/components/Header";
 import { currentUser } from "@/lib/db/session";
 import { getProfileName } from "@/lib/db/profiles";
@@ -33,11 +34,17 @@ export default async function AccountLayout({ children }: { children: React.Reac
         </span>
         <div className="min-w-0">
           {/* "Your account" is read by screen readers; the name is what shows (option C). */}
-          <h1 className="font-heading text-3xl leading-tight lg:text-5xl">
+          <h1 className="break-words font-heading text-3xl leading-tight lg:text-5xl">
             {name ? (
               <>
                 <span className="sr-only">Your account: </span>
-                {name}
+                {/* A name that is an email address wraps after the "@" on a narrow screen. */}
+                {name.split(/(?<=@)/).map((part, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <wbr />}
+                    {part}
+                  </Fragment>
+                ))}
               </>
             ) : (
               "Your account"
