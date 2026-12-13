@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Calls to OnPlan: failures, event type and example events
+- **Decision:** (1) if OnPlan does not answer on create, Spindle saves nothing and the seller tries again; (2) if it does not answer on cancel or disconnect, nothing changes in Spindle; (3) the event type stays in Spindle only; (4) buyers see only events that exist on OnPlan: the local example events are hidden, not deleted (story 56).
+- **Why:** owner's choices, 13 Dec 2026: both sides always say the same, with no resend queue and no contract change five days before the demo.
+- **Consequences:** with OnPlan down, no event can be created or cancelled; an event created directly in OnPlan has no type; real demo events must be created before 18 Dec. A `kind` field in the API is a next step for the report.
+
 ## 2026-12-12 — Recommendation: compact events and one colour for the reasons on desktop
 - **Decision:** on desktop, the recommendation page shows its events as short rows in one bordered list: type, title, date and time, place, "[n] going" and "See more and join on OnPlan" as a small off link; the line "Joining opens once Spindle and OnPlan are connected." shows once under the list. The reason cards are all sand. Phone and the other pages keep the approved event card.
 - **Why:** owner's choice, 12 Dec 2026 (layout option C): the full cards were taller than the recommendation and left a gap under it; three card colours read as a patchwork. Story 53's "same card" stays true for content; only the form is compact. Replaces the sand/line/cream reasons of story 25 (option A4) on this page.
