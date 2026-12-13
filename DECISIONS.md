@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Centred event form
+- **Decision:** on desktop, the "Create a listening event" form is a centred column of 28 rem.
+- **Why:** owner's choice, 13 Dec 2026: the form sat off centre.
+- **Consequence:** replaces the left-aligned column for this page (UX #6); phone is unchanged.
+
 ## 2026-12-13 — Listing page: the light and the price come first
 - **Decision:** the traffic light, price and buttons share one card at the top. On desktop, photos, condition and checklist are on the left; the card and the events on the right. On phone: card, photos, condition, checklist, events.
 - **Why:** owner's choice, 13 Dec 2026: the light and the price matter most.
