@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-13 — Narrow screens centred
+- **Decision:** on desktop, every narrow column (42, 48 and 28 rem) is centred under the header; wide pages and phone are unchanged.
+- **Why:** owner's choice, 13 Dec 2026: the narrow screens sat off centre.
+- **Consequence:** replaces the left-aligned narrow columns of UX #5, #6 and #22.
+
 ## 2026-12-13 — Centred event form
 - **Decision:** on desktop, the "Create a listening event" form is a centred column of 28 rem.
 - **Why:** owner's choice, 13 Dec 2026: the form sat off centre.

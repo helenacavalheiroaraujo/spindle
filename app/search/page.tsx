@@ -51,7 +51,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         </>
       )}
 
-      <p className="mt-6 inline-block rounded-full border border-line px-3 py-1 text-xs">Illustrative data</p>
+      {/* The wrapper is the centred column (page-mid): the pill alone would stay at the page edge. */}
+      <div className="mt-6">
+        <p className="inline-block rounded-full border border-line px-3 py-1 text-xs">Illustrative data</p>
+      </div>
     </main>
   );
 }
