@@ -139,7 +139,7 @@ test("Events tab with no events: 'No events yet' and 'See your listings'", async
 });
 
 test("connected: missing, too long and past are refused by the field, and what was typed stays", async ({ page }) => {
-  const link = await admin().from("onplan_links").insert({ seller_id: profileId, onplan_username: "@onplan.demo" });
+  const link = await admin().from("onplan_links").insert({ seller_id: profileId, onplan_username: "@sofia.sa", onplan_user_id: 3 });
   if (link.error) throw link.error;
   await openSignedIn(page, `/listings/${listingId}/events/new`);
   await waitUntilHydrated(publish(page));
@@ -183,6 +183,18 @@ test("the event cannot be saved: ErrorScreen with Try again, and the form keeps 
   await expect(form(page).getByLabel("Place")).toHaveValue("Loja Discos, Porto");
 });
 
+test("OnPlan answers 500: its message, nothing saved, what was typed stays", async ({ page }) => {
+  await openSignedIn(page, `/listings/${listingId}/events/new`);
+  await waitUntilHydrated(publish(page));
+  await fill(page, { title: "Homogenic [500]", date: lisbonDate(12), time: "18:00", place: "Loja Discos, Porto" });
+  await publish(page).click();
+  await expect(form(page).getByRole("alert")).toHaveText("OnPlan did not answer. Nothing was changed. Try again.");
+  await expect(form(page).getByLabel("Title")).toHaveValue("Homogenic [500]");
+  await screenshot(page, 55, "create-no-answer");
+  const { count } = await admin().from("listing_events").select("id", { count: "exact", head: true }).eq("listing_id", listingId);
+  expect(count).toBe(0);
+});
+
 test("Publish: back on the listing, 'Event published', the event in 'Hear it before you buy', linked to the actual version", async ({ page }) => {
   await openSignedIn(page, `/listings/${listingId}/events/new`);
   await waitUntilHydrated(publish(page));
@@ -199,7 +211,7 @@ test("Publish: back on the listing, 'Event published', the event in 'Hear it bef
   await screenshot(page, 40, "published");
 
   const { data } = await admin().from("listing_events").select("status, version_id, kind, description, onplan_event_id").eq("listing_id", listingId);
-  expect(data).toEqual([{ status: "published", version_id: V_HOMOGENIC_2017, kind: "demonstration", description: "Bring your headphones.", onplan_event_id: null }]);
+  expect(data).toEqual([{ status: "published", version_id: V_HOMOGENIC_2017, kind: "demonstration", description: "Bring your headphones.", onplan_event_id: expect.stringMatching(/^\d+$/) }]);
 
   await page.goto(`/versions/${V_HOMOGENIC_2017}`); // story 48: on the version page too
   await expect(page.getByRole("region", { name: "Hear it before you buy" })).toContainText("Homogenic on a Rega");

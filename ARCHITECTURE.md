@@ -50,6 +50,7 @@ lib/rules/                            ← business rules: pure functions, no dat
   albumSearch.ts · searchSuggestions.ts ← title/artist match, newest first; close titles (stories 1, 16)
   loginWindow.ts · login.ts · signUp.ts ← window titles, where to go after logging in, sign-up rules (stories 9, 27, 29)
   … one file per rule; the SPEC's Traceability table names each one
+lib/flows/                            ← steps that change both OnPlan and the database, in order: onplan.ts (story 55); server only
 lib/db/                               ← all database access (Supabase), one file per entity; server only
 lib/external/                         ← outside services, server only: albumDetails.ts (MusicBrainz, Wikipedia), itunes.ts (previews); answers kept for one day
 supabase/migrations/                  ← tables, 0001–0013 (described in docs/database.md)

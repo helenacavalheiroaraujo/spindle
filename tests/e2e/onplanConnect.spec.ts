@@ -110,19 +110,38 @@ test("not connected: the card comes after the addresses; a bad code is refused a
   expect(count).toBe(0); // nothing saved
 });
 
-test("a well-formed code connects as @onplan.demo, labelled illustrative; one link per seller", async ({ page }) => {
+test("a code OnPlan does not accept shows its message; nothing is saved", async ({ page }) => {
+  await openDetails(page);
+  await waitUntilHydrated(codeField(page));
+  for (const [code, message] of [
+    ["REFUSED1", "This code is wrong, expired or already used. Generate a new one in OnPlan."],
+    ["LINKED01", "This account is already connected to another OnPlan account."],
+    ["TOOMANY1", "Too many attempts. Wait a minute and try again."],
+    ["NOANSWER", "OnPlan did not answer. Nothing was changed. Try again."],
+  ]) {
+    await codeField(page).fill(code);
+    await card(page).getByRole("button", { name: "Connect" }).click();
+    await expect(card(page).getByRole("alert")).toHaveText(message, { timeout: 15000 });
+    await expect(codeField(page)).toHaveValue(code);
+  }
+  await screenshot(page, 55, "no-answer");
+  const { count } = await admin().from("onplan_links").select("seller_id", { count: "exact", head: true }).eq("seller_id", profileId);
+  expect(count).toBe(0);
+});
+
+test("a code OnPlan accepts connects as @sofia.sa, without 'Illustrative data'; one link per seller", async ({ page }) => {
   await openDetails(page);
   await waitUntilHydrated(codeField(page));
   await codeField(page).fill("7KQ2M9XP");
   await card(page).getByRole("button", { name: "Connect" }).click();
-  await expect(card(page)).toContainText("Connected as @onplan.demo");
-  await expect(card(page).getByText("Illustrative data", { exact: true })).toBeVisible();
+  await expect(card(page)).toContainText("Connected as @sofia.sa");
+  await expect(card(page).getByText("Illustrative data")).toHaveCount(0);
   await expect(codeField(page)).toHaveCount(0);
   await page.reload();
-  await expect(card(page)).toContainText("Connected as @onplan.demo"); // saved
+  await expect(card(page)).toContainText("Connected as @sofia.sa"); // saved
   await screenshot(page, 43, "connected");
-  const { data } = await admin().from("onplan_links").select("onplan_username").eq("seller_id", profileId);
-  expect(data).toEqual([{ onplan_username: "@onplan.demo" }]);
+  const { data } = await admin().from("onplan_links").select("onplan_username, onplan_user_id").eq("seller_id", profileId);
+  expect(data).toEqual([{ onplan_username: "@sofia.sa", onplan_user_id: 3 }]);
 });
 
 test("Disconnect asks first; Keep it keeps the link", async ({ page }) => {
@@ -135,7 +154,7 @@ test("Disconnect asks first; Keep it keeps the link", async ({ page }) => {
   await expect(win).not.toContainText("active event"); // no events: no line about them
   await win.getByRole("button", { name: "Keep it" }).click();
   await expect(win).toHaveCount(0);
-  await expect(card(page)).toContainText("Connected as @onplan.demo");
+  await expect(card(page)).toContainText("Connected as @sofia.sa");
 });
 
 test("Disconnect says how many events will be cancelled, cancels only those not started, back to Connect", async ({ page }) => {

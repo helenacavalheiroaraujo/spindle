@@ -30,6 +30,7 @@ function EventRow({ row }: { row: MyEventRow }) {
   // Already cancelled or started meanwhile: the list refreshes to the real status.
   useEffect(() => {
     if (state.status === "refused") router.refresh();
+    if (state.status === "not_linked") router.push("/account/details"); // "Connect OnPlan" (story 55)
   }, [state, router]);
 
   if (state.status === "failed" && dismissed !== state) {
@@ -74,6 +75,10 @@ function EventRow({ row }: { row: MyEventRow }) {
         >
           Cancel event
         </button>
+      )}
+
+      {state.error && (
+        <p role="alert" className="col-span-full mt-2 text-sm font-medium text-red-800">{state.error}</p>
       )}
 
       {confirming && (

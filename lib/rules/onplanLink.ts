@@ -1,9 +1,6 @@
 // Story 43 · Connect my OnPlan account: the code format, "connected or not" and the disconnect window's line.
 // Covered by tests/unit/onplanLink.test.ts. Texts from docs/design/onplan-connect-approved.html.
 
-// In this phase the code is not sent anywhere: a well-formed code links this fixed illustrative username.
-export const DEMO_ONPLAN_USERNAME = "@onplan.demo";
-
 export const CODE_FORMAT = "The code has 8 characters: capital letters and digits only.";
 
 // Exactly 8 capital letters and digits (as 7KQ2M9XP in the API contract). Nothing is corrected:

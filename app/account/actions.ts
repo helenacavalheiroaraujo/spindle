@@ -14,10 +14,10 @@ import { addReview } from "@/lib/db/reviews";
 import { isValidRating } from "@/lib/rules/sellerRating";
 import { saveRanking } from "@/lib/db/preferences";
 import { parsePriorities } from "@/lib/rules/priorities";
-import { connectOnplan, disconnectOnplan } from "@/lib/db/onplanLinks";
+import { cancelEvent, connect, disconnect } from "@/lib/flows/onplan";
+import { ALREADY_LINKED, failureMessage, REFUSED_CODE, type Failure } from "@/lib/rules/onplanAnswer";
 import { onplanCodeError } from "@/lib/rules/onplanLink";
 import { currentProfileId } from "@/lib/db/profiles";
-import { cancelListingEvent } from "@/lib/db/listingEvents";
 
 export type LogOutState = { failed: boolean };
 
@@ -180,55 +180,69 @@ export async function saveRankingAction(_prev: RankingState, form: FormData): Pr
   return { status: "done" };
 }
 
-// "Connect" (story 43): a well-formed code links the illustrative OnPlan username; nothing is sent to OnPlan in this phase.
-// "ready" with `error`: the code is refused (nothing saved). "failed": anything unexpected (the shared error with "Try again").
+// "Connect" (stories 43 and 55): a well-formed code is sent to OnPlan (POST /account-links).
+// "ready" with `error`: refused, with its message (nothing saved). "failed": anything else (the shared error with "Try again").
 export type OnplanConnectState = { status: "ready" | "done" | "failed"; error?: string };
 
 export async function connectOnplanAction(_prev: OnplanConnectState, form: FormData): Promise<OnplanConnectState> {
   const code = String(form.get("onplanCode") ?? "");
   const error = onplanCodeError(code);
   if (error) return { status: "ready", error };
+  let result: Awaited<ReturnType<typeof connect>>;
   try {
     const user = await currentUser();
     if (!user) return { status: "failed" };
-    await connectOnplan(user.id, user.name);
+    result = await connect(user.id, user.name, code);
   } catch {
     return { status: "failed" };
   }
+  if (result === "invalid_code") return { status: "ready", error: REFUSED_CODE };
+  if (result === "already_linked") return { status: "ready", error: ALREADY_LINKED };
+  if (result !== "done") return refused(result);
   revalidatePath("/account/details");
   revalidatePath("/listings/[listingId]/events/new", "page"); // connecting from there shows the form (story 40)
   return { status: "done" };
 }
 
-// "Disconnect" (story 43): cancels the seller's events that have not started and removes the link, all or nothing.
-export type OnplanDisconnectState = { status: "ready" | "done" | "failed" };
+function refused(failure: Failure): { status: "ready" | "failed"; error?: string } {
+  const message = failureMessage(failure);
+  return message ? { status: "ready", error: message } : { status: "failed" };
+}
+
+// "Disconnect" (stories 43 and 55): cancels the seller's events that have not started, on OnPlan and here, then
+// removes the link. "ready" with `error`: OnPlan did not do it, nothing changed here.
+export type OnplanDisconnectState = { status: "ready" | "done" | "failed"; error?: string };
 
 export async function disconnectOnplanAction(_prev: OnplanDisconnectState): Promise<OnplanDisconnectState> {
+  let result: "done" | Failure;
   try {
-    const userId = await currentUserId();
-    if (!userId) return { status: "failed" };
-    await disconnectOnplan(userId);
+    const [userId, sellerId] = await Promise.all([currentUserId(), currentProfileId()]);
+    if (!userId || !sellerId) return { status: "failed" };
+    result = await disconnect(userId, sellerId);
   } catch {
     return { status: "failed" };
   }
+  if (result !== "done") return refused(result);
   revalidatePath("/", "layout"); // the cancelled events leave the Events page, version and listing pages
   return { status: "done" };
 }
 
-// "Cancel event" (story 40): the event becomes "Cancelled" and buyers no longer see it. Only the seller's own event,
-// only while it is published and has not started. "refused": that is no longer so (cancelled in another tab, or it has
-// started): the tab refreshes to the real status. "failed": anything unexpected (the shared error with "Try again").
-export type CancelEventState = { status: "ready" | "done" | "refused" | "failed" };
+// "Cancel event" (stories 40 and 55): cancelled on OnPlan first, then here. Only the seller's own event, only while
+// it is published and has not started. "refused": that is no longer so: the tab refreshes to the real status.
+// "not_linked": OnPlan has no link any more → Account details, "Connect OnPlan". "ready" with `error`: nothing changed.
+export type CancelEventState = { status: "ready" | "done" | "refused" | "not_linked" | "failed"; error?: string };
 
 export async function cancelEventAction(eventId: string, _prev: CancelEventState): Promise<CancelEventState> {
-  let result: "cancelled" | "not_your_event";
+  let result: Awaited<ReturnType<typeof cancelEvent>>;
   try {
-    const sellerId = await currentProfileId();
-    if (!sellerId) return { status: "failed" };
-    result = await cancelListingEvent(sellerId, eventId);
+    const [userId, sellerId] = await Promise.all([currentUserId(), currentProfileId()]);
+    if (!userId || !sellerId) return { status: "failed" };
+    result = await cancelEvent(userId, sellerId, eventId);
   } catch {
     return { status: "failed" };
   }
+  if (result !== "cancelled" && result !== "not_your_event" && result !== "not_linked") return refused(result);
   revalidatePath("/", "layout"); // the Events tab and its count, and the buyer's pages (listing, version, /events)
+  if (result === "not_linked") return { status: "not_linked" };
   return { status: result === "cancelled" ? "done" : "refused" };
 }

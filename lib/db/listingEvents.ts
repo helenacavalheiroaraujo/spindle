@@ -65,6 +65,7 @@ export async function createListingEvent(
   sellerId: string,
   listingId: string,
   e: NewEvent,
+  onplanEventId: string,
 ): Promise<{ eventId: string } | { refusal: CreateRefusal }> {
   const { data, error } = await db().rpc("create_listing_event", {
     p_seller_id: sellerId,
@@ -74,6 +75,7 @@ export async function createListingEvent(
     p_starts_at: e.startsAt,
     p_place: e.place,
     p_description: e.description,
+    p_onplan_event_id: onplanEventId,
   });
   if (error) {
     const refusal = CREATE_REFUSALS.find((code) => error.message === code);
@@ -81,6 +83,59 @@ export async function createListingEvent(
     throw new Error(`Could not create the event: ${error.message}`);
   }
   return { eventId: data as string };
+}
+
+// The same refusals, before calling OnPlan (story 55). Returns the pressing the event is about.
+export async function checkNewListingEvent(
+  sellerId: string,
+  listingId: string,
+  startsAt: string,
+): Promise<{ versionId: string } | { refusal: CreateRefusal }> {
+  const { data, error } = await db().rpc("check_new_listing_event", {
+    p_seller_id: sellerId,
+    p_listing_id: listingId,
+    p_starts_at: startsAt,
+  });
+  if (error) {
+    const refusal = CREATE_REFUSALS.find((code) => error.message === code);
+    if (refusal) return { refusal };
+    throw new Error(`Could not check the event: ${error.message}`);
+  }
+  return { versionId: data as string };
+}
+
+// Every OnPlan event id already saved, of any seller.
+export async function getSavedOnplanEventIds(): Promise<Set<string>> {
+  const result = await db().from("listing_events").select("onplan_event_id").not("onplan_event_id", "is", null);
+  if (result.error) throw result.error;
+  return new Set((result.data ?? []).map((r) => r.onplan_event_id as string));
+}
+
+// The seller's own published event that has not started (as cancel_listing_event), or null.
+export async function getCancellableEvent(sellerId: string, eventId: string): Promise<{ onplanEventId: string | null } | null> {
+  const { data, error } = await db()
+    .from("listing_events")
+    .select("onplan_event_id, listings!inner (seller_id)")
+    .eq("id", eventId)
+    .eq("listings.seller_id", sellerId)
+    .eq("status", "published")
+    .gt("starts_at", new Date().toISOString())
+    .maybeSingle();
+  if (error) throw new Error(`Could not load the event: ${error.message}`);
+  return data ? { onplanEventId: data.onplan_event_id } : null;
+}
+
+// OnPlan ids of the events "Disconnect" cancels (as disconnect_onplan).
+export async function getUpcomingOnplanEventIds(sellerId: string): Promise<string[]> {
+  const result = await db()
+    .from("listing_events")
+    .select("onplan_event_id, listings!inner (seller_id)")
+    .eq("listings.seller_id", sellerId)
+    .eq("status", "published")
+    .gt("starts_at", new Date().toISOString())
+    .not("onplan_event_id", "is", null);
+  if (result.error) throw result.error;
+  return (result.data ?? []).map((r) => r.onplan_event_id as string);
 }
 
 // "cancelled", or "not_your_event" when it is not the seller's, already cancelled or already started (nothing changes).

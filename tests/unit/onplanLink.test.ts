@@ -1,6 +1,6 @@
 // Decision tables from story 43: connect my OnPlan account.
 import { describe, expect, it } from "vitest";
-import { CODE_FORMAT, DEMO_ONPLAN_USERNAME, disconnectWarning, onplanCard, onplanCodeError } from "@/lib/rules/onplanLink";
+import { CODE_FORMAT, disconnectWarning, onplanCard, onplanCodeError } from "@/lib/rules/onplanLink";
 
 describe("onplanCodeError", () => {
   it.each([
@@ -25,7 +25,7 @@ describe("onplanCodeError", () => {
 describe("onplanCard", () => {
   it.each([
     [null, { connected: false }],
-    [{ username: DEMO_ONPLAN_USERNAME }, { connected: true, username: "@onplan.demo" }],
+    [{ username: "@sofia.sa" }, { connected: true, username: "@sofia.sa" }],
   ])("%j", (link, expected) => {
     expect(onplanCard(link)).toEqual(expected);
   });

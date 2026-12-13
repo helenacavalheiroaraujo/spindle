@@ -106,6 +106,10 @@ export function EventForm({ listingId, preview }: { listingId: string; preview: 
         {errors.description && <p id="description-error" className="mt-1 text-sm font-medium text-red-800">{errors.description}</p>}
       </div>
 
+      {state.message && (
+        <p role="alert" className="mt-4 text-sm font-medium text-red-800">{state.message}</p>
+      )}
+
       <button type="submit" disabled={pending} className="mt-5 min-h-12 w-full rounded-full bg-navy px-6 font-semibold text-cream lg:w-auto">
         Publish event
       </button>

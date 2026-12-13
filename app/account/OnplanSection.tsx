@@ -90,10 +90,7 @@ function Connected({ username, activeEvents }: { username: string; activeEvents:
       {pending && <LoadingMask label="Disconnecting…" />}
       <h2 className="font-heading text-2xl leading-tight">OnPlan</h2>
       <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <div className="flex-1">
-          <p>Connected as <b>{username}</b></p>
-          <span className="mt-1.5 inline-block rounded-full border border-line px-2.5 py-0.5 text-sm text-navy/70">Illustrative data</span>
-        </div>
+        <p className="flex-1">Connected as <b>{username}</b></p>
         <button
           type="button"
           onClick={() => setConfirming(true)}
@@ -102,6 +99,10 @@ function Connected({ username, activeEvents }: { username: string; activeEvents:
           Disconnect
         </button>
       </div>
+
+      {state.error && (
+        <p role="alert" className="mt-3 text-sm font-medium text-red-800">{state.error}</p>
+      )}
 
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/50 px-4">
