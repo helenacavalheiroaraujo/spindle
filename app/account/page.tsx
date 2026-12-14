@@ -25,7 +25,7 @@ export default async function OrdersTab() {
   }
 
   return (
-    <div className="lg:max-w-[820px]">
+    <div>
       {onItsWay.length > 0 && (
         <section aria-label="On its way" className="mt-6">
           <h2 className="font-heading text-3xl leading-tight">On its way</h2>

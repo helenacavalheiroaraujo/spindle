@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-14 — Account aligned with the header
+- **Decision:** on desktop, Your account (profile, tabs and content) spans the 72 rem page, on the same edges as the header; phone is unchanged. On desktop, the events list takes the height left under the tabs and scrolls by itself.
+- **Why:** owner's choice: it makes more sense aligned with the header.
+- **Consequence:** replaces the centred 820 px account column of 2026-12-13.
+
 ## 2026-12-14 — My events: status band cards
 - **Decision:** each card in the Events tab has a status band on top with the status, date and time; bigger cover and text; published has a navy border, cancelled a dashed border and a grey cover; no faded text and no traffic-light colours. The type moves to the record line.
 - **Why:** the owner found the cards hard to read and the statuses alike (option 2 of 3).

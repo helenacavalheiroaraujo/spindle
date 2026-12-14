@@ -11,8 +11,9 @@ import type { MyEventRow } from "@/lib/rules/accountEvents";
 import { cancelEventAction, type CancelEventState } from "../actions";
 
 export function MyEvents({ rows }: { rows: MyEventRow[] }) {
+  // Desktop: the list takes the height left under the tabs, then scrolls by itself.
   return (
-    <ul aria-label="Your events" className="mt-3 grid gap-3">
+    <ul aria-label="Your events" className="mt-3 grid gap-3 lg:max-h-[calc(100dvh-17rem)] lg:overflow-y-auto">
       {rows.map((r) => (
         <EventRow key={r.id} row={r} />
       ))}
