@@ -28,7 +28,7 @@ export type MyEventRow = {
   place: string;
   coverUrl: string | null;
   canCancel: boolean; // only "Published" (published and not started)
-  greyed: boolean; // "Cancelled" and "Past"
+  greyed: boolean; // "Cancelled" and "Past": over, with no action
 };
 
 const KIND: Record<ListingEventKind, string> = {

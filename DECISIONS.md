@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-14 — My events: status band cards
+- **Decision:** each card in the Events tab has a status band on top with the status, date and time; bigger cover and text; published has a navy border, cancelled a dashed border and a grey cover; no faded text and no traffic-light colours. The type moves to the record line.
+- **Why:** the owner found the cards hard to read and the statuses alike (option 2 of 3).
+- **Links:** story 40; replaces the look in `docs/design/account-events-approved.html`.
+
 ## 2026-12-13 — Narrow screens centred
 - **Decision:** on desktop, every narrow column (42, 48 and 28 rem) is centred under the header; wide pages and phone are unchanged.
 - **Why:** owner's choice, 13 Dec 2026: the narrow screens sat off centre.

@@ -1,7 +1,8 @@
 "use client";
-// Story 40 · the list in the Events tab. Each row: the record's cover, "[type] · [status]", the title, "[album] · [version]",
-// "[day date] · [time] · [place]". Published and not started: an outlined "Cancel event", which asks first.
-// Cancelled and past rows are greyed, with their word and no button: the status is never colour alone.
+// Story 40 · the list in the Events tab. Each card has a status band on top ("[status] · [day date] · [time]"), then the
+// record's cover, the title, the place and "[album] · [version] · [type]". Published and not started: navy border and an
+// outlined "Cancel event", which asks first. Cancelled: dashed border, grey cover. Past: plain. Cancelled and past have no
+// button. Text is always at full strength and the status is a word, never colour alone.
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ErrorScreen } from "@/components/ErrorScreen";
@@ -11,7 +12,7 @@ import { cancelEventAction, type CancelEventState } from "../actions";
 
 export function MyEvents({ rows }: { rows: MyEventRow[] }) {
   return (
-    <ul aria-label="Your events" className="mt-2 grid gap-2.5">
+    <ul aria-label="Your events" className="mt-3 grid gap-3">
       {rows.map((r) => (
         <EventRow key={r.id} row={r} />
       ))}
@@ -20,6 +21,13 @@ export function MyEvents({ rows }: { rows: MyEventRow[] }) {
 }
 
 const initial: CancelEventState = { status: "ready" };
+
+// The card's look for each status (status band, chosen 14 Dec 2026). No traffic-light colours.
+const LOOK = {
+  Published: { card: "border-2 border-navy bg-white", band: "bg-navy text-cream" },
+  Cancelled: { card: "border-2 border-dashed border-brown bg-cream", band: "bg-sand text-brown" },
+  Past: { card: "border border-line bg-white/70", band: "bg-line text-navy" },
+} as const;
 
 function EventRow({ row }: { row: MyEventRow }) {
   const router = useRouter();
@@ -42,43 +50,42 @@ function EventRow({ row }: { row: MyEventRow }) {
   }
 
   return (
-    <li
-      aria-label={row.title}
-      className={`relative grid grid-cols-[3.5rem_1fr] gap-x-3 rounded-2xl border border-line bg-white/70 p-3.5 lg:grid-cols-[3.5rem_1fr_auto] lg:items-center ${row.greyed ? "opacity-60" : ""}`}
-    >
+    <li aria-label={row.title} className={`relative overflow-hidden rounded-2xl ${LOOK[row.pill].card}`}>
       {pending && <LoadingMask label="Cancelling…" />}
-      {row.coverUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={row.coverUrl} alt="" className="h-14 w-14 rounded-lg border border-line object-cover" />
-      ) : (
-        <span aria-hidden className="h-14 w-14 rounded-lg border border-line bg-line" />
-      )}
-      <div className="min-w-0">
-        <p className="text-sm text-navy/70">
-          {row.kind} ·{" "}
-          <span className="inline-block rounded-full border border-line px-2 text-xs font-semibold text-navy">{row.pill}</span>
-        </p>
-        <h2 className="font-heading text-xl leading-tight">{row.title}</h2>
-        <p className="text-sm text-navy/70">
-          {row.record}
-          <span className="hidden lg:inline"> · </span>
-          <span className="block lg:inline">
-            <time dateTime={row.startsAt}>{row.when}</time> · {row.place}
-          </span>
-        </p>
+      <p className={`px-4 py-2 font-semibold ${LOOK[row.pill].band}`}>
+        {row.pill} · <time dateTime={row.startsAt}>{row.when}</time>
+      </p>
+      <div className="grid grid-cols-[5.5rem_1fr] items-center gap-x-4 p-4 lg:grid-cols-[5.5rem_1fr_auto]">
+        {row.coverUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={row.coverUrl}
+            alt=""
+            className={`h-22 w-22 rounded-lg border border-line object-cover ${row.pill === "Cancelled" ? "grayscale" : ""}`}
+          />
+        ) : (
+          <span aria-hidden className="h-22 w-22 rounded-lg border border-line bg-line" />
+        )}
+        <div className="min-w-0">
+          <h2 className="font-heading text-2xl leading-tight">{row.title}</h2>
+          <p className="mt-1">{row.place}</p>
+          <p>
+            {row.record} · {row.kind}
+          </p>
+        </div>
+        {row.canCancel && (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="col-span-full mt-3 min-h-11 justify-self-start rounded-full border border-navy bg-white px-5 font-semibold lg:col-span-1 lg:mt-0"
+          >
+            Cancel event
+          </button>
+        )}
       </div>
-      {row.canCancel && (
-        <button
-          type="button"
-          onClick={() => setConfirming(true)}
-          className="col-start-2 mt-2 min-h-11 justify-self-start rounded-full border border-navy px-5 font-semibold lg:col-start-3 lg:mt-0"
-        >
-          Cancel event
-        </button>
-      )}
 
       {state.error && (
-        <p role="alert" className="col-span-full mt-2 text-sm font-medium text-red-800">{state.error}</p>
+        <p role="alert" className="px-4 pb-4 text-sm font-medium text-red-800">{state.error}</p>
       )}
 
       {confirming && (
