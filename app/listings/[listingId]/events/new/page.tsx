@@ -31,10 +31,10 @@ export default async function NewEventPage({ params }: { params: Promise<{ listi
     sellerName: (await getProfileName(user.id)) ?? "you",
   };
   return (
-    // Not connected: the full page width for the OnPlan card; the form keeps its narrow column.
-    <main className={`px-4 pb-16 page-main ${connected ? "page-form" : ""}`}>
+    // Not connected: the full page width for the OnPlan card; the form keeps its narrow column, on the header's left edge.
+    <main className={`px-4 pb-16 page-main`}>
       <Header />
-      <div>
+      <div className={connected ? "max-w-[28rem]" : ""}>
         {connected && <BackLink href={`/listings/${listingId}`}>Back to your listing</BackLink>}
         <h1 className={`font-heading text-4xl leading-tight ${connected ? "mt-4" : "mt-6"}`}>Create a listening event</h1>
         <p className="mt-1 text-navy/70">

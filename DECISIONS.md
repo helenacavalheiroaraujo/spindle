@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-15 — Create-event form aligned with the header
+- **Decision:** on desktop, "Create a listening event" (back link, title and form) starts on the same left edge as the header; the form keeps its 28 rem width. Phone is unchanged.
+- **Why:** owner's choice: same as the other screens aligned with the header.
+- **Consequence:** replaces the centred 28 rem column on this screen only.
+
 ## 2026-12-15 — Sell search aligned with the header
 - **Decision:** on desktop, "Which record are you selling?" (title, text and search box) starts on the same left edge as the header, like the account screens; phone is unchanged.
 - **Why:** owner's choice: it should be aligned with the header like the other screens.
