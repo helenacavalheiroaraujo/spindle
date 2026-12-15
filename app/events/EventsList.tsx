@@ -39,7 +39,7 @@ function Row({ c, isNext }: { c: EventCell; isNext: boolean }) {
         <p className="text-sm text-navy/80 lg:text-[15px]">
           {c.dayTime} · {c.place}
         </p>
-        <p className="mt-1 text-sm font-semibold lg:text-[15px]">{c.going}</p>
+        <p className="mt-2 inline-flex min-h-8 items-center rounded-full bg-navy px-3.5 text-base font-bold text-cream lg:min-h-9 lg:text-lg">{c.going}</p>
       </div>
       <div className="col-start-3 flex flex-col items-start lg:col-start-4 lg:items-end">
         <Link href={c.recordHref} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 lg:text-[15px]">

@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-15 — Events page: the "going" count stands out
+- **Decision:** on the Events page, the number of people going is a navy pill with cream bold text, bigger than the rest of the card text. Same words ("N going").
+- **Why:** owner's choice: the count should have more prominence.
+- **Consequence:** replaces the small semibold text line of story 45.
+
 ## 2026-12-15 — Create-event form aligned with the header
 - **Decision:** on desktop, "Create a listening event" (back link, title and form) starts on the same left edge as the header; the form keeps its 28 rem width. Phone is unchanged.
 - **Why:** owner's choice: same as the other screens aligned with the header.
