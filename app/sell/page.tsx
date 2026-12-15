@@ -8,7 +8,7 @@ import { SignInRequired } from "@/components/SignInRequired";
 export default async function SellSearchPage() {
   if (!(await currentUserId())) return <SignInRequired path="/sell" />; // story 29
   return (
-    <main className="px-4 pb-16 page-main page-narrow">
+    <main className="px-4 pb-16 page-main">
       <Header />
       <h1 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">Which record are you selling?</h1>
       <p className="mt-2 text-base">Find the album, then pick your exact version. 0% commission.</p>

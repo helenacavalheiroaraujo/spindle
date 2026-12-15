@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-15 — Sell search aligned with the header
+- **Decision:** on desktop, "Which record are you selling?" (title, text and search box) starts on the same left edge as the header, like the account screens; phone is unchanged.
+- **Why:** owner's choice: it should be aligned with the header like the other screens.
+- **Consequence:** replaces the centred 42 rem column on this screen only.
+
 ## 2026-12-14 — Account aligned with the header
 - **Decision:** on desktop, Your account (profile, tabs and content) spans the 72 rem page, on the same edges as the header; phone is unchanged. On desktop, the events list takes the height left under the tabs and scrolls by itself.
 - **Why:** owner's choice: it makes more sense aligned with the header.
