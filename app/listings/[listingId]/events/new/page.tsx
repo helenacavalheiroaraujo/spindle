@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { Header } from "@/components/Header";
-import { BackLink } from "@/components/BackLink";
 import { SignInRequired } from "@/components/SignInRequired";
 import { getListingCheck } from "@/lib/db/listings";
 import { getOnplanLink } from "@/lib/db/onplanLinks";
@@ -31,12 +30,11 @@ export default async function NewEventPage({ params }: { params: Promise<{ listi
     sellerName: (await getProfileName(user.id)) ?? "you",
   };
   return (
-    // Not connected: the full page width for the OnPlan card; the form keeps its narrow column, on the header's left edge.
+    // Not connected: the full page width for the OnPlan card; the form too (owner's choice, 15 Dec 2026).
     <main className={`px-4 pb-16 page-main`}>
       <Header />
-      <div className={connected ? "max-w-[28rem]" : ""}>
-        {connected && <BackLink href={`/listings/${listingId}`}>Back to your listing</BackLink>}
-        <h1 className={`font-heading text-4xl leading-tight ${connected ? "mt-4" : "mt-6"}`}>Create a listening event</h1>
+      <div>
+        <h1 className="mt-6 font-heading text-4xl leading-tight">Create a listening event</h1>
         <p className="mt-1 text-navy/70">
           {l.albumTitle} · {l.actualVersionName}
         </p>

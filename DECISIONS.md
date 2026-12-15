@@ -9,9 +9,9 @@
 - **Consequence:** replaces the small semibold text line of story 45.
 
 ## 2026-12-15 — Create-event form aligned with the header
-- **Decision:** on desktop, "Create a listening event" (back link, title and form) starts on the same left edge as the header; the form keeps its 28 rem width. Phone is unchanged.
-- **Why:** owner's choice: same as the other screens aligned with the header.
-- **Consequence:** replaces the centred 28 rem column on this screen only.
+- **Decision:** on desktop, "Create a listening event" (title and form) spans the 72 rem page, on the same edges as the header. The "Back to your listing" link is removed. Phone is unchanged.
+- **Why:** owner's choice: same as the other screens aligned with the header; no back link.
+- **Consequence:** replaces the centred 28 rem column of this screen, and the back link of story 40.
 
 ## 2026-12-15 — Sell search aligned with the header
 - **Decision:** on desktop, "Which record are you selling?" (title, text and search box) starts on the same left edge as the header, like the account screens; phone is unchanged.
