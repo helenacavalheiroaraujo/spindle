@@ -1,0 +1,1259 @@
+Spindle end-to-end run (Playwright, npx playwright test), 20 Dec 2026
+Code: commit 3dd5c6c, working tree clean. Result: 545 passed, 0 failed, 37 skipped (23.1 min, 582 runs, phone and desktop).
+Before this run, 6 demo-script listings were set to removed in the database (DECISIONS.md, 20 Dec 2026).
+
+
+Running 582 tests using 1 worker
+
+  ✓    1 [phone] › tests/e2e/account.spec.ts:63:1 › addresses: empty at first, billing same as delivery is ticked, an incomplete address is refused (3.7s)
+  ✓    2 [phone] › tests/e2e/account.spec.ts:74:1 › addresses: the delivery address is saved and is still there after a reload (2.8s)
+  ✓    3 [phone] › tests/e2e/account.spec.ts:86:1 › addresses: a different billing address is saved; ticking 'same as delivery' again removes it (3.8s)
+  ✓    4 [phone] › tests/e2e/account.spec.ts:108:1 › the checkout starts with the saved delivery address (1.0s)
+  ✓    5 [phone] › tests/e2e/account.spec.ts:116:1 › password: empty, too short and wrong current password are refused with their messages (2.3s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+  ✓    6 [phone] › tests/e2e/account.spec.ts:135:1 › password: changed, then only the new one logs in (3.8s)
+  ✓    7 [phone] › tests/e2e/accountMenu.spec.ts:55:1 › the pill: initials, first name on desktop only, and ▾; at least 44 px tall (6.8s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓    8 [phone] › tests/e2e/accountMenu.spec.ts:67:1 › the card shows name, email, the three links and Log out; Esc, a tap outside and a choice close it; after Esc the focus returns to the pill (7.5s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+  ✓    9 [phone] › tests/e2e/accountMenu.spec.ts:109:5 › each link opens its tab › Orders → /account/orders (6.3s)
+  ✓   10 [phone] › tests/e2e/accountMenu.spec.ts:109:5 › each link opens its tab › For sale → /account/for-sale (6.7s)
+  ✓   11 [phone] › tests/e2e/accountMenu.spec.ts:109:5 › each link opens its tab › Account details → /account/details (6.9s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   12 [phone] › tests/e2e/accountMenu.spec.ts:123:1 › Log out on an album page: the user stays on the same page, signed out (9.3s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account/details. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account/details. Falling back to browser navigation. TypeError: Load failed
+  ✓   13 [phone] › tests/e2e/accountMenu.spec.ts:135:1 › Log out on a page that needs an account: the user goes to the home page (2.8s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+  ✓   14 [phone] › tests/e2e/accountMenu.spec.ts:143:1 › a long first name is cut with … and the header keeps its height (7.1s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+  ✓   15 [phone] › tests/e2e/accountPriorities.spec.ts:52:1 › no saved ranking → the account page has no buying priorities section (2.4s)
+  ✓   16 [phone] › tests/e2e/accountPriorities.spec.ts:60:1 › a saved ranking is listed on the account page in saved order, numbered from 1 (1.3s)
+  ✓   17 [phone] › tests/e2e/accountTabs.spec.ts:75:1 › Your account opens with the profile header and the Orders tab; no orders → 'No orders yet' and a link to search (2.0s)
+  ✓   18 [phone] › tests/e2e/accountTabs.spec.ts:88:1 › For sale with no listings: 'Nothing for sale yet' and 'Sell a record' (1.6s)
+  ✓   19 [phone] › tests/e2e/accountTabs.spec.ts:97:1 › Account details: no saved ranking → no buying priorities; password, addresses and Log out at the bottom; no name or email list (973ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓   20 [phone] › tests/e2e/accountTabs.spec.ts:108:1 › For sale shows the listings with counts; a price is edited as in story 8; reloading keeps the tab (3.5s)
+  ✓   21 [phone] › tests/e2e/accountTabs.spec.ts:153:1 › an old /my-listings link opens the For sale tab (2.4s)
+  -   22 [phone] › tests/e2e/accountTabs.spec.ts:161:1 › /account/orders is the Orders tab; tabs work with the keyboard
+  ✓   23 [phone] › tests/e2e/accountTabs.spec.ts:181:1 › tap targets of the tabs are at least 44 px tall (1.2s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   24 [phone] › tests/e2e/afterOrder.spec.ts:107:1 › one record: Pay → 'Order placed' with See my orders and Back to the home page; each opens its page (4.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   25 [phone] › tests/e2e/afterOrder.spec.ts:129:1 › cart with two records: Pay → 'Order placed' with the total, the two buttons and one card per record; Back to the home page (4.0s)
+  ✓   26 [phone] › tests/e2e/albumDetails.spec.ts:8:1 › Kind of Blue (no listings): still says nobody is selling it, and shows release date, label, musician and tracks (2.7s)
+  ✓   27 [phone] › tests/e2e/albumPage.spec.ts:12:1 › signed out, an album on sale shows 'Help me choose a version', visible without scrolling, leading to the priorities (3.4s)
+  ✓   28 [phone] › tests/e2e/albumPage.spec.ts:29:1 › MusicBrainz has no tracks: the track list comes from the earliest version, without Bonus tracks (2.5s)
+  ✓   29 [phone] › tests/e2e/albumPage.spec.ts:37:1 › an album with no listings keeps the story 21 message and has no action button (2.9s)
+  ✓   30 [phone] › tests/e2e/albumPage.spec.ts:45:1 › an album not in the demo has no page (433ms)
+  ✓   31 [phone] › tests/e2e/albumPreview.spec.ts:11:1 › Ziggy Stardust: play Starman, then Five Years stops Starman; unmatched track has no button (4.1s)
+  ✓   32 [phone] › tests/e2e/albumPreview.spec.ts:45:1 › iTunes does not answer: no play buttons and no line, the rest of the album page stays (2.4s)
+  ✓   33 [phone] › tests/e2e/artistPage.spec.ts:6:1 › Radiohead: the banner, the albums newest first, and the same rows as the genre page (3.0s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓   34 [phone] › tests/e2e/artistPage.spec.ts:22:1 › an album nobody sells opens its 'Nobody is selling' page, as on the genre page (3.1s)
+  ✓   35 [phone] › tests/e2e/artistPage.spec.ts:31:1 › David Bowie shows every album, Let's Dance (Soul and funk) included, under Rock (4.4s)
+  ✓   36 [phone] › tests/e2e/artistPage.spec.ts:42:1 › an unknown artist is not found (592ms)
+  ✓   37 [phone] › tests/e2e/artistPage.spec.ts:47:1 › Photo credits: from the artist page to the credits, 11 artists alphabetical, each linked, and the endorsement line (5.4s)
+  -   38 [phone] › tests/e2e/artistPage.spec.ts:63:1 › desktop: the footer's Photo credits opens the credits page
+  ✓   39 [phone] › tests/e2e/artistsPage.spec.ts:19:1 › 'Artists' in the menu opens /artists, selected there; no panel opens (1.3s)
+  ✓   40 [phone] › tests/e2e/artistsPage.spec.ts:28:1 › the page: heading, count, the pills in order and the 11 artists alphabetically, each with photo and line (1.3s)
+  ✓   41 [phone] › tests/e2e/artistsPage.spec.ts:42:1 › phone: 3 artists per row (1.0s)
+  ✓   42 [phone] › tests/e2e/artistsPage.spec.ts:50:1 › a pill shows only that genre's artists; the count line keeps the total (1.1s)
+  ✓   43 [phone] › tests/e2e/artistsPage.spec.ts:59:1 › choosing an artist opens their page; 'Artists' stays selected (1.7s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   44 [phone] › tests/e2e/cancelOrder.spec.ts:109:1 › a 'Paid' order shows 'Cancel order'; 'Keep order' and Esc close the box and change nothing (3.7s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   45 [phone] › tests/e2e/cancelOrder.spec.ts:128:1 › cancelling moves the order to 'Cancelled', greyed, with no steps and no buttons; the message stays; the record is on sale again and can be bought (5.5s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   46 [phone] › tests/e2e/cancelOrder.spec.ts:185:1 › a 'Seller paid' order has no 'Cancel order' (2.7s)
+  ✓   47 [phone] › tests/e2e/cancelOrder.spec.ts:194:1 › confirmed in another tab: cancelling changes nothing and says 'This order can no longer be cancelled.' (3.8s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account. Falling back to browser navigation. TypeError: Load failed
+  ✓   48 [phone] › tests/e2e/cancelOrder.spec.ts:209:1 › cancelling: 'Cancelling…' while it saves; if it fails, an error screen with 'Try again' and the order unchanged (4.1s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   49 [phone] › tests/e2e/cart.spec.ts:141:1 › Add to cart on a green listing: 'Added to your cart' with View cart, the record is in the cart, and the header counts it (6.3s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   50 [phone] › tests/e2e/cart.spec.ts:162:1 › Add to cart on the list of a version, beside Buy (3.0s)
+  ✓   51 [phone] › tests/e2e/cart.spec.ts:173:1 › signed out: Add to cart asks to log in, and after logging in the record is in the cart (2.8s)
+  ✓   52 [phone] › tests/e2e/cart.spec.ts:189:1 › a red listing, a sold listing and the seller's own listing cannot be added (5.3s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   53 [phone] › tests/e2e/cart.spec.ts:210:1 › the cart: records, prices, total €34.90 for one record and €71.80 for €28 and €30; Remove recalculates (5.4s)
+  ✓   54 [phone] › tests/e2e/cart.spec.ts:240:1 › an empty cart says so, with a link to search; the header shows no number (1.7s)
+  ✓   55 [phone] › tests/e2e/cart.spec.ts:249:1 › the menu: the Cart cell with the number of records in the phone drawer (4.0s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓   56 [phone] › tests/e2e/cart.spec.ts:263:1 › a record sold to someone else while in the cart stays greyed with a message; the total and the header count skip it; Go to checkout waits until it is removed (story 35, bug 33) (7.5s)
+  ✓   57 [phone] › tests/e2e/cart.spec.ts:301:1 › a cart with only a sold record: Go to checkout is greyed and the total is €0.00 (story 35) (2.9s)
+  ✓   58 [phone] › tests/e2e/cart.spec.ts:310:1 › a record removed by its seller: tag 'No longer available' and its own message (story 35) (3.4s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   59 [phone] › tests/e2e/cart.spec.ts:319:1 › the name and the cover of a record in the cart open its listing (bug 35) (3.6s)
+  ✓   60 [phone] › tests/e2e/cart.spec.ts:328:1 › Buy now with other records in the cart says it buys only this one; without a cart, no notice (bug 37) (3.3s)
+  ✓   61 [phone] › tests/e2e/cart.spec.ts:340:1 › checkout: the address is typed once; Pay creates one order for each record, 'Paid · waiting for the seller', the listings are sold and the cart is empty (7.7s)
+  -   62 [phone] › tests/e2e/cart.spec.ts:380:1 › desktop: the cart checkout and the cart show the navy row only, no cream strip and no search (story 38, was bug 31)
+  ✓   63 [phone] › tests/e2e/cart.spec.ts:393:1 › a record sold between opening the checkout and paying: nothing is paid, it stays in the cart greyed, with a message (story 35) (5.0s)
+  ✓   64 [phone] › tests/e2e/cart.spec.ts:412:1 › checkout of an empty cart goes back to the cart; signed out, the cart asks to log in and comes back (1.6s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓   65 [phone] › tests/e2e/changePriorities.spec.ts:57:1 › Change → move Sound up → Save my order: the new order is shown, saved and used by the next recommendation (6.8s)
+  ✓   66 [phone] › tests/e2e/changePriorities.spec.ts:84:1 › Add a missing option puts it at the end; one Add line per missing option (2.4s)
+  ✓   67 [phone] › tests/e2e/changePriorities.spec.ts:100:1 › Cancel keeps the saved order as it was (1.5s)
+  ✓   68 [phone] › tests/e2e/checkout.spec.ts:101:1 › signed out: Buy on a green listing asks to log in, then lands on its checkout (2.4s)
+  ✓   69 [phone] › tests/e2e/checkout.spec.ts:110:1 › signed out: Continue to checkout after the yellow warning asks to log in, then lands on its checkout (2.4s)
+  ✓   70 [phone] › tests/e2e/checkout.spec.ts:118:1 › signed in: a red listing never reaches the checkout; the same listing under its actual version does (2.7s)
+  -   71 [phone] › tests/e2e/checkout.spec.ts:129:1 › desktop: the checkout shows the navy row only, no cream strip and no search (story 38, was bug 31)
+  ✓   72 [phone] › tests/e2e/checkout.spec.ts:140:1 › signed in: the checkout of my own listing goes back to the listing with a notice, and has no Buy button (bug 12) (2.2s)
+  ✓   73 [phone] › tests/e2e/checkout.spec.ts:165:1 › checkout: fee and total before paying; Pay waits for a full address; no card or bank details (851ms)
+  ✓   74 [phone] › tests/e2e/checkout.spec.ts:216:1 › Pay: the order is created as 'Paid · waiting for the seller'; the listing is sold, gone from the list and cannot be bought again (4.5s)
+  ✓   75 [phone] › tests/e2e/checkout.spec.ts:270:1 › sold while the buyer is on the checkout: 'Sorry, this record was just sold' and no order (1.3s)
+  ✓   76 [phone] › tests/e2e/compare.spec.ts:16:1 › recommendation → Compare pressings → recommended version first, then the next best (4.5s)
+  ✓   77 [phone] › tests/e2e/compare.spec.ts:33:1 › rows: the buyer's priorities first in rank order and marked, the rest in fixed order; values from the data (4.1s)
+  ✓   78 [phone] › tests/e2e/compare.spec.ts:53:1 › a different ranking changes the order of the rows and of the columns (3.5s)
+  ✓   79 [phone] › tests/e2e/compare.spec.ts:67:1 › tapping a version opens its page with its priorities and listings; browser Back returns to compare (4.8s)
+  ✓   80 [phone] › tests/e2e/compare.spec.ts:90:1 › nothing to compare: Compare pressings is not shown, and the compare address goes back to the recommendation (1.2s)
+  ✓   81 [phone] › tests/e2e/compare.spec.ts:102:1 › compare address without a ranking goes to the priorities screen (393ms)
+  ✓   82 [phone] › tests/e2e/confirmReceipt.spec.ts:111:1 › Your account shows the order 'On its way': only Paid is done, with 'It arrived, all good' and no 'Report a problem' (2.2s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account. Falling back to browser navigation. TypeError: Load failed
+  ✓   83 [phone] › tests/e2e/confirmReceipt.spec.ts:134:1 › an account without orders has no 'On its way' or 'Delivered'; one buyer never sees another's order (1.8s)
+  ✓   84 [phone] › tests/e2e/confirmReceipt.spec.ts:142:1 › confirming asks 'Are you sure?' first; 'Not yet' changes nothing; 'Yes' makes the order 'Seller paid' and moves it to Delivered (2.9s)
+  ✓   85 [phone] › tests/e2e/confirmReceipt.spec.ts:173:1 › confirming: 'Confirming…' while it saves; if it fails, an error screen with 'Try again' that recovers (2.4s)
+  ✓   86 [phone] › tests/e2e/confirmReceipt.spec.ts:223:1 › a sold or removed listing opened from a link says 'This record is no longer available' (finding #61) (1.3s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/listings/40000000-0000-0000-0000-000000000006. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/listings/40000000-0000-0000-0000-000000000006. Falling back to browser navigation. TypeError: Load failed
+  ✓   87 [phone] › tests/e2e/createEvent.spec.ts:85:1 › signed out or someone else's listing: no button; the form's address goes back to the listing (3.0s)
+  ✓   88 [phone] › tests/e2e/createEvent.spec.ts:98:1 › not connected to OnPlan: the button shows; the form's page sells events and connects OnPlan in place, no form (5.4s)
+  ✓   89 [phone] › tests/e2e/createEvent.spec.ts:124:1 › Events tab with no events: 'No events yet' and 'See your listings' (1.7s)
+  ✓   90 [phone] › tests/e2e/createEvent.spec.ts:141:1 › connected: missing, too long and past are refused by the field, and what was typed stays (1.2s)
+  ✓   91 [phone] › tests/e2e/createEvent.spec.ts:166:1 › the event cannot be saved: ErrorScreen with Try again, and the form keeps what was typed (794ms)
+  ✓   92 [phone] › tests/e2e/createEvent.spec.ts:186:1 › OnPlan answers 500: its message, nothing saved, what was typed stays (1.6s)
+  ✓   93 [phone] › tests/e2e/createEvent.spec.ts:198:1 › Publish: back on the listing, 'Event published', the event in 'Hear it before you buy', linked to the actual version (4.4s)
+  ✓   94 [phone] › tests/e2e/createEvent.spec.ts:222:1 › the same pressing at the same date and start time again is refused (1.6s)
+  ✓   95 [phone] › tests/e2e/createEvent.spec.ts:231:1 › Events tab: soonest first, past at the end; count shows only published not started; Cancel asks first (5.0s)
+  ✓   96 [phone] › tests/e2e/createEvent.spec.ts:276:1 › selling the listing leaves its events published; the button and the form's address are gone (2.5s)
+  ✓   97 [phone] › tests/e2e/events.spec.ts:17:1 › the Events page: one date-led list, soonest first; the first row is Next; each row complete (3.6s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓   98 [phone] › tests/e2e/events.spec.ts:62:1 › the Next row's 'See the record' opens that version page (710ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓   99 [phone] › tests/e2e/events.spec.ts:68:1 › a filter shows only that type, and Next follows it (2.9s)
+  ✓  100 [phone] › tests/e2e/events.spec.ts:83:1 › 'Events' in the menu opens the page (457ms)
+  ✓  101 [phone] › tests/e2e/events.spec.ts:91:1 › if the events fail, the shared error screen shows; Try again recovers (555ms)
+  ✓  102 [phone] › tests/e2e/fairPrice.spec.ts:13:1 › every listing (green, yellow and red) shows its label; the range is shown below the list (668ms)
+  ✓  103 [phone] › tests/e2e/fairPrice.spec.ts:22:1 › a red listing is compared with the range of its actual version, not the claimed one (590ms)
+  ✓  104 [phone] › tests/e2e/fairPrice.spec.ts:30:1 › 1990 Reissue: typical and above typical, including the listing moved here (922ms)
+  ✓  105 [phone] › tests/e2e/fairPrice.spec.ts:37:1 › a version without a range shows no label and no range line (631ms)
+  -  106 [phone] › tests/e2e/fairPrice.spec.ts:45:1 › desktop: the labels and the range also show beside the recommendation
+  -  107 [phone] › tests/e2e/fixedHeader.spec.ts:44:1 › desktop: after scrolling, the navy row and the search strip are still at the top, and the page's first line is not hidden (story 37)
+  -  108 [phone] › tests/e2e/fixedHeader.spec.ts:65:1 › desktop: a link to a part of the page lands below the header (story 37)
+  -  109 [phone] › tests/e2e/fixedHeader.spec.ts:73:1 › desktop: the log-in window covers the fixed header (story 37)
+  ✓  110 [phone] › tests/e2e/fixedHeader.spec.ts:85:1 › phone: after scrolling, the header is not on screen (story 37, unchanged) (611ms)
+  -  111 [phone] › tests/e2e/fixedHeader.spec.ts:97:1 › desktop: the cart and the three account tabs show no search and no strip; the home page keeps them (story 38)
+  ✓  112 [phone] › tests/e2e/fixedHeader.spec.ts:114:1 › the Search button is disabled until 3 characters; the hint stays in the box; Enter does nothing under 3 (bug 38) (1.4s)
+  -  113 [phone] › tests/e2e/footer.spec.ts:10:1 › desktop: the footer shows the Spindle name, a line, the illustrative-data note and only the Photo credits link
+  -  114 [phone] › tests/e2e/footer.spec.ts:24:1 › desktop: the footer comes after the main content, not over it
+  -  115 [phone] › tests/e2e/footer.spec.ts:33:1 › desktop: on a short page the footer sits at the bottom of the window
+  ✓  116 [phone] › tests/e2e/footer.spec.ts:44:1 › phone: the footer is not shown (1.1s)
+  -  117 [phone] › tests/e2e/footer.spec.ts:53:1 › desktop: the footer text and the header text share the same left edge (bug 25)
+  ✓  118 [phone] › tests/e2e/home.spec.ts:9:1 › home page: title, search, one crate per genre with real counts, and two 'This week' cards (632ms)
+  ✓  119 [phone] › tests/e2e/home.spec.ts:45:1 › with 7 genres the crate row moves by drag, shows its progress line, and a drag opens no crate (650ms)
+  -  120 [phone] › tests/e2e/home.spec.ts:63:1 › desktop: the arrows move the crate row one crate, the label follows, and the ends disable them (story 36)
+  ✓  121 [phone] › tests/e2e/home.spec.ts:90:1 › a crate opens the genre screen: only that genre's albums, newest first, rows as in search (2.4s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  122 [phone] › tests/e2e/home.spec.ts:119:1 › Rock, Soul and funk and Electronic open at least one album on sale (7.1s)
+  ✓  123 [phone] › tests/e2e/home.spec.ts:127:1 › showcase genres (Jazz, Fado, Hip-hop) open their album with 'No listings'; an unknown genre is not found (8.0s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  124 [phone] › tests/e2e/home.spec.ts:139:1 › 'This weekend' opens the featured album; 'For sellers' opens selling (1.7s)
+  ✓  125 [phone] › tests/e2e/home.spec.ts:153:1 › the search opens the results page from the home page at both sizes, and from the header of another page on desktop (5.9s)
+  ✓  126 [phone] › tests/e2e/home.spec.ts:169:1 › if the shop sections fail to load, an error screen with 'Try again' recovers and the search stays (710ms)
+  ✓  127 [phone] › tests/e2e/listingCheck.spec.ts:13:1 › tapping a listing opens its check screen; browser Back returns to the list (1.6s)
+  ✓  128 [phone] › tests/e2e/listingCheck.spec.ts:23:1 › green: summary, three ✓, photos, condition in plain words, Buy with protection without warning (706ms)
+  ✓  129 [phone] › tests/e2e/listingCheck.spec.ts:35:1 › yellow without matrix photo: says so in the checklist and the photos, and warns before buying (620ms)
+  ✓  130 [phone] › tests/e2e/listingCheck.spec.ts:47:1 › red under its claimed version: shows the failed checks and where it moved, no Buy (1.5s)
+  ✓  131 [phone] › tests/e2e/listingCheck.spec.ts:57:1 › red: 'moved to 1990 Reissue' on the check screen opens the listings of that version (finding #10) (2.0s)
+  ✓  132 [phone] › tests/e2e/listingCheck.spec.ts:65:1 › red: 'Moved to 1990 Reissue' on the list opens the listings of that version, keeping the priorities (finding #10) (1.5s)
+  ✓  133 [phone] › tests/e2e/listingCheck.spec.ts:73:1 › same listing under its actual version: yellow, every check pending, warning before buying (612ms)
+  ✓  134 [phone] › tests/e2e/listingCheck.spec.ts:82:1 › an unknown listing shows the not-found page (480ms)
+  ✓  135 [phone] › tests/e2e/listingEvents.spec.ts:11:1 › upcoming events only, soonest first, each card complete, join opens OnPlan in a new tab (1.4s)
+  ✓  136 [phone] › tests/e2e/listingEvents.spec.ts:32:1 › a listing with no upcoming events shows 'Nothing coming up yet' (1.5s)
+  ✓  137 [phone] › tests/e2e/listingEvents.spec.ts:40:1 › if the events fail, only this area shows the error; Buy still works; Try again recovers (985ms)
+  ✓  138 [phone] › tests/e2e/listingEvents.spec.ts:61:1 › signed out, the area shows the same as for everyone (1.4s)
+  ✓  139 [phone] › tests/e2e/listings.spec.ts:11:1 › recommended version's listings: own screen on phone, beside the recommendation on desktop (4.9s)
+  -  140 [phone] › tests/e2e/listings.spec.ts:35:1 › desktop: if the listings beside fail, only that area shows the error; Try again recovers
+  ✓  141 [phone] › tests/e2e/listings.spec.ts:56:1 › green and yellow cheapest first, red last although cheapest; every light shows its word (757ms)
+  ✓  142 [phone] › tests/e2e/listings.spec.ts:67:1 › red listing: moved to its version, not for sale here, no Buy button (718ms)
+  ✓  143 [phone] › tests/e2e/listings.spec.ts:77:1 › the condition is shown in plain words (681ms)
+  ✓  144 [phone] › tests/e2e/listings.spec.ts:82:1 › sellers: a shop shows its name, no Shop tag (story 25); others show Private seller; no personal names (story 9 · #64) (737ms)
+  ✓  145 [phone] › tests/e2e/listings.spec.ts:91:1 › yellow: Buy first shows what is uncertain; Back closes it; Continue to checkout leads to the checkout (914ms)
+  ✓  146 [phone] › tests/e2e/listings.spec.ts:104:1 › green: Buy goes straight to the checkout, with no warning (finding #57) (774ms)
+  ✓  147 [phone] › tests/e2e/listings.spec.ts:113:1 › 1990 Reissue: listings moved here are yellow with 'Moved here · check pending' (846ms)
+  ✓  148 [phone] › tests/e2e/listings.spec.ts:127:1 › missing matrix photo → yellow, never green, and the warning says so (793ms)
+  ✓  149 [phone] › tests/e2e/listings.spec.ts:135:1 › all listings red: no Buy button anywhere and a message (806ms)
+  ✓  150 [phone] › tests/e2e/listings.spec.ts:141:1 › an unknown version shows the not-found page (418ms)
+  ✓  151 [phone] › tests/e2e/loadingPages.spec.ts:23:1 › M14 · search for 'bowie': 'Searching…' then the results (727ms)
+  ✓  152 [phone] › tests/e2e/loadingScreens.spec.ts:11:1 › home sections: 'Loading the shop…' while they load, then the crates (1.2s)
+  -  153 [phone] › tests/e2e/loadingScreens.spec.ts:26:1 › listings beside the recommendation (desktop): loading mask, then an error screen with 'Try again' that recovers
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+  ✓  154 [phone] › tests/e2e/login.spec.ts:44:1 › a registered user logs in from the header and logs out (3.5s)
+  ✓  155 [phone] › tests/e2e/login.spec.ts:91:1 › after logging in, the user returns to where they were (2.0s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  156 [phone] › tests/e2e/login.spec.ts:101:1 › the return address survives switching between log-in and sign-up (1.9s)
+  ✓  157 [phone] › tests/e2e/login.spec.ts:115:1 › a link to another site after log-in goes to the home page (2.0s)
+  ✓  158 [phone] › tests/e2e/loginEverywhere.spec.ts:106:1 › with a record: the record panel; without one: the heading and three lines; the window keeps its size (1.9s)
+  ✓  159 [phone] › tests/e2e/loginEverywhere.spec.ts:149:1 › /login and /signup open the home page with the window; closing leaves the home page (1.1s)
+  ✓  160 [phone] › tests/e2e/loginEverywhere.spec.ts:161:1 › pages that need an account, opened signed out, show only the header and the window (1.8s)
+  ✓  161 [phone] › tests/e2e/loginEverywhere.spec.ts:186:1 › closing the window on a page that needs an account goes back, or home when there is no previous page (4.7s)
+  ✓  162 [phone] › tests/e2e/loginEverywhere.spec.ts:200:1 › Open /sell from a bookmark, log in, the sell flow shows (use case 3) (1.9s)
+  ✓  163 [phone] › tests/e2e/loginEverywhere.spec.ts:210:1 › bug 32: signed out, the cart icon opens 'Log in to see your cart', then the cart (2.0s)
+  ✓  164 [phone] › tests/e2e/loginEverywhere.spec.ts:224:1 › session ended during a checkout: the window opens on top and the address typed is kept (3.6s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  165 [phone] › tests/e2e/loginEverywhere.spec.ts:258:1 › session ended during the cart checkout: the window opens on top and the address typed is kept (3.6s)
+  ✓  166 [phone] › tests/e2e/loginWindow.spec.ts:106:1 › Buy opens the window with the record; ×, Esc and the dimmed area close it; logging in goes on to the checkout (2.9s)
+  ✓  167 [phone] › tests/e2e/loginWindow.spec.ts:167:1 › an email filled in by the browser stays when the password is typed (bug 30) (1.9s)
+  ✓  168 [phone] › tests/e2e/loginWindow.spec.ts:182:1 › Add to cart → Create one → the new account has the record in its cart, on the same page (2.9s)
+  ✓  169 [phone] › tests/e2e/loginWindow.spec.ts:219:1 › the menu Log in opens the window without a record; after logging in the user stays on the page (4.3s)
+  ✓  170 [phone] › tests/e2e/loginWindow.spec.ts:237:1 › Sell opens the window without a record; logging in goes on to the sell flow (2.3s)
+  ✓  171 [phone] › tests/e2e/loginWindow.spec.ts:260:1 › edge cases: sold while the window is open, and the seller's own listing (4.2s)
+  -  172 [phone] › tests/e2e/menu.spec.ts:46:1 › desktop: the menu is in the top row above the search; cells Artists, Log in, Sell for free (no All genres, story 46); no link twice; Artists is a link (story 54)
+  -  173 [phone] › tests/e2e/menu.spec.ts:69:1 › desktop: the search is in a cream strip under the menu row on every page, and the header is the same height everywhere (story 22)
+  -  174 [phone] › tests/e2e/menu.spec.ts:89:1 › desktop: no cell has a chevron or a box; a cell still lights up on hover; 16 px text (DECISIONS 2026-12-12)
+  ✓  175 [phone] › tests/e2e/menu.spec.ts:104:1 › phone: ☰ opens the drawer; items, current page, Artists is a link (story 54); a link closes it (399ms)
+  ✓  176 [phone] › tests/e2e/menu.spec.ts:123:1 › phone: no drawer row has a chevron or a message (350ms)
+  ✓  177 [phone] › tests/e2e/menu.spec.ts:132:1 › phone: Esc, the close button and tapping the dark area close the drawer (458ms)
+  -  178 [phone] › tests/e2e/menu.spec.ts:149:1 › keyboard: the focus starts on Close, stays inside the open drawer, and returns to ☰ when it closes
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/search?q=bowie. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/search?q=bowie. Falling back to browser navigation. TypeError: Load failed
+  ✓  179 [phone] › tests/e2e/menu.spec.ts:167:1 › signed in: 'Your account' replaces 'Log in', on the same pages, and opens Your account (2.2s)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/account. Falling back to browser navigation. TypeError: Load failed
+  ✓  180 [phone] › tests/e2e/myListings.spec.ts:105:1 › My listings from Your account: on sale and sold tabs with status; removed listings are not shown (2.7s)
+  ✓  181 [phone] › tests/e2e/myListings.spec.ts:119:1 › edit the price: the label follows; only the price changes; the price rule applies (2.7s)
+  ✓  182 [phone] › tests/e2e/myListings.spec.ts:153:1 › the listing sheet has no fake drag bar and closes with Close, Escape and (on a phone) a tap outside (1.7s)
+  ✓  183 [phone] › tests/e2e/myListings.spec.ts:194:1 › remove asks first; then 'Listing removed' with Undo puts it back on sale as before (4.6s)
+  ✓  184 [phone] › tests/e2e/myListings.spec.ts:226:1 › the Undo toast stays 5 seconds, then the removal is final (7.4s)
+  ✓  185 [phone] › tests/e2e/myListings.spec.ts:239:1 › bought while the seller edits or removes it: 'This record was just sold' (4.4s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  186 [phone] › tests/e2e/myListings.spec.ts:259:1 › edit the condition and a photo: saved on the same listing; version and other photos stay (3.0s)
+  -  187 [phone] › tests/e2e/navyHeader.spec.ts:41:1 › desktop: the top row is navy with cream text; the search is in a cream strip under it
+  -  188 [phone] › tests/e2e/navyHeader.spec.ts:55:1 › desktop: the search is under the navy row on another page too, and it still searches
+  -  189 [phone] › tests/e2e/navyHeader.spec.ts:65:1 › desktop: the sell pages have no search strip
+  ✓  190 [phone] › tests/e2e/navyHeader.spec.ts:74:1 › phone: the header is not navy (1.1s)
+  ✓  191 [phone] › tests/e2e/onplanConnect.spec.ts:91:1 › not connected: the card comes after the addresses; a bad code is refused and not corrected (2.2s)
+  ✓  192 [phone] › tests/e2e/onplanConnect.spec.ts:113:1 › a code OnPlan does not accept shows its message; nothing is saved (3.6s)
+  ✓  193 [phone] › tests/e2e/onplanConnect.spec.ts:132:1 › a code OnPlan accepts connects as @sofia.sa, without 'Illustrative data'; one link per seller (2.4s)
+  ✓  194 [phone] › tests/e2e/onplanConnect.spec.ts:147:1 › Disconnect asks first; Keep it keeps the link (1.0s)
+  ✓  195 [phone] › tests/e2e/onplanConnect.spec.ts:160:1 › Disconnect says how many events will be cancelled, cancels only those not started, back to Connect (2.2s)
+  ✓  196 [phone] › tests/e2e/onplanConnect.spec.ts:183:1 › if connecting fails: the shared error screen; Try again goes back to the card (888ms)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  197 [phone] › tests/e2e/orderMessage.spec.ts:113:1 › a paid order offers 'Message the seller' next to 'It arrived'; an empty message is refused (2.5s)
+  ✓  198 [phone] › tests/e2e/orderMessage.spec.ts:126:1 › the buyer sends one message: 'You wrote', no second message, the order is not cancelled (2.9s)
+  ✓  199 [phone] › tests/e2e/orderMessage.spec.ts:144:1 › a delivered order without a message has no 'Message the seller' (948ms)
+  ✓  200 [phone] › tests/e2e/orderMessage.spec.ts:150:1 › the seller reads the message under the sold record on the Sold tab (2.8s)
+  ✓  201 [phone] › tests/e2e/pdfScreens.spec.ts:19:1 › story 1 · fewer than 3 characters, and no match (525ms)
+  ✓  202 [phone] › tests/e2e/pdfScreens.spec.ts:28:1 › story 2 · priorities screen, empty and ranked (3.3s)
+  ✓  203 [phone] › tests/e2e/pdfScreens.spec.ts:39:1 › story 3 · the recommendation in four cases (4.8s)
+  ✓  204 [phone] › tests/e2e/pdfScreens.spec.ts:60:1 › story 5 · the listings and the check screens (2.1s)
+  ✓  205 [phone] › tests/e2e/pdfScreens.spec.ts:81:1 › story 6 · price labels, a red listing and a version without a range (1.5s)
+  ✓  206 [phone] › tests/e2e/photoViewer.spec.ts:12:1 › tapping a photo opens it full screen; Close and Escape close it (738ms)
+  ✓  207 [phone] › tests/e2e/photoViewer.spec.ts:29:1 › the arrows move between cover, record and matrix and stop at the ends (659ms)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  208 [phone] › tests/e2e/photoViewer.spec.ts:42:1 › swiping left shows the next photo, swiping right the previous one (687ms)
+  ✓  209 [phone] › tests/e2e/photoViewer.spec.ts:61:1 › a double tap zooms in, another zooms out; moving to another photo resets the zoom (713ms)
+  ✓  210 [phone] › tests/e2e/photoViewer.spec.ts:85:1 › a listing without a matrix photo: only two photos in the viewer, the empty slot is not tappable (581ms)
+  ✓  211 [phone] › tests/e2e/pressingCheck.spec.ts:27:1 › listings screen: green, amber and red cards, each with its Pressing check line; no legend (643ms)
+  ✓  212 [phone] › tests/e2e/pressingCheck.spec.ts:38:1 › Moved here · check pending listings are amber with the Check meaning (687ms)
+  -  213 [phone] › tests/e2e/pressingCheck.spec.ts:45:1 › desktop: the listings beside the recommendation are tinted cards with the line; no legend
+  ✓  214 [phone] › tests/e2e/priorities.spec.ts:26:1 › search → album page → 'Help me choose a version' → priorities screen with the album and four options (story 28) (2.8s)
+  ✓  215 [phone] › tests/e2e/priorities.spec.ts:44:1 › 'See recommendation' is disabled until an option is picked, and again when all are unpicked (3.3s)
+  ✓  216 [phone] › tests/e2e/priorities.spec.ts:53:1 › ranks follow tap order, all four can be picked, and unpicking closes the gap (2.8s)
+  ✓  217 [phone] › tests/e2e/priorities.spec.ts:62:1 › the recommendation receives the options in rank order (2.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  218 [phone] › tests/e2e/priorities.spec.ts:72:1 › 'Change' (address with a ranking) opens the screen with that ranking filled in (2.4s)
+  ✓  219 [phone] › tests/e2e/priorities.spec.ts:78:1 › an unknown album shows the not-found page (659ms)
+  ✓  220 [phone] › tests/e2e/recommendation.spec.ts:11:1 › priorities → See recommendation → 1. Price, 2. Sound recommends the 2012 Remaster (2.6s)
+  ✓  221 [phone] › tests/e2e/recommendation.spec.ts:34:1 › 1. Price only → 1990 Reissue, no alternative (2.1s)
+  ✓  222 [phone] › tests/e2e/recommendation.spec.ts:40:1 › 1. Sound, 2. Price → first reason about sound, second about price, with prices from the data (2.1s)
+  ✓  223 [phone] › tests/e2e/recommendation.spec.ts:47:1 › 1. Original, 2. Sound → ideal but unavailable note for the 1972 UK original (2.2s)
+  ✓  224 [phone] › tests/e2e/recommendation.spec.ts:57:1 › glossary terms show their plain explanation when tapped (2.6s)
+  ✓  225 [phone] › tests/e2e/recommendation.spec.ts:72:1 › track list is collapsed until tapped; extra tracks show Bonus (2.1s)
+  ✓  226 [phone] › tests/e2e/recommendation.spec.ts:83:1 › Change → priorities screen with the ranking filled in (2.4s)
+  ✓  227 [phone] › tests/e2e/recommendation.spec.ts:92:1 › See verified listings: a button on phone only (listings sit beside on desktop, story 5) (2.2s)
+  ✓  228 [phone] › tests/e2e/recommendation.spec.ts:100:1 › no back button; the Illustrative data label stays (2.2s)
+  ✓  229 [phone] › tests/e2e/recommendation.spec.ts:107:1 › a version without tracks shows no 'Track list' (2.8s)
+  ✓  230 [phone] › tests/e2e/recommendation.spec.ts:113:1 › fair price bar and Compare pressings: under the listings on desktop; Compare in the left column on phone (2.1s)
+  -  231 [phone] › tests/e2e/recommendation.spec.ts:128:1 › desktop layout C: large cover on the left; reasons, then listings, in one column on the right
+  ✓  232 [phone] › tests/e2e/recommendationEvents.spec.ts:16:1 › the same events, in the same order, as on the version page of the recommended version (2.8s)
+  ✓  233 [phone] › tests/e2e/recommendationEvents.spec.ts:48:1 › changing priorities changes the events with the recommended version; no events → no area (2.8s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  234 [phone] › tests/e2e/recommendationEvents.spec.ts:59:1 › if the events fail, only this area shows the error; the recommendation and listings keep working (2.9s)
+  -  235 [phone] › tests/e2e/recommendationPolish.spec.ts:10:1 › desktop: the track list sits under the cover; beside the events the reasons stack as cards
+  ✓  236 [phone] › tests/e2e/recommendationPolish.spec.ts:46:1 › the typical price is shown as a sentence labelled illustrative, with no price slider (2.0s)
+  ✓  237 [phone] › tests/e2e/recommendationPolish.spec.ts:56:1 › reissue and first pressing are plain text; the ratings line has no second label (2.2s)
+  ✓  238 [phone] › tests/e2e/recommendationPolish.spec.ts:64:1 › the version page shows no track list when the version has no tracks (610ms)
+  ✓  239 [phone] › tests/e2e/recommendationPolish.spec.ts:73:1 › a green listing: visible space between Buy and Add to cart (654ms)
+  ✓  240 [phone] › tests/e2e/reviews.spec.ts:108:1 › listings show the seller's reviews on their own line: average and count, one review, or 'No reviews yet' (1.7s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  241 [phone] › tests/e2e/reviews.spec.ts:123:1 › confirm receipt, then the question opens by itself; Send review waits for a star; the review is saved once (6.0s)
+  ✓  242 [phone] › tests/e2e/reviews.spec.ts:158:1 › 'Not now' closes the question; 'Rate this seller' stays on the delivered order and opens it again (1.5s)
+  ✓  243 [phone] › tests/e2e/reviews.spec.ts:174:1 › a failed save shows the error screen with 'Try again', keeps the stars, and recovers (1.7s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  244 [phone] › tests/e2e/reviews.spec.ts:204:1 › an order that is not delivered yet has no question and no 'Rate this seller' (1.1s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  245 [phone] › tests/e2e/savedPriorities.spec.ts:58:1 › a signed-in buyer's ranking is saved, reused on the next album, and replaced by 'Change' (9.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  246 [phone] › tests/e2e/savedPriorities.spec.ts:103:1 › signed out, the screen is always shown and nothing is saved (3.4s)
+  ✓  247 [phone] › tests/e2e/search.spec.ts:17:1 › fewer than 3 characters: no search, a hint, and the typed text stays (an old address; the button itself waits for 3, bug 38) (384ms)
+  ✓  248 [phone] › tests/e2e/search.spec.ts:25:1 › a search opens a page of its own with only the results, never the home content (1.2s)
+  ✓  249 [phone] › tests/e2e/search.spec.ts:36:1 › the home page lists no results under the search box (383ms)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  250 [phone] › tests/e2e/search.spec.ts:42:1 › the results page has no 'Back to home' link (bug 16) (347ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  251 [phone] › tests/e2e/search.spec.ts:47:1 › opening the address directly, or reloading, gives the same results with the text in the box (2.8s)
+  ✓  252 [phone] › tests/e2e/search.spec.ts:55:1 › editing the text and searching again shows the new results (1.4s)
+  ✓  253 [phone] › tests/e2e/search.spec.ts:64:1 › 'ziggy' finds Ziggy Stardust with cover, title, artist, year and versions (1.2s)
+  ✓  254 [phone] › tests/e2e/search.spec.ts:75:1 › 'bowie' and 'BOWIE' list Bowie's albums, newest first (1.2s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  255 [phone] › tests/e2e/search.spec.ts:84:1 › 'bjork' finds Björk (1.2s)
+  ✓  256 [phone] › tests/e2e/search.spec.ts:89:1 › an album without active listings shows 'No listings', even with a sold copy (1.2s)
+  ✓  257 [phone] › tests/e2e/search.spec.ts:96:1 › an album with listings but no recommendation data shows 'Not in the demo' and does not open (#50) (1.2s)
+  ✓  258 [phone] › tests/e2e/search.spec.ts:104:1 › a typo suggests the full album title (1.2s)
+  ✓  259 [phone] › tests/e2e/search.spec.ts:113:1 › 3 letters with no match, or nothing close, shows only 'No albums found' (1.4s)
+  ✓  260 [phone] › tests/e2e/search.spec.ts:122:1 › tapping an album with active listings opens its album page (story 28) (1.6s)
+  ✓  261 [phone] › tests/e2e/search.spec.ts:129:1 › tapping an album with no listings opens its own page (bug 28) (1.5s)
+  -  262 [phone] › tests/e2e/search.spec.ts:136:1 › hovering an album with no listings changes its tag (bug 28)
+  ✓  263 [phone] › tests/e2e/sell.spec.ts:68:1 › signed out: Sell in the menu asks to log in, then returns to the sell search (1.7s)
+  ✓  264 [phone] › tests/e2e/sell.spec.ts:87:1 › find an album and pick one version, even when nobody sells it (4.3s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  265 [phone] › tests/e2e/sell.spec.ts:119:1 › first sale: List for sale waits for every required field and the city; the listing appears yellow (3.3s)
+  ✓  266 [phone] › tests/e2e/sell.spec.ts:188:1 › price: typical range and label while typing; invalid prices refused; photos above 5 MB refused (999ms)
+  ✓  267 [phone] › tests/e2e/sell.spec.ts:221:1 › a version not in the catalogue shows a message and no form (724ms)
+  -  268 [phone] › tests/e2e/sellEdgeCases.spec.ts:69:1 › a failed photo upload: message, nothing listed, and the details are kept
+  -  269 [phone] › tests/e2e/sellEdgeCases.spec.ts:110:1 › desktop: the seller's own listing beside the recommendation shows 'Your listing', not Buy
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/sell/versions/9ec41557-d165-46c9-ab8b-59b2c947ac20. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/sell/versions/9ec41557-d165-46c9-ab8b-59b2c947ac20. Falling back to browser navigation. TypeError: Load failed
+  ✓  270 [phone] › tests/e2e/sellPlace.spec.ts:101:1 › two shops: the sell form always shows 'Selling from', pre-filled and changeable for each listing (5.8s)
+  ✓  271 [phone] › tests/e2e/sellPlace.spec.ts:141:1 › the place is required: clearing the city disables 'List for sale' (874ms)
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+[WebServer] [browser] Failed to fetch RSC payload for http://localhost:3000/. Falling back to browser navigation. TypeError: Load failed
+  ✓  272 [phone] › tests/e2e/signup.spec.ts:26:1 › a new user signs up with name, email and password and is signed in (2.6s)
+  ✓  273 [phone] › tests/e2e/signup.spec.ts:64:1 › passwords shorter than 8 characters are refused (692ms)
+  ✓  274 [phone] › tests/e2e/suggestions.spec.ts:16:1 › fewer than 3 characters: the box says to type at least 3, with no albums (bug 26) (1.2s)
+  ✓  275 [phone] › tests/e2e/suggestions.spec.ts:28:1 › search text cleared: no box (397ms)
+  ✓  276 [phone] › tests/e2e/suggestions.spec.ts:35:1 › 'bowie': up to 4 albums newest first, with cover, artist, year and tag, and the 'See all' line (1.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  277 [phone] › tests/e2e/suggestions.spec.ts:52:1 › upper case and accents give the same suggestions: 'BOWIE' and 'bjork' (1.9s)
+  ✓  278 [phone] › tests/e2e/suggestions.spec.ts:61:1 › a typo gives 'Did you mean…?'; no match gives 'No albums found' (2.0s)
+  ✓  279 [phone] › tests/e2e/suggestions.spec.ts:71:1 › tap a suggestion: its album page, with or without listings (bug 28, story 28) (2.6s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  280 [phone] › tests/e2e/suggestions.spec.ts:83:1 › a no-listings suggestion says why when hovered or highlighted with the keys (bug 28) (1.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  281 [phone] › tests/e2e/suggestions.spec.ts:102:1 › keys: ↓ highlights, Enter opens the highlighted row, Enter with none highlighted opens the results page (2.2s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  282 [phone] › tests/e2e/suggestions.spec.ts:117:1 › Esc closes the box; tapping outside closes it; typing opens it again (1.2s)
+  ✓  283 [phone] › tests/e2e/suggestions.spec.ts:128:1 › the box shows the result of the last text typed (2.0s)
+  ✓  284 [phone] › tests/e2e/suggestions.spec.ts:137:1 › a failed load shows the error screen with 'Try again', and keeps the typed text (1.5s)
+  ✓  285 [phone] › tests/e2e/suggestions.spec.ts:153:1 › on the results page the search box also says to type at least 3 (header on desktop, page box on phone · bug 26) (3.8s)
+  ✓  286 [phone] › tests/e2e/versionEvents.spec.ts:20:1 › the same events, in the same order, on the version page and on each listing of that version (4.1s)
+  ✓  287 [phone] › tests/e2e/versionEvents.spec.ts:55:1 › the OK Computer event shows on its version page and on its listings (2.7s)
+  ✓  288 [phone] › tests/e2e/versionEvents.spec.ts:64:1 › a version with no events shows 'Nothing coming up yet' on both pages (2.5s)
+  ✓  289 [phone] › tests/e2e/versionEvents.spec.ts:73:1 › if the events fail on the version page, only this area shows the error; Try again recovers (995ms)
+  ✓  290 [phone] › tests/e2e/versionNoPriorities.spec.ts:12:1 › no priorities: the version page opens as it is, with no fit and a link to tell what matters (1.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  291 [phone] › tests/e2e/versionNoPriorities.spec.ts:46:1 › an unknown version is not found (502ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  292 [desktop] › tests/e2e/account.spec.ts:63:1 › addresses: empty at first, billing same as delivery is ticked, an incomplete address is refused (2.2s)
+  ✓  293 [desktop] › tests/e2e/account.spec.ts:74:1 › addresses: the delivery address is saved and is still there after a reload (1.7s)
+  ✓  294 [desktop] › tests/e2e/account.spec.ts:86:1 › addresses: a different billing address is saved; ticking 'same as delivery' again removes it (3.9s)
+  ✓  295 [desktop] › tests/e2e/account.spec.ts:108:1 › the checkout starts with the saved delivery address (598ms)
+  ✓  296 [desktop] › tests/e2e/account.spec.ts:116:1 › password: empty, too short and wrong current password are refused with their messages (1.4s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  297 [desktop] › tests/e2e/account.spec.ts:135:1 › password: changed, then only the new one logs in (3.0s)
+  ✓  298 [desktop] › tests/e2e/accountMenu.spec.ts:55:1 › the pill: initials, first name on desktop only, and ▾; at least 44 px tall (3.1s)
+  ✓  299 [desktop] › tests/e2e/accountMenu.spec.ts:67:1 › the card shows name, email, the three links and Log out; Esc, a tap outside and a choice close it; after Esc the focus returns to the pill (3.2s)
+  ✓  300 [desktop] › tests/e2e/accountMenu.spec.ts:109:5 › each link opens its tab › Orders → /account/orders (3.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  301 [desktop] › tests/e2e/accountMenu.spec.ts:109:5 › each link opens its tab › For sale → /account/for-sale (3.4s)
+  ✓  302 [desktop] › tests/e2e/accountMenu.spec.ts:109:5 › each link opens its tab › Account details → /account/details (3.5s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  303 [desktop] › tests/e2e/accountMenu.spec.ts:123:1 › Log out on an album page: the user stays on the same page, signed out (3.7s)
+  ✓  304 [desktop] › tests/e2e/accountMenu.spec.ts:135:1 › Log out on a page that needs an account: the user goes to the home page (2.2s)
+  ✓  305 [desktop] › tests/e2e/accountMenu.spec.ts:143:1 › a long first name is cut with … and the header keeps its height (4.2s)
+  ✓  306 [desktop] › tests/e2e/accountPriorities.spec.ts:52:1 › no saved ranking → the account page has no buying priorities section (1.8s)
+  ✓  307 [desktop] › tests/e2e/accountPriorities.spec.ts:60:1 › a saved ranking is listed on the account page in saved order, numbered from 1 (1.1s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  308 [desktop] › tests/e2e/accountTabs.spec.ts:75:1 › Your account opens with the profile header and the Orders tab; no orders → 'No orders yet' and a link to search (1.4s)
+  ✓  309 [desktop] › tests/e2e/accountTabs.spec.ts:88:1 › For sale with no listings: 'Nothing for sale yet' and 'Sell a record' (1.4s)
+  ✓  310 [desktop] › tests/e2e/accountTabs.spec.ts:97:1 › Account details: no saved ranking → no buying priorities; password, addresses and Log out at the bottom; no name or email list (538ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  311 [desktop] › tests/e2e/accountTabs.spec.ts:108:1 › For sale shows the listings with counts; a price is edited as in story 8; reloading keeps the tab (2.5s)
+  ✓  312 [desktop] › tests/e2e/accountTabs.spec.ts:153:1 › an old /my-listings link opens the For sale tab (1.2s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  313 [desktop] › tests/e2e/accountTabs.spec.ts:161:1 › /account/orders is the Orders tab; tabs work with the keyboard (592ms)
+  ✓  314 [desktop] › tests/e2e/accountTabs.spec.ts:181:1 › tap targets of the tabs are at least 44 px tall (476ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  315 [desktop] › tests/e2e/afterOrder.spec.ts:107:1 › one record: Pay → 'Order placed' with See my orders and Back to the home page; each opens its page (3.7s)
+  ✓  316 [desktop] › tests/e2e/afterOrder.spec.ts:129:1 › cart with two records: Pay → 'Order placed' with the total, the two buttons and one card per record; Back to the home page (4.0s)
+  ✓  317 [desktop] › tests/e2e/albumDetails.spec.ts:8:1 › Kind of Blue (no listings): still says nobody is selling it, and shows release date, label, musician and tracks (2.9s)
+  ✓  318 [desktop] › tests/e2e/albumPage.spec.ts:12:1 › signed out, an album on sale shows 'Help me choose a version', visible without scrolling, leading to the priorities (2.6s)
+  ✓  319 [desktop] › tests/e2e/albumPage.spec.ts:29:1 › MusicBrainz has no tracks: the track list comes from the earliest version, without Bonus tracks (2.1s)
+  ✓  320 [desktop] › tests/e2e/albumPage.spec.ts:37:1 › an album with no listings keeps the story 21 message and has no action button (2.0s)
+  ✓  321 [desktop] › tests/e2e/albumPage.spec.ts:45:1 › an album not in the demo has no page (267ms)
+  ✓  322 [desktop] › tests/e2e/albumPreview.spec.ts:11:1 › Ziggy Stardust: play Starman, then Five Years stops Starman; unmatched track has no button (4.3s)
+  ✓  323 [desktop] › tests/e2e/albumPreview.spec.ts:45:1 › iTunes does not answer: no play buttons and no line, the rest of the album page stays (2.1s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  324 [desktop] › tests/e2e/artistPage.spec.ts:6:1 › Radiohead: the banner, the albums newest first, and the same rows as the genre page (2.9s)
+  ✓  325 [desktop] › tests/e2e/artistPage.spec.ts:22:1 › an album nobody sells opens its 'Nobody is selling' page, as on the genre page (4.1s)
+  ✓  326 [desktop] › tests/e2e/artistPage.spec.ts:31:1 › David Bowie shows every album, Let's Dance (Soul and funk) included, under Rock (2.6s)
+  ✓  327 [desktop] › tests/e2e/artistPage.spec.ts:42:1 › an unknown artist is not found (365ms)
+  ✓  328 [desktop] › tests/e2e/artistPage.spec.ts:47:1 › Photo credits: from the artist page to the credits, 11 artists alphabetical, each linked, and the endorsement line (3.4s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  329 [desktop] › tests/e2e/artistPage.spec.ts:63:1 › desktop: the footer's Photo credits opens the credits page (2.4s)
+  ✓  330 [desktop] › tests/e2e/artistsPage.spec.ts:19:1 › 'Artists' in the menu opens /artists, selected there; no panel opens (591ms)
+  ✓  331 [desktop] › tests/e2e/artistsPage.spec.ts:28:1 › the page: heading, count, the pills in order and the 11 artists alphabetically, each with photo and line (1.0s)
+  -  332 [desktop] › tests/e2e/artistsPage.spec.ts:42:1 › phone: 3 artists per row
+  ✓  333 [desktop] › tests/e2e/artistsPage.spec.ts:50:1 › a pill shows only that genre's artists; the count line keeps the total (702ms)
+  ✓  334 [desktop] › tests/e2e/artistsPage.spec.ts:59:1 › choosing an artist opens their page; 'Artists' stays selected (1.7s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  335 [desktop] › tests/e2e/cancelOrder.spec.ts:109:1 › a 'Paid' order shows 'Cancel order'; 'Keep order' and Esc close the box and change nothing (3.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  336 [desktop] › tests/e2e/cancelOrder.spec.ts:128:1 › cancelling moves the order to 'Cancelled', greyed, with no steps and no buttons; the message stays; the record is on sale again and can be bought (5.0s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  337 [desktop] › tests/e2e/cancelOrder.spec.ts:185:1 › a 'Seller paid' order has no 'Cancel order' (2.9s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  338 [desktop] › tests/e2e/cancelOrder.spec.ts:194:1 › confirmed in another tab: cancelling changes nothing and says 'This order can no longer be cancelled.' (3.7s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  339 [desktop] › tests/e2e/cancelOrder.spec.ts:209:1 › cancelling: 'Cancelling…' while it saves; if it fails, an error screen with 'Try again' and the order unchanged (4.0s)
+  ✓  340 [desktop] › tests/e2e/cart.spec.ts:141:1 › Add to cart on a green listing: 'Added to your cart' with View cart, the record is in the cart, and the header counts it (5.4s)
+  ✓  341 [desktop] › tests/e2e/cart.spec.ts:162:1 › Add to cart on the list of a version, beside Buy (2.5s)
+  ✓  342 [desktop] › tests/e2e/cart.spec.ts:173:1 › signed out: Add to cart asks to log in, and after logging in the record is in the cart (2.6s)
+  ✓  343 [desktop] › tests/e2e/cart.spec.ts:189:1 › a red listing, a sold listing and the seller's own listing cannot be added (5.3s)
+  ✓  344 [desktop] › tests/e2e/cart.spec.ts:210:1 › the cart: records, prices, total €34.90 for one record and €71.80 for €28 and €30; Remove recalculates (5.8s)
+  ✓  345 [desktop] › tests/e2e/cart.spec.ts:240:1 › an empty cart says so, with a link to search; the header shows no number (1.3s)
+  -  346 [desktop] › tests/e2e/cart.spec.ts:249:1 › the menu: the Cart cell with the number of records in the phone drawer
+  ✓  347 [desktop] › tests/e2e/cart.spec.ts:263:1 › a record sold to someone else while in the cart stays greyed with a message; the total and the header count skip it; Go to checkout waits until it is removed (story 35, bug 33) (6.5s)
+  ✓  348 [desktop] › tests/e2e/cart.spec.ts:301:1 › a cart with only a sold record: Go to checkout is greyed and the total is €0.00 (story 35) (3.0s)
+  ✓  349 [desktop] › tests/e2e/cart.spec.ts:310:1 › a record removed by its seller: tag 'No longer available' and its own message (story 35) (3.0s)
+  ✓  350 [desktop] › tests/e2e/cart.spec.ts:319:1 › the name and the cover of a record in the cart open its listing (bug 35) (3.0s)
+  ✓  351 [desktop] › tests/e2e/cart.spec.ts:328:1 › Buy now with other records in the cart says it buys only this one; without a cart, no notice (bug 37) (3.7s)
+  ✓  352 [desktop] › tests/e2e/cart.spec.ts:340:1 › checkout: the address is typed once; Pay creates one order for each record, 'Paid · waiting for the seller', the listings are sold and the cart is empty (7.0s)
+  ✓  353 [desktop] › tests/e2e/cart.spec.ts:380:1 › desktop: the cart checkout and the cart show the navy row only, no cream strip and no search (story 38, was bug 31) (3.7s)
+  ✓  354 [desktop] › tests/e2e/cart.spec.ts:393:1 › a record sold between opening the checkout and paying: nothing is paid, it stays in the cart greyed, with a message (story 35) (5.4s)
+  ✓  355 [desktop] › tests/e2e/cart.spec.ts:412:1 › checkout of an empty cart goes back to the cart; signed out, the cart asks to log in and comes back (1.7s)
+  ✓  356 [desktop] › tests/e2e/changePriorities.spec.ts:57:1 › Change → move Sound up → Save my order: the new order is shown, saved and used by the next recommendation (6.1s)
+  ✓  357 [desktop] › tests/e2e/changePriorities.spec.ts:84:1 › Add a missing option puts it at the end; one Add line per missing option (2.1s)
+  ✓  358 [desktop] › tests/e2e/changePriorities.spec.ts:100:1 › Cancel keeps the saved order as it was (1.4s)
+  ✓  359 [desktop] › tests/e2e/checkout.spec.ts:101:1 › signed out: Buy on a green listing asks to log in, then lands on its checkout (2.0s)
+  ✓  360 [desktop] › tests/e2e/checkout.spec.ts:110:1 › signed out: Continue to checkout after the yellow warning asks to log in, then lands on its checkout (1.6s)
+  ✓  361 [desktop] › tests/e2e/checkout.spec.ts:118:1 › signed in: a red listing never reaches the checkout; the same listing under its actual version does (2.8s)
+  ✓  362 [desktop] › tests/e2e/checkout.spec.ts:129:1 › desktop: the checkout shows the navy row only, no cream strip and no search (story 38, was bug 31) (1.2s)
+  ✓  363 [desktop] › tests/e2e/checkout.spec.ts:140:1 › signed in: the checkout of my own listing goes back to the listing with a notice, and has no Buy button (bug 12) (2.7s)
+  ✓  364 [desktop] › tests/e2e/checkout.spec.ts:165:1 › checkout: fee and total before paying; Pay waits for a full address; no card or bank details (969ms)
+  ✓  365 [desktop] › tests/e2e/checkout.spec.ts:216:1 › Pay: the order is created as 'Paid · waiting for the seller'; the listing is sold, gone from the list and cannot be bought again (3.7s)
+  ✓  366 [desktop] › tests/e2e/checkout.spec.ts:270:1 › sold while the buyer is on the checkout: 'Sorry, this record was just sold' and no order (1.5s)
+  ✓  367 [desktop] › tests/e2e/compare.spec.ts:16:1 › recommendation → Compare pressings → recommended version first, then the next best (3.7s)
+  ✓  368 [desktop] › tests/e2e/compare.spec.ts:33:1 › rows: the buyer's priorities first in rank order and marked, the rest in fixed order; values from the data (2.6s)
+  ✓  369 [desktop] › tests/e2e/compare.spec.ts:53:1 › a different ranking changes the order of the rows and of the columns (2.1s)
+  ✓  370 [desktop] › tests/e2e/compare.spec.ts:67:1 › tapping a version opens its page with its priorities and listings; browser Back returns to compare (4.1s)
+  ✓  371 [desktop] › tests/e2e/compare.spec.ts:90:1 › nothing to compare: Compare pressings is not shown, and the compare address goes back to the recommendation (1.1s)
+  ✓  372 [desktop] › tests/e2e/compare.spec.ts:102:1 › compare address without a ranking goes to the priorities screen (301ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  373 [desktop] › tests/e2e/confirmReceipt.spec.ts:111:1 › Your account shows the order 'On its way': only Paid is done, with 'It arrived, all good' and no 'Report a problem' (2.1s)
+  ✓  374 [desktop] › tests/e2e/confirmReceipt.spec.ts:134:1 › an account without orders has no 'On its way' or 'Delivered'; one buyer never sees another's order (1.6s)
+  ✓  375 [desktop] › tests/e2e/confirmReceipt.spec.ts:142:1 › confirming asks 'Are you sure?' first; 'Not yet' changes nothing; 'Yes' makes the order 'Seller paid' and moves it to Delivered (2.7s)
+  ✓  376 [desktop] › tests/e2e/confirmReceipt.spec.ts:173:1 › confirming: 'Confirming…' while it saves; if it fails, an error screen with 'Try again' that recovers (2.5s)
+  ✓  377 [desktop] › tests/e2e/confirmReceipt.spec.ts:223:1 › a sold or removed listing opened from a link says 'This record is no longer available' (finding #61) (1.2s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  378 [desktop] › tests/e2e/createEvent.spec.ts:85:1 › signed out or someone else's listing: no button; the form's address goes back to the listing (2.8s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  379 [desktop] › tests/e2e/createEvent.spec.ts:98:1 › not connected to OnPlan: the button shows; the form's page sells events and connects OnPlan in place, no form (2.8s)
+  ✓  380 [desktop] › tests/e2e/createEvent.spec.ts:124:1 › Events tab with no events: 'No events yet' and 'See your listings' (1.4s)
+  ✓  381 [desktop] › tests/e2e/createEvent.spec.ts:141:1 › connected: missing, too long and past are refused by the field, and what was typed stays (1.4s)
+  ✓  382 [desktop] › tests/e2e/createEvent.spec.ts:166:1 › the event cannot be saved: ErrorScreen with Try again, and the form keeps what was typed (995ms)
+  ✓  383 [desktop] › tests/e2e/createEvent.spec.ts:186:1 › OnPlan answers 500: its message, nothing saved, what was typed stays (1.8s)
+  ✓  384 [desktop] › tests/e2e/createEvent.spec.ts:198:1 › Publish: back on the listing, 'Event published', the event in 'Hear it before you buy', linked to the actual version (5.1s)
+  ✓  385 [desktop] › tests/e2e/createEvent.spec.ts:222:1 › the same pressing at the same date and start time again is refused (1.2s)
+  ✓  386 [desktop] › tests/e2e/createEvent.spec.ts:231:1 › Events tab: soonest first, past at the end; count shows only published not started; Cancel asks first (4.7s)
+  ✓  387 [desktop] › tests/e2e/createEvent.spec.ts:276:1 › selling the listing leaves its events published; the button and the form's address are gone (2.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  388 [desktop] › tests/e2e/events.spec.ts:17:1 › the Events page: one date-led list, soonest first; the first row is Next; each row complete (2.2s)
+  ✓  389 [desktop] › tests/e2e/events.spec.ts:62:1 › the Next row's 'See the record' opens that version page (1.8s)
+  ✓  390 [desktop] › tests/e2e/events.spec.ts:68:1 › a filter shows only that type, and Next follows it (2.6s)
+  ✓  391 [desktop] › tests/e2e/events.spec.ts:83:1 › 'Events' in the menu opens the page (295ms)
+  ✓  392 [desktop] › tests/e2e/events.spec.ts:91:1 › if the events fail, the shared error screen shows; Try again recovers (458ms)
+  ✓  393 [desktop] › tests/e2e/fairPrice.spec.ts:13:1 › every listing (green, yellow and red) shows its label; the range is shown below the list (476ms)
+  ✓  394 [desktop] › tests/e2e/fairPrice.spec.ts:22:1 › a red listing is compared with the range of its actual version, not the claimed one (398ms)
+  ✓  395 [desktop] › tests/e2e/fairPrice.spec.ts:30:1 › 1990 Reissue: typical and above typical, including the listing moved here (480ms)
+  ✓  396 [desktop] › tests/e2e/fairPrice.spec.ts:37:1 › a version without a range shows no label and no range line (497ms)
+  ✓  397 [desktop] › tests/e2e/fairPrice.spec.ts:45:1 › desktop: the labels and the range also show beside the recommendation (2.0s)
+  ✓  398 [desktop] › tests/e2e/fixedHeader.spec.ts:44:1 › desktop: after scrolling, the navy row and the search strip are still at the top, and the page's first line is not hidden (story 37) (1.9s)
+  ✓  399 [desktop] › tests/e2e/fixedHeader.spec.ts:65:1 › desktop: a link to a part of the page lands below the header (story 37) (1.0s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  400 [desktop] › tests/e2e/fixedHeader.spec.ts:73:1 › desktop: the log-in window covers the fixed header (story 37) (267ms)
+  -  401 [desktop] › tests/e2e/fixedHeader.spec.ts:85:1 › phone: after scrolling, the header is not on screen (story 37, unchanged)
+  ✓  402 [desktop] › tests/e2e/fixedHeader.spec.ts:97:1 › desktop: the cart and the three account tabs show no search and no strip; the home page keeps them (story 38) (8.5s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  403 [desktop] › tests/e2e/fixedHeader.spec.ts:114:1 › the Search button is disabled until 3 characters; the hint stays in the box; Enter does nothing under 3 (bug 38) (358ms)
+  ✓  404 [desktop] › tests/e2e/footer.spec.ts:10:1 › desktop: the footer shows the Spindle name, a line, the illustrative-data note and only the Photo credits link (1.0s)
+  ✓  405 [desktop] › tests/e2e/footer.spec.ts:24:1 › desktop: the footer comes after the main content, not over it (506ms)
+  ✓  406 [desktop] › tests/e2e/footer.spec.ts:33:1 › desktop: on a short page the footer sits at the bottom of the window (229ms)
+  -  407 [desktop] › tests/e2e/footer.spec.ts:44:1 › phone: the footer is not shown
+  ✓  408 [desktop] › tests/e2e/footer.spec.ts:53:1 › desktop: the footer text and the header text share the same left edge (bug 25) (265ms)
+  ✓  409 [desktop] › tests/e2e/home.spec.ts:9:1 › home page: title, search, one crate per genre with real counts, and two 'This week' cards (503ms)
+  ✓  410 [desktop] › tests/e2e/home.spec.ts:45:1 › with 7 genres the crate row moves by drag, shows its progress line, and a drag opens no crate (1.3s)
+  ✓  411 [desktop] › tests/e2e/home.spec.ts:63:1 › desktop: the arrows move the crate row one crate, the label follows, and the ends disable them (story 36) (2.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  412 [desktop] › tests/e2e/home.spec.ts:90:1 › a crate opens the genre screen: only that genre's albums, newest first, rows as in search (4.9s)
+  ✓  413 [desktop] › tests/e2e/home.spec.ts:119:1 › Rock, Soul and funk and Electronic open at least one album on sale (6.0s)
+  ✓  414 [desktop] › tests/e2e/home.spec.ts:127:1 › showcase genres (Jazz, Fado, Hip-hop) open their album with 'No listings'; an unknown genre is not found (7.4s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  415 [desktop] › tests/e2e/home.spec.ts:139:1 › 'This weekend' opens the featured album; 'For sellers' opens selling (1.0s)
+  ✓  416 [desktop] › tests/e2e/home.spec.ts:153:1 › the search opens the results page from the home page at both sizes, and from the header of another page on desktop (6.6s)
+  ✓  417 [desktop] › tests/e2e/home.spec.ts:169:1 › if the shop sections fail to load, an error screen with 'Try again' recovers and the search stays (460ms)
+  ✓  418 [desktop] › tests/e2e/listingCheck.spec.ts:13:1 › tapping a listing opens its check screen; browser Back returns to the list (918ms)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  419 [desktop] › tests/e2e/listingCheck.spec.ts:23:1 › green: summary, three ✓, photos, condition in plain words, Buy with protection without warning (455ms)
+  ✓  420 [desktop] › tests/e2e/listingCheck.spec.ts:35:1 › yellow without matrix photo: says so in the checklist and the photos, and warns before buying (463ms)
+  ✓  421 [desktop] › tests/e2e/listingCheck.spec.ts:47:1 › red under its claimed version: shows the failed checks and where it moved, no Buy (1.3s)
+  ✓  422 [desktop] › tests/e2e/listingCheck.spec.ts:57:1 › red: 'moved to 1990 Reissue' on the check screen opens the listings of that version (finding #10) (1.4s)
+  ✓  423 [desktop] › tests/e2e/listingCheck.spec.ts:65:1 › red: 'Moved to 1990 Reissue' on the list opens the listings of that version, keeping the priorities (finding #10) (1.4s)
+  ✓  424 [desktop] › tests/e2e/listingCheck.spec.ts:73:1 › same listing under its actual version: yellow, every check pending, warning before buying (438ms)
+  ✓  425 [desktop] › tests/e2e/listingCheck.spec.ts:82:1 › an unknown listing shows the not-found page (230ms)
+  ✓  426 [desktop] › tests/e2e/listingEvents.spec.ts:11:1 › upcoming events only, soonest first, each card complete, join opens OnPlan in a new tab (1.2s)
+  ✓  427 [desktop] › tests/e2e/listingEvents.spec.ts:32:1 › a listing with no upcoming events shows 'Nothing coming up yet' (1.1s)
+  ✓  428 [desktop] › tests/e2e/listingEvents.spec.ts:40:1 › if the events fail, only this area shows the error; Buy still works; Try again recovers (685ms)
+  ✓  429 [desktop] › tests/e2e/listingEvents.spec.ts:61:1 › signed out, the area shows the same as for everyone (1.1s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  430 [desktop] › tests/e2e/listings.spec.ts:11:1 › recommended version's listings: own screen on phone, beside the recommendation on desktop (2.9s)
+  ✓  431 [desktop] › tests/e2e/listings.spec.ts:35:1 › desktop: if the listings beside fail, only that area shows the error; Try again recovers (2.8s)
+  ✓  432 [desktop] › tests/e2e/listings.spec.ts:56:1 › green and yellow cheapest first, red last although cheapest; every light shows its word (493ms)
+  ✓  433 [desktop] › tests/e2e/listings.spec.ts:67:1 › red listing: moved to its version, not for sale here, no Buy button (450ms)
+  ✓  434 [desktop] › tests/e2e/listings.spec.ts:77:1 › the condition is shown in plain words (498ms)
+  ✓  435 [desktop] › tests/e2e/listings.spec.ts:82:1 › sellers: a shop shows its name, no Shop tag (story 25); others show Private seller; no personal names (story 9 · #64) (554ms)
+  ✓  436 [desktop] › tests/e2e/listings.spec.ts:91:1 › yellow: Buy first shows what is uncertain; Back closes it; Continue to checkout leads to the checkout (606ms)
+  ✓  437 [desktop] › tests/e2e/listings.spec.ts:104:1 › green: Buy goes straight to the checkout, with no warning (finding #57) (471ms)
+  ✓  438 [desktop] › tests/e2e/listings.spec.ts:113:1 › 1990 Reissue: listings moved here are yellow with 'Moved here · check pending' (514ms)
+  ✓  439 [desktop] › tests/e2e/listings.spec.ts:127:1 › missing matrix photo → yellow, never green, and the warning says so (481ms)
+  ✓  440 [desktop] › tests/e2e/listings.spec.ts:135:1 › all listings red: no Buy button anywhere and a message (515ms)
+  ✓  441 [desktop] › tests/e2e/listings.spec.ts:141:1 › an unknown version shows the not-found page (265ms)
+  ✓  442 [desktop] › tests/e2e/loadingPages.spec.ts:23:1 › M14 · search for 'bowie': 'Searching…' then the results (910ms)
+  ✓  443 [desktop] › tests/e2e/loadingScreens.spec.ts:11:1 › home sections: 'Loading the shop…' while they load, then the crates (507ms)
+  ✓  444 [desktop] › tests/e2e/loadingScreens.spec.ts:26:1 › listings beside the recommendation (desktop): loading mask, then an error screen with 'Try again' that recovers (2.9s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  445 [desktop] › tests/e2e/login.spec.ts:44:1 › a registered user logs in from the header and logs out (3.2s)
+  ✓  446 [desktop] › tests/e2e/login.spec.ts:91:1 › after logging in, the user returns to where they were (1.6s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  447 [desktop] › tests/e2e/login.spec.ts:101:1 › the return address survives switching between log-in and sign-up (1.7s)
+  ✓  448 [desktop] › tests/e2e/login.spec.ts:115:1 › a link to another site after log-in goes to the home page (1.7s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  449 [desktop] › tests/e2e/loginEverywhere.spec.ts:106:1 › with a record: the record panel; without one: the heading and three lines; the window keeps its size (1.0s)
+  ✓  450 [desktop] › tests/e2e/loginEverywhere.spec.ts:149:1 › /login and /signup open the home page with the window; closing leaves the home page (475ms)
+  ✓  451 [desktop] › tests/e2e/loginEverywhere.spec.ts:161:1 › pages that need an account, opened signed out, show only the header and the window (1.5s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  452 [desktop] › tests/e2e/loginEverywhere.spec.ts:186:1 › closing the window on a page that needs an account goes back, or home when there is no previous page (3.9s)
+  ✓  453 [desktop] › tests/e2e/loginEverywhere.spec.ts:200:1 › Open /sell from a bookmark, log in, the sell flow shows (use case 3) (1.4s)
+  ✓  454 [desktop] › tests/e2e/loginEverywhere.spec.ts:210:1 › bug 32: signed out, the cart icon opens 'Log in to see your cart', then the cart (1.7s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  455 [desktop] › tests/e2e/loginEverywhere.spec.ts:224:1 › session ended during a checkout: the window opens on top and the address typed is kept (2.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  456 [desktop] › tests/e2e/loginEverywhere.spec.ts:258:1 › session ended during the cart checkout: the window opens on top and the address typed is kept (3.3s)
+  ✓  457 [desktop] › tests/e2e/loginWindow.spec.ts:106:1 › Buy opens the window with the record; ×, Esc and the dimmed area close it; logging in goes on to the checkout (2.2s)
+  ✓  458 [desktop] › tests/e2e/loginWindow.spec.ts:167:1 › an email filled in by the browser stays when the password is typed (bug 30) (1.6s)
+  ✓  459 [desktop] › tests/e2e/loginWindow.spec.ts:182:1 › Add to cart → Create one → the new account has the record in its cart, on the same page (2.6s)
+  ✓  460 [desktop] › tests/e2e/loginWindow.spec.ts:219:1 › the menu Log in opens the window without a record; after logging in the user stays on the page (4.0s)
+  ✓  461 [desktop] › tests/e2e/loginWindow.spec.ts:237:1 › Sell opens the window without a record; logging in goes on to the sell flow (2.2s)
+  ✓  462 [desktop] › tests/e2e/loginWindow.spec.ts:260:1 › edge cases: sold while the window is open, and the seller's own listing (4.3s)
+  ✓  463 [desktop] › tests/e2e/menu.spec.ts:46:1 › desktop: the menu is in the top row above the search; cells Artists, Log in, Sell for free (no All genres, story 46); no link twice; Artists is a link (story 54) (3.3s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  464 [desktop] › tests/e2e/menu.spec.ts:69:1 › desktop: the search is in a cream strip under the menu row on every page, and the header is the same height everywhere (story 22) (4.1s)
+  ✓  465 [desktop] › tests/e2e/menu.spec.ts:89:1 › desktop: no cell has a chevron or a box; a cell still lights up on hover; 16 px text (DECISIONS 2026-12-12) (620ms)
+  -  466 [desktop] › tests/e2e/menu.spec.ts:104:1 › phone: ☰ opens the drawer; items, current page, Artists is a link (story 54); a link closes it
+  -  467 [desktop] › tests/e2e/menu.spec.ts:123:1 › phone: no drawer row has a chevron or a message
+  -  468 [desktop] › tests/e2e/menu.spec.ts:132:1 › phone: Esc, the close button and tapping the dark area close the drawer
+  ✓  469 [desktop] › tests/e2e/menu.spec.ts:149:1 › keyboard: the focus starts on Close, stays inside the open drawer, and returns to ☰ when it closes (277ms)
+  ✓  470 [desktop] › tests/e2e/menu.spec.ts:167:1 › signed in: 'Your account' replaces 'Log in', on the same pages, and opens Your account (4.6s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  471 [desktop] › tests/e2e/myListings.spec.ts:105:1 › My listings from Your account: on sale and sold tabs with status; removed listings are not shown (2.4s)
+  ✓  472 [desktop] › tests/e2e/myListings.spec.ts:119:1 › edit the price: the label follows; only the price changes; the price rule applies (2.6s)
+  ✓  473 [desktop] › tests/e2e/myListings.spec.ts:153:1 › the listing sheet has no fake drag bar and closes with Close, Escape and (on a phone) a tap outside (1.7s)
+  ✓  474 [desktop] › tests/e2e/myListings.spec.ts:194:1 › remove asks first; then 'Listing removed' with Undo puts it back on sale as before (4.6s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  475 [desktop] › tests/e2e/myListings.spec.ts:226:1 › the Undo toast stays 5 seconds, then the removal is final (7.3s)
+  ✓  476 [desktop] › tests/e2e/myListings.spec.ts:239:1 › bought while the seller edits or removes it: 'This record was just sold' (4.7s)
+  ✓  477 [desktop] › tests/e2e/myListings.spec.ts:259:1 › edit the condition and a photo: saved on the same listing; version and other photos stay (3.2s)
+  ✓  478 [desktop] › tests/e2e/navyHeader.spec.ts:41:1 › desktop: the top row is navy with cream text; the search is in a cream strip under it (1.1s)
+  ✓  479 [desktop] › tests/e2e/navyHeader.spec.ts:55:1 › desktop: the search is under the navy row on another page too, and it still searches (2.6s)
+  ✓  480 [desktop] › tests/e2e/navyHeader.spec.ts:65:1 › desktop: the sell pages have no search strip (2.0s)
+  -  481 [desktop] › tests/e2e/navyHeader.spec.ts:74:1 › phone: the header is not navy
+  ✓  482 [desktop] › tests/e2e/onplanConnect.spec.ts:91:1 › not connected: the card comes after the addresses; a bad code is refused and not corrected (2.2s)
+  ✓  483 [desktop] › tests/e2e/onplanConnect.spec.ts:113:1 › a code OnPlan does not accept shows its message; nothing is saved (3.4s)
+  ✓  484 [desktop] › tests/e2e/onplanConnect.spec.ts:132:1 › a code OnPlan accepts connects as @sofia.sa, without 'Illustrative data'; one link per seller (2.3s)
+  ✓  485 [desktop] › tests/e2e/onplanConnect.spec.ts:147:1 › Disconnect asks first; Keep it keeps the link (893ms)
+  ✓  486 [desktop] › tests/e2e/onplanConnect.spec.ts:160:1 › Disconnect says how many events will be cancelled, cancels only those not started, back to Connect (2.7s)
+  ✓  487 [desktop] › tests/e2e/onplanConnect.spec.ts:183:1 › if connecting fails: the shared error screen; Try again goes back to the card (917ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  488 [desktop] › tests/e2e/orderMessage.spec.ts:113:1 › a paid order offers 'Message the seller' next to 'It arrived'; an empty message is refused (2.2s)
+  ✓  489 [desktop] › tests/e2e/orderMessage.spec.ts:126:1 › the buyer sends one message: 'You wrote', no second message, the order is not cancelled (2.7s)
+  ✓  490 [desktop] › tests/e2e/orderMessage.spec.ts:144:1 › a delivered order without a message has no 'Message the seller' (938ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] [browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​MyListingsPage' cannot have a negative time stamp.
+  ✓  491 [desktop] › tests/e2e/orderMessage.spec.ts:150:1 › the seller reads the message under the sold record on the Sold tab (2.2s)
+  ✓  492 [desktop] › tests/e2e/pdfScreens.spec.ts:19:1 › story 1 · fewer than 3 characters, and no match (548ms)
+  ✓  493 [desktop] › tests/e2e/pdfScreens.spec.ts:28:1 › story 2 · priorities screen, empty and ranked (2.3s)
+  ✓  494 [desktop] › tests/e2e/pdfScreens.spec.ts:39:1 › story 3 · the recommendation in four cases (8.7s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  495 [desktop] › tests/e2e/pdfScreens.spec.ts:60:1 › story 5 · the listings and the check screens (2.2s)
+  ✓  496 [desktop] › tests/e2e/pdfScreens.spec.ts:81:1 › story 6 · price labels, a red listing and a version without a range (1.3s)
+  ✓  497 [desktop] › tests/e2e/photoViewer.spec.ts:12:1 › tapping a photo opens it full screen; Close and Escape close it (545ms)
+  ✓  498 [desktop] › tests/e2e/photoViewer.spec.ts:29:1 › the arrows move between cover, record and matrix and stop at the ends (586ms)
+  ✓  499 [desktop] › tests/e2e/photoViewer.spec.ts:42:1 › swiping left shows the next photo, swiping right the previous one (720ms)
+  ✓  500 [desktop] › tests/e2e/photoViewer.spec.ts:61:1 › a double tap zooms in, another zooms out; moving to another photo resets the zoom (541ms)
+  ✓  501 [desktop] › tests/e2e/photoViewer.spec.ts:85:1 › a listing without a matrix photo: only two photos in the viewer, the empty slot is not tappable (442ms)
+  ✓  502 [desktop] › tests/e2e/pressingCheck.spec.ts:27:1 › listings screen: green, amber and red cards, each with its Pressing check line; no legend (557ms)
+  ✓  503 [desktop] › tests/e2e/pressingCheck.spec.ts:38:1 › Moved here · check pending listings are amber with the Check meaning (495ms)
+  ✓  504 [desktop] › tests/e2e/pressingCheck.spec.ts:45:1 › desktop: the listings beside the recommendation are tinted cards with the line; no legend (2.1s)
+  ✓  505 [desktop] › tests/e2e/priorities.spec.ts:26:1 › search → album page → 'Help me choose a version' → priorities screen with the album and four options (story 28) (2.5s)
+  ✓  506 [desktop] › tests/e2e/priorities.spec.ts:44:1 › 'See recommendation' is disabled until an option is picked, and again when all are unpicked (2.1s)
+  ✓  507 [desktop] › tests/e2e/priorities.spec.ts:53:1 › ranks follow tap order, all four can be picked, and unpicking closes the gap (2.1s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  508 [desktop] › tests/e2e/priorities.spec.ts:62:1 › the recommendation receives the options in rank order (2.3s)
+  ✓  509 [desktop] › tests/e2e/priorities.spec.ts:72:1 › 'Change' (address with a ranking) opens the screen with that ranking filled in (1.9s)
+  ✓  510 [desktop] › tests/e2e/priorities.spec.ts:78:1 › an unknown album shows the not-found page (395ms)
+  ✓  511 [desktop] › tests/e2e/recommendation.spec.ts:11:1 › priorities → See recommendation → 1. Price, 2. Sound recommends the 2012 Remaster (2.4s)
+  ✓  512 [desktop] › tests/e2e/recommendation.spec.ts:34:1 › 1. Price only → 1990 Reissue, no alternative (2.1s)
+  ✓  513 [desktop] › tests/e2e/recommendation.spec.ts:40:1 › 1. Sound, 2. Price → first reason about sound, second about price, with prices from the data (1.9s)
+  ✓  514 [desktop] › tests/e2e/recommendation.spec.ts:47:1 › 1. Original, 2. Sound → ideal but unavailable note for the 1972 UK original (2.1s)
+  ✓  515 [desktop] › tests/e2e/recommendation.spec.ts:57:1 › glossary terms show their plain explanation when tapped (2.3s)
+  ✓  516 [desktop] › tests/e2e/recommendation.spec.ts:72:1 › track list is collapsed until tapped; extra tracks show Bonus (2.4s)
+  ✓  517 [desktop] › tests/e2e/recommendation.spec.ts:83:1 › Change → priorities screen with the ranking filled in (3.1s)
+  ✓  518 [desktop] › tests/e2e/recommendation.spec.ts:92:1 › See verified listings: a button on phone only (listings sit beside on desktop, story 5) (2.2s)
+  ✓  519 [desktop] › tests/e2e/recommendation.spec.ts:100:1 › no back button; the Illustrative data label stays (2.1s)
+  ✓  520 [desktop] › tests/e2e/recommendation.spec.ts:107:1 › a version without tracks shows no 'Track list' (2.2s)
+  ✓  521 [desktop] › tests/e2e/recommendation.spec.ts:113:1 › fair price bar and Compare pressings: under the listings on desktop; Compare in the left column on phone (1.9s)
+  ✓  522 [desktop] › tests/e2e/recommendation.spec.ts:128:1 › desktop layout C: large cover on the left; reasons, then listings, in one column on the right (2.0s)
+  ✓  523 [desktop] › tests/e2e/recommendationEvents.spec.ts:16:1 › the same events, in the same order, as on the version page of the recommended version (3.3s)
+  ✓  524 [desktop] › tests/e2e/recommendationEvents.spec.ts:48:1 › changing priorities changes the events with the recommended version; no events → no area (3.2s)
+  ✓  525 [desktop] › tests/e2e/recommendationEvents.spec.ts:59:1 › if the events fail, only this area shows the error; the recommendation and listings keep working (2.7s)
+  ✓  526 [desktop] › tests/e2e/recommendationPolish.spec.ts:10:1 › desktop: the track list sits under the cover; beside the events the reasons stack as cards (2.0s)
+  ✓  527 [desktop] › tests/e2e/recommendationPolish.spec.ts:46:1 › the typical price is shown as a sentence labelled illustrative, with no price slider (2.1s)
+  ✓  528 [desktop] › tests/e2e/recommendationPolish.spec.ts:56:1 › reissue and first pressing are plain text; the ratings line has no second label (2.5s)
+  ✓  529 [desktop] › tests/e2e/recommendationPolish.spec.ts:64:1 › the version page shows no track list when the version has no tracks (404ms)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  530 [desktop] › tests/e2e/recommendationPolish.spec.ts:73:1 › a green listing: visible space between Buy and Add to cart (459ms)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  531 [desktop] › tests/e2e/reviews.spec.ts:108:1 › listings show the seller's reviews on their own line: average and count, one review, or 'No reviews yet' (1.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  532 [desktop] › tests/e2e/reviews.spec.ts:123:1 › confirm receipt, then the question opens by itself; Send review waits for a star; the review is saved once (6.3s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  533 [desktop] › tests/e2e/reviews.spec.ts:158:1 › 'Not now' closes the question; 'Rate this seller' stays on the delivered order and opens it again (1.4s)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  534 [desktop] › tests/e2e/reviews.spec.ts:174:1 › a failed save shows the error screen with 'Try again', keeps the stars, and recovers (1.6s)
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  535 [desktop] › tests/e2e/reviews.spec.ts:204:1 › an order that is not delivered yet has no question and no 'Rate this seller' (766ms)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  536 [desktop] › tests/e2e/savedPriorities.spec.ts:58:1 › a signed-in buyer's ranking is saved, reused on the next album, and replaced by 'Change' (14.1s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  537 [desktop] › tests/e2e/savedPriorities.spec.ts:103:1 › signed out, the screen is always shown and nothing is saved (4.0s)
+  ✓  538 [desktop] › tests/e2e/search.spec.ts:17:1 › fewer than 3 characters: no search, a hint, and the typed text stays (an old address; the button itself waits for 3, bug 38) (288ms)
+  ✓  539 [desktop] › tests/e2e/search.spec.ts:25:1 › a search opens a page of its own with only the results, never the home content (984ms)
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException: Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  540 [desktop] › tests/e2e/search.spec.ts:36:1 › the home page lists no results under the search box (286ms)
+  ✓  541 [desktop] › tests/e2e/search.spec.ts:42:1 › the results page has no 'Back to home' link (bug 16) (559ms)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  542 [desktop] › tests/e2e/search.spec.ts:47:1 › opening the address directly, or reloading, gives the same results with the text in the box (3.6s)
+  ✓  543 [desktop] › tests/e2e/search.spec.ts:55:1 › editing the text and searching again shows the new results (1.6s)
+  ✓  544 [desktop] › tests/e2e/search.spec.ts:64:1 › 'ziggy' finds Ziggy Stardust with cover, title, artist, year and versions (1.4s)
+  ✓  545 [desktop] › tests/e2e/search.spec.ts:75:1 › 'bowie' and 'BOWIE' list Bowie's albums, newest first (1.3s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  546 [desktop] › tests/e2e/search.spec.ts:84:1 › 'bjork' finds Björk (1.3s)
+  ✓  547 [desktop] › tests/e2e/search.spec.ts:89:1 › an album without active listings shows 'No listings', even with a sold copy (1.4s)
+  ✓  548 [desktop] › tests/e2e/search.spec.ts:96:1 › an album with listings but no recommendation data shows 'Not in the demo' and does not open (#50) (1.4s)
+  ✓  549 [desktop] › tests/e2e/search.spec.ts:104:1 › a typo suggests the full album title (1.3s)
+  ✓  550 [desktop] › tests/e2e/search.spec.ts:113:1 › 3 letters with no match, or nothing close, shows only 'No albums found' (1.5s)
+  ✓  551 [desktop] › tests/e2e/search.spec.ts:122:1 › tapping an album with active listings opens its album page (story 28) (1.7s)
+  ✓  552 [desktop] › tests/e2e/search.spec.ts:129:1 › tapping an album with no listings opens its own page (bug 28) (2.2s)
+  ✓  553 [desktop] › tests/e2e/search.spec.ts:136:1 › hovering an album with no listings changes its tag (bug 28) (1.4s)
+  ✓  554 [desktop] › tests/e2e/sell.spec.ts:68:1 › signed out: Sell in the menu asks to log in, then returns to the sell search (1.6s)
+  ✓  555 [desktop] › tests/e2e/sell.spec.ts:87:1 › find an album and pick one version, even when nobody sells it (3.2s)
+  ✓  556 [desktop] › tests/e2e/sell.spec.ts:119:1 › first sale: List for sale waits for every required field and the city; the listing appears yellow (4.2s)
+  ✓  557 [desktop] › tests/e2e/sell.spec.ts:188:1 › price: typical range and label while typing; invalid prices refused; photos above 5 MB refused (1.2s)
+  ✓  558 [desktop] › tests/e2e/sell.spec.ts:221:1 › a version not in the catalogue shows a message and no form (604ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  559 [desktop] › tests/e2e/sellEdgeCases.spec.ts:69:1 › a failed photo upload: message, nothing listed, and the details are kept (3.8s)
+  ✓  560 [desktop] › tests/e2e/sellEdgeCases.spec.ts:110:1 › desktop: the seller's own listing beside the recommendation shows 'Your listing', not Buy (2.7s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  561 [desktop] › tests/e2e/sellPlace.spec.ts:101:1 › two shops: the sell form always shows 'Selling from', pre-filled and changeable for each listing (8.2s)
+  ✓  562 [desktop] › tests/e2e/sellPlace.spec.ts:141:1 › the place is required: clearing the city disables 'List for sale' (965ms)
+  ✓  563 [desktop] › tests/e2e/signup.spec.ts:26:1 › a new user signs up with name, email and password and is signed in (2.8s)
+  ✓  564 [desktop] › tests/e2e/signup.spec.ts:64:1 › passwords shorter than 8 characters are refused (490ms)
+  ✓  565 [desktop] › tests/e2e/suggestions.spec.ts:16:1 › fewer than 3 characters: the box says to type at least 3, with no albums (bug 26) (1.4s)
+  ✓  566 [desktop] › tests/e2e/suggestions.spec.ts:28:1 › search text cleared: no box (541ms)
+  ✓  567 [desktop] › tests/e2e/suggestions.spec.ts:35:1 › 'bowie': up to 4 albums newest first, with cover, artist, year and tag, and the 'See all' line (2.7s)
+  ✓  568 [desktop] › tests/e2e/suggestions.spec.ts:52:1 › upper case and accents give the same suggestions: 'BOWIE' and 'bjork' (2.1s)
+  ✓  569 [desktop] › tests/e2e/suggestions.spec.ts:61:1 › a typo gives 'Did you mean…?'; no match gives 'No albums found' (2.3s)
+  ✓  570 [desktop] › tests/e2e/suggestions.spec.ts:71:1 › tap a suggestion: its album page, with or without listings (bug 28, story 28) (4.4s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  571 [desktop] › tests/e2e/suggestions.spec.ts:83:1 › a no-listings suggestion says why when hovered or highlighted with the keys (bug 28) (1.6s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  572 [desktop] › tests/e2e/suggestions.spec.ts:102:1 › keys: ↓ highlights, Enter opens the highlighted row, Enter with none highlighted opens the results page (2.7s)
+  ✓  573 [desktop] › tests/e2e/suggestions.spec.ts:117:1 › Esc closes the box; tapping outside closes it; typing opens it again (2.1s)
+  ✓  574 [desktop] › tests/e2e/suggestions.spec.ts:128:1 › the box shows the result of the last text typed (2.1s)
+  ✓  575 [desktop] › tests/e2e/suggestions.spec.ts:137:1 › a failed load shows the error screen with 'Try again', and keeps the typed text (1.3s)
+[WebServer] ⨯ Error: aborted
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 'ECONNRESET'
+[WebServer] }
+  ✓  576 [desktop] › tests/e2e/suggestions.spec.ts:153:1 › on the results page the search box also says to type at least 3 (header on desktop, page box on phone · bug 26) (2.1s)
+  ✓  577 [desktop] › tests/e2e/versionEvents.spec.ts:20:1 › the same events, in the same order, on the version page and on each listing of that version (3.7s)
+  ✓  578 [desktop] › tests/e2e/versionEvents.spec.ts:55:1 › the OK Computer event shows on its version page and on its listings (2.9s)
+  ✓  579 [desktop] › tests/e2e/versionEvents.spec.ts:64:1 › a version with no events shows 'Nothing coming up yet' on both pages (2.0s)
+  ✓  580 [desktop] › tests/e2e/versionEvents.spec.ts:73:1 › if the events fail on the version page, only this area shows the error; Try again recovers (683ms)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '2096824126'
+[WebServer] }
+  ✓  581 [desktop] › tests/e2e/versionNoPriorities.spec.ts:12:1 › no priorities: the version page opens as it is, with no fit and a link to tell what matters (2.3s)
+  ✓  582 [desktop] › tests/e2e/versionNoPriorities.spec.ts:46:1 › an unknown version is not found (251ms)
+
+  37 skipped
+  545 passed (23.1m)
