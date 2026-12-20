@@ -4,6 +4,7 @@
 
 | Date | Tool | Phase | What the AI did | What I did / verified | Kept? |
 |---|---|---|---|---|---|
+| 2026-12-20 | Claude Code (Sonnet 5.5) | Tests · Assignment 3 report | Read the 19 December test log, grouped the 29 end-to-end failures by cause, checked the seed and the code, queried the database read-only to find the 2 extra listings | Confirmed that the demo script created those listings; decided not to fix the tests and to explain the failures in the report; chose the wording for the report | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | UI adjustments · event form | Centred the listening event form and then every narrow screen on desktop; took screenshots at 375 and 1280 px; recorded the decision; committed and pushed | Spotted the misalignment on the published site; approved the commit and the push | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | Listing page layout | Drew layout alternatives; moved the light and price to a card at the top; ran unit tests and took screenshots; committed and pushed | Spotted the unbalanced columns, set the priority (light and price first), chose the layout, approved the commit and the push | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | UI adjustments | Centred the account column, enlarged the artist circles and fixed an email overflowing on phones; took screenshots; ran unit tests; committed and pushed | Asked for each change from screenshots, signed in for the check, approved the screens, texts, commits and pushes | Yes |

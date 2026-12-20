@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-20 — The 19 December end-to-end run keeps 29 known failures
+- **Decision:** the 29 failures in `docs/test-run-2026-12.txt` are not fixed before the Assignment 3 report. They are explained in the report instead.
+- **Why:** 14 tests were written against the November seed data. On 13 December a demo script added 6 listings (including Kind of Blue and Blackstar) and Dark Side of the Moon became the most-listed album, so the tests expecting "No listings" and Ziggy Stardust as featured fail. The application code is not the cause.
+- **Trade-off accepted:** the suite stays red for a known reason. Options considered: change the 14 tests to create their own data, or remove the 2 listings from the demo database (this changes the demo).
+
 ## 2026-12-15 — Events page: the "going" count stands out
 - **Decision:** on the Events page, the number of people going is a navy pill with cream bold text, bigger than the rest of the card text. Same words ("N going").
 - **Why:** owner's choice: the count should have more prominence.
