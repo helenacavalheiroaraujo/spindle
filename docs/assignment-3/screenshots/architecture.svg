@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="360" fill="#ffffff"/>
+  <rect x="40" y="60" width="300" height="240" rx="14" fill="#f3eee6" stroke="#1f2937" stroke-width="2"/>
+  <text x="190" y="95" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Spindle</text>
+  <text x="190" y="125" text-anchor="middle" font-size="14" fill="#374151">Next.js, Vercel</text>
+  <text x="190" y="150" text-anchor="middle" font-size="14" fill="#374151">Supabase (Postgres)</text>
+  <text x="190" y="195" text-anchor="middle" font-size="14" fill="#374151">Events page, record page,</text>
+  <text x="190" y="215" text-anchor="middle" font-size="14" fill="#374151">Connect OnPlan</text>
+  <text x="190" y="255" text-anchor="middle" font-size="14" fill="#374151">GET /api/v1/versions/{id}</text>
+  <rect x="560" y="60" width="300" height="240" rx="14" fill="#e8edf7" stroke="#2f5aa8" stroke-width="2"/>
+  <text x="710" y="95" text-anchor="middle" font-size="22" font-weight="700" fill="#2f5aa8">OnPlan</text>
+  <text x="710" y="125" text-anchor="middle" font-size="14" fill="#374151">Laravel 12, alwaysdata</text>
+  <text x="710" y="150" text-anchor="middle" font-size="14" fill="#374151">PostgreSQL 17</text>
+  <text x="710" y="195" text-anchor="middle" font-size="14" fill="#374151">Event page, "The record",</text>
+  <text x="710" y="215" text-anchor="middle" font-size="14" fill="#374151">Connected apps</text>
+  <text x="710" y="255" text-anchor="middle" font-size="14" fill="#374151">/events, /account-links</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f2937"/></marker></defs>
+  <line x1="345" y1="130" x2="555" y2="130" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+  <text x="450" y="118" text-anchor="middle" font-size="13" fill="#1f2937">events and account links</text>
+  <text x="450" y="150" text-anchor="middle" font-size="12" fill="#6b7280">POST, GET, DELETE</text>
+  <line x1="555" y1="230" x2="345" y2="230" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+  <text x="450" y="218" text-anchor="middle" font-size="13" fill="#1f2937">record data (cover, pressing, price)</text>
+  <text x="450" y="250" text-anchor="middle" font-size="12" fill="#6b7280">GET, cached 60 s</text>
+  <text x="450" y="335" text-anchor="middle" font-size="13" fill="#374151">REST, JSON over HTTPS, one API key per side (X-Api-Key), no shared database</text>
+</svg>
