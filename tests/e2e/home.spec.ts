@@ -32,7 +32,9 @@ test("home page: title, search, one crate per genre with real counts, and two 'T
 
   const week = page.getByRole("region", { name: "This week at the shop" });
   await expect(week.getByText("This weekend")).toBeVisible();
-  await expect(week.getByText(ZIGGY)).toBeVisible(); // the album that opens with the most active listings
+  // The featured album is the one with the most active listings (rule in tests/unit/home.test.ts). Which one it is
+  // depends on the live listings, so here only its card is checked: it names an album and links to its page.
+  await expect(week.getByRole("link", { name: "See which to buy" })).toHaveAttribute("href", /^\/albums\/[0-9a-f-]{36}$/);
   await expect(week).toContainText("Sell for free.");
   await expect(week).toContainText("0% commission.");
   await screenshot(page, 12, "home");
@@ -136,8 +138,11 @@ test("showcase genres (Jazz, Fado, Hip-hop) open their album with 'No listings';
 
 test("'This weekend' opens the featured album; 'For sellers' opens selling", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "See which to buy" }).click();
-  await expect(page).toHaveURL(/\/albums\/10000000-0000-0000-0000-000000000001$/);
+  const featured = page.getByRole("link", { name: "See which to buy" });
+  const href = await featured.getAttribute("href"); // the featured album depends on the live listings (rule: tests/unit/home.test.ts)
+  expect(href).toMatch(/^\/albums\/[0-9a-f-]{36}$/);
+  await featured.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
   await page.goto("/");
   await page.getByRole("link", { name: "Sell a record" }).click();
   // Signed out: the log-in window opens on the page (story 27).

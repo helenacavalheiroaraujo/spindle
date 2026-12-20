@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-20 — The 15 failing end-to-end tests are fixed
+- **Decision:** the 6 listings added by the 13 Dec demo script (Kind of Blue, Blackstar, Illmatic, Com que voz, Hunky Dory, Megalithic Symphony) are set to `removed` in the database. The two home tests no longer name the featured album; they check that its card links to an album page.
+- **Why:** owner's choice, 20 Dec 2026, after the demo. The 29 failures were 15 tests × 2 sizes (one runs on desktop only). The 12 real demo listings stay: removing them would also remove 9 events.
+- **Consequence:** replaces the decision "keeps 29 known failures" of 19 Dec's run. The featured-album rule stays covered by `tests/unit/home.test.ts`. The `removed` listings are not reset by `globalSetup`.
+
 ## 2026-12-20 — The 19 December end-to-end run keeps 29 known failures
 - **Decision:** the 29 failures in `docs/test-run-2026-12.txt` are not fixed before the Assignment 3 report. They are explained in the report instead.
 - **Why:** 14 tests were written against the November seed data. On 13 December a demo script added 6 listings (including Kind of Blue and Blackstar) and Dark Side of the Moon became the most-listed album, so the tests expecting "No listings" and Ziggy Stardust as featured fail. The application code is not the cause.
