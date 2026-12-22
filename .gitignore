@@ -18,3 +18,7 @@ supabase/.temp/
 Entrega/
 docs/demo-script.pdf
 docs/submission/spindle-submission.pdf
+
+# Joint test T02: saved log-in session and screenshots
+tests/joint/.auth/
+tests/joint/output/
