@@ -4,7 +4,7 @@
 export const REFUSED_CODE = "This code is wrong, expired or already used. Generate a new one in OnPlan.";
 export const ALREADY_LINKED = "This account is already connected to another OnPlan account.";
 export const TOO_MANY = "Too many attempts. Wait a minute and try again.";
-export const NO_ANSWER = "OnPlan did not answer. Nothing was changed. Try again.";
+export const NO_ANSWER = "OnPlan did not answer, so we cannot confirm the change. Try again.";
 
 // status null: no answer within the timeout, or the connection failed.
 export type OnplanAnswer = { status: number | null; body: unknown };

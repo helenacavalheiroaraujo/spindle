@@ -4,6 +4,7 @@
 
 | Date | Tool | Phase | What the AI did | What I did / verified | Kept? |
 |---|---|---|---|---|---|
+| 2026-12-22 | Claude Code (Sonnet 5.6) | Joint cases T14, T15 | Changed the "no answer" message and the two e2e checks, added the disconnect retry unit test, ran the unit tests and the two e2e files, took the screenshots, drafted the decision | Wrote the new message and set the scope; asked for the commit | Yes |
 | 2026-12-22 | Claude Code (Sonnet 5.6) | Joint test T02 | Wrote a one-off Playwright script and config for the deployed apps, showed the plan, ran it (4 of 4 pages passed, event cancelled and gone) | Set the steps and rules, approved the run, logged in by hand | Yes |
 | 2026-12-20 | Claude Code (Sonnet 5.5) | Tests · Assignment 3 report | Read the 19 December test log, grouped the 29 end-to-end failures by cause, checked the seed and the code, queried the database read-only to find the 2 extra listings | Confirmed that the demo script created those listings; decided not to fix the tests and to explain the failures in the report; chose the wording for the report | Yes |
 | 2026-12-13 | Claude Code (Sonnet 5.5) | UI adjustments · event form | Centred the listening event form and then every narrow screen on desktop; took screenshots at 375 and 1280 px; recorded the decision; committed and pushed | Spotted the misalignment on the published site; approved the commit and the push | Yes |

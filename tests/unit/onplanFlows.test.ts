@@ -129,4 +129,16 @@ describe("disconnect", () => {
     expect(await disconnect("user", "seller")).toBe("no_answer");
     expect(links.disconnectOnplan).not.toHaveBeenCalled();
   });
+  it("the second event gets no answer: a retry finishes (the first is already gone on OnPlan)", async () => {
+    answers(gone, no);
+    expect(await disconnect("user", "seller")).toBe("no_answer");
+    expect(methods()).toEqual(["DELETE", "DELETE"]); // the link is not touched
+    expect(links.disconnectOnplan).not.toHaveBeenCalled();
+
+    onplan.mockClear();
+    answers({ status: 404, body: null }, gone, gone);
+    expect(await disconnect("user", "seller")).toBe("done");
+    expect(onplan.mock.calls.map((c) => c[1])).toEqual(["/events/41", "/events/42", "/account-links/user"]);
+    expect(links.disconnectOnplan).toHaveBeenCalledWith("user");
+  });
 });

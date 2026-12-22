@@ -188,7 +188,7 @@ test("OnPlan answers 500: its message, nothing saved, what was typed stays", asy
   await waitUntilHydrated(publish(page));
   await fill(page, { title: "Homogenic [500]", date: lisbonDate(12), time: "18:00", place: "Loja Discos, Porto" });
   await publish(page).click();
-  await expect(form(page).getByRole("alert")).toHaveText("OnPlan did not answer. Nothing was changed. Try again.");
+  await expect(form(page).getByRole("alert")).toHaveText("OnPlan did not answer, so we cannot confirm the change. Try again.");
   await expect(form(page).getByLabel("Title")).toHaveValue("Homogenic [500]");
   await screenshot(page, 55, "create-no-answer");
   const { count } = await admin().from("listing_events").select("id", { count: "exact", head: true }).eq("listing_id", listingId);

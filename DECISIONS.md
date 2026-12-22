@@ -3,6 +3,11 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-22 — The "no answer" message no longer says nothing changed
+- **Decision:** the message is "OnPlan did not answer, so we cannot confirm the change. Try again." It replaces the "No answer" text of story 55; the story file is not changed.
+- **Why:** joint cases T14 and T15. After a timeout OnPlan may have made the change (an event created), and a disconnect that fails on the second event has already cancelled the first one there.
+- **Trade-off accepted:** the message does not say what did change. Until the seller tries again, Spindle can show as published an event that OnPlan no longer has.
+
 ## 2026-12-20 — The 15 failing end-to-end tests are fixed
 - **Decision:** the 6 listings added by the 13 Dec demo script (Kind of Blue, Blackstar, Illmatic, Com que voz, Hunky Dory, Megalithic Symphony) are set to `removed` in the database. The two home tests no longer name the featured album; they check that its card links to an album page.
 - **Why:** owner's choice, 20 Dec 2026, after the demo. The 29 failures were 15 tests × 2 sizes (one runs on desktop only). The 12 real demo listings stay: removing them would also remove 9 events.

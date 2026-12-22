@@ -117,7 +117,7 @@ test("a code OnPlan does not accept shows its message; nothing is saved", async 
     ["REFUSED1", "This code is wrong, expired or already used. Generate a new one in OnPlan."],
     ["LINKED01", "This account is already connected to another OnPlan account."],
     ["TOOMANY1", "Too many attempts. Wait a minute and try again."],
-    ["NOANSWER", "OnPlan did not answer. Nothing was changed. Try again."],
+    ["NOANSWER", "OnPlan did not answer, so we cannot confirm the change. Try again."],
   ]) {
     await codeField(page).fill(code);
     await card(page).getByRole("button", { name: "Connect" }).click();
