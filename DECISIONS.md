@@ -7,7 +7,7 @@
 - **What happened:** `ONPLAN_API_KEY` (the key OnPlan uses to read Spindle) was changed in Vercel and Spindle was redeployed before OnPlan had the new key. "The record" stopped showing on OnPlan's event page. Promoting the previous deployment (`dbcf95a`) brought it back (checked 22 Dec 2026).
 - **Decision:** a shared key changes only when both sides update it together: the new key is sent in private, then Spindle is redeployed.
 - **Why:** each deployment keeps the key it was built with, so the next deploy picks up whatever is in Vercel's settings.
-- **Pending:** Vercel's settings still hold the new key. A new deploy breaks "The record" again until OnPlan has it.
+- **Resolved (23 Dec 2026):** the previous key was set again in Vercel's settings and Spindle was redeployed; Spindle accepts it.
 
 ## 2026-12-22 — The "no answer" message no longer says nothing changed
 - **Decision:** the message is "OnPlan did not answer, so we cannot confirm the change. Try again." It replaces the "No answer" text of story 55; the story file is not changed.
