@@ -10,6 +10,16 @@
 | 2 | Link the two accounts with the code | Same way | Went well |
 | 3 | The Events page | Same way | Went well |
 
+### Added on 23 Dec 2026
+
+Manual tests by Helena, from the joint test plan. The note at the top of this file does not apply to them. T11 was repeated on 23 Dec 2026. T16 and T25 were done earlier and recorded on 23 Dec 2026; their exact day is not known.
+
+| # | What was tested | How | Result |
+|---|---|---|---|
+| 4 | T11: unlink on OnPlan's side, then create an event in Spindle | Helena, by hand on the real apps | Pass |
+| 5 | T16: event cancelled or deleted on OnPlan itself | Helena, by hand | Pass. The seller's Events tab still says published |
+| 6 | T25: private or not announced event on OnPlan | Helena, by hand | Partly run: a private event does not show in Spindle. Participant names not checked |
+
 ### An edge case that was not handled
 
 Joining an event at the exact moment it starts or ends: the join button can be clicked, but there is no answer and no error message. The Spindle screen shows nothing new until the event disappears once the time has passed.
