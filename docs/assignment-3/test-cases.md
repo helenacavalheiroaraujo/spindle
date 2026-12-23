@@ -1,6 +1,6 @@
 # Test cases · Spindle × OnPlan integration
 
-The 26 cases were defined by Helena and Sofia. The LLM organised them into this file on 14 Dec 2026, using [`api-contract-v1.md`](api-contract-v1.md) and stories 40, 43, 50, 55 and 56. 9 of 26 cases reviewed so far. Correction, 22 Dec 2026: this file previously said that the LLM wrote the draft.
+The 26 cases were defined by Helena and Sofia. The LLM organised them into this file on 14 Dec 2026, using [`api-contract-v1.md`](api-contract-v1.md) and stories 40, 43, 50, 55 and 56. 10 of 26 cases reviewed so far. Correction, 22 Dec 2026: this file previously said that the LLM wrote the draft.
 
 - **Automated:** an existing test seems to cover it (matched by test title; not run for this list). "Stub" means against the fake OnPlan, not the real one.
 - **Real:** by hand on the two deployed apps. **With Sofia:** needs OnPlan's side too.
@@ -53,7 +53,7 @@ The 26 cases were defined by Helena and Sofia. The LLM organised them into this 
 
 | ID | P | Case | Expected | How | Result | Review |
 |---|---|---|---|---|---|---|
-| T23 | 1 | OnPlan down or slower than 2 s: open the version, listing, recommendation and Events pages | Only the events area shows the error with "Try again"; Buy works | Automated (stub: 500; slow not confirmed) | Not run | |
+| T23 | 1 | OnPlan down or slower than 2 s: open the version, listing, recommendation and Events pages | Only the events area shows the error with "Try again"; Buy works | Script: Spindle run locally (production build), fake OnPlan answering after 5 s, then switched off | Pass (23 Dec 2026, phone and desktop). Buy checked up to the log-in window that leads to checkout; no order created. With a slow OnPlan, the desktop listings on the version and recommendation pages appear only after the 2 s limit (2.9 s). A first run in development mode failed the 5 s criterion (5.4 s), so the test was moved to a production build, the same kind of build as the deployed app. The test ran without the 60-second cache that the deployed app uses. | Accepted |
 | T24 | 1 | Spindle down: open the event on OnPlan | OnPlan's page works; the record area shows its error state | With Sofia | Not run | |
 | T25 | 2 | Private or not announced event on OnPlan | Never shows in Spindle; no participant names in any answer | With Sofia | Not run | |
 | T26 | 2 | The API keys | Not in the browser, the logs or Git | Real (browser network tab, Vercel logs, `git log`) | Not run | |

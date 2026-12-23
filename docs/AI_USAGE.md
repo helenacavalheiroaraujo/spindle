@@ -4,6 +4,7 @@
 
 | Date | Tool | Phase | What the AI did | What I did / verified | Kept? |
 |---|---|---|---|---|---|
+| 2026-12-23 | Claude Code (Sonnet 5.6) | Assignment 3 joint test T23 | Planned and wrote the one-off script and the slow fake OnPlan, and ran it on phone and desktop. A first run in development mode failed the 5 s criterion (desktop listings at 5.4 s), so it moved the test to a production build; checked the screenshots | Approved the plan, set the pass criteria (Buy, Events page, 5-second listings, warm-up, both sizes) and accepted the result | Yes |
 | 2026-12-23 | Claude Code (Sonnet 5.6) | Assignment 3 delivery check | Checked the four items against the repository and earlier sessions, recorded the T22 review and the review count, drafted the API key decision | Set the four items and reviewed the diff | Yes |
 | 2026-12-22 | Claude Code (Sonnet 5.6) | Joint cases T14, T15 | Changed the "no answer" message and the two e2e checks, added the disconnect retry unit test, ran the unit tests and the two e2e files, took the screenshots, drafted the decision | Wrote the new message and set the scope; asked for the commit | Yes |
 | 2026-12-22 | Claude Code (Sonnet 5.6) | Joint test T02 | Wrote a one-off Playwright script and config for the deployed apps, showed the plan, ran it (4 of 4 pages passed, event cancelled and gone) | Set the steps and rules, approved the run, logged in by hand | Yes |
