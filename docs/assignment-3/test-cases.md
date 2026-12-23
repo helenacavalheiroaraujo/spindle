@@ -1,6 +1,6 @@
 # Test cases · Spindle × OnPlan integration
 
-Draft written by the LLM on 14 Dec 2026 from [`api-contract-v1.md`](api-contract-v1.md) and stories 40, 43, 50, 55 and 56. Not reviewed yet.
+The 26 cases were defined by Helena and Sofia. The LLM organised them into this file on 14 Dec 2026, using [`api-contract-v1.md`](api-contract-v1.md) and stories 40, 43, 50, 55 and 56. 9 of 26 cases reviewed so far. Correction, 22 Dec 2026: this file previously said that the LLM wrote the draft.
 
 - **Automated:** an existing test seems to cover it (matched by test title; not run for this list). "Stub" means against the fake OnPlan, not the real one.
 - **Real:** by hand on the two deployed apps. **With Sofia:** needs OnPlan's side too.
@@ -34,8 +34,8 @@ Draft written by the LLM on 14 Dec 2026 from [`api-contract-v1.md`](api-contract
 |---|---|---|---|---|---|---|
 | T12 | 1 | OnPlan answers 500 on create | Error message; nothing saved; form keeps what was typed | Automated (stub) | Pass | |
 | T13 | 2 | OnPlan creates the event but answers after 2 s; the seller sends again | One event on OnPlan, saved in Spindle | Automated (unit) | Pass | |
-| T14 | 2 | As T13, but the seller does **not** send again | The message must not claim "Nothing was changed": the event exists on OnPlan | **Suspected defect** (`NO_ANSWER`) | Not run (suspected defect) | |
-| T15 | 2 | Disconnect with two events; OnPlan fails on the second | The message must be true; a retry finishes the job | **Suspected defect**: the first event is already cancelled on OnPlan | Not run (suspected defect) | |
+| T14 | 2 | As T13, but the seller does **not** send again | The message must not claim "Nothing was changed": the event exists on OnPlan | Automated (unit) | Defect found and fixed (message, 22 Dec 2026, `5785c8a`); unit tests pass; not re-run on the deployed apps | |
+| T15 | 2 | Disconnect with two events; OnPlan fails on the second | The message must be true; a retry finishes the job | Automated (unit) | Defect found and fixed (message, 22 Dec 2026, `5785c8a`); unit tests pass; not re-run on the deployed apps | |
 | T16 | 2 | Event cancelled or deleted on OnPlan itself | Gone from Spindle's buyer pages within 60 s. The seller's Events tab still says published (not in any story) | Real | Not run | |
 | T17 | 3 | Event with a date near midnight, Lisbon time | Same day and time on both sides | Automated (unit) | Pass | |
 
@@ -43,11 +43,11 @@ Draft written by the LLM on 14 Dec 2026 from [`api-contract-v1.md`](api-contract
 
 | ID | P | Case | Expected | How | Result | Review |
 |---|---|---|---|---|---|---|
-| T18 | 1 | Right key, known version, on the deployed app | 200 with the contract's fields and types | Automated; Real | Not run | |
+| T18 | 1 | Right key, known version, on the deployed app | 200 with the contract's fields and types | Automated; Real | Pass (22 Dec 2026) | Accepted |
 | T19 | 2 | Version with no copies on sale and an active event | `copies: []`; OnPlan shows the event without errors | Automated; With Sofia | Not run | |
 | T20 | 2 | No key / wrong key | 401 / 403, common error format | Automated; Real | Pass | |
-| T21 | 3 | Unknown id, id that is not a UUID, method other than GET | 404 / 404 / 405 | Automated | Pass | |
-| T22 | 1 | Privacy: read the whole JSON | No buyer data, traffic light or check results | Automated; Real | Not run | |
+| T21 | 3 | Unknown id, id that is not a UUID, method other than GET | 404 / 404 / 405 | Automated; Real (the two 404s) | Pass (two 404s also on the deployed app, 22 Dec 2026) | |
+| T22 | 1 | Privacy: read the whole JSON | No buyer data, traffic light or check results | Automated; Real | Pass (22 Dec 2026, deployed app; OK Computer 2012 Reissue, 3 copies) | Accepted |
 
 ## Failure and privacy on the other side
 

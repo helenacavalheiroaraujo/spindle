@@ -3,6 +3,12 @@
 > Decided **before the first prompt**, as required by the assignment brief (section 5) and Class 2, slide 11.
 > Most recent first.
 
+## 2026-12-22 — A shared API key changes on both sides together
+- **What happened:** `ONPLAN_API_KEY` (the key OnPlan uses to read Spindle) was changed in Vercel and Spindle was redeployed before OnPlan had the new key. "The record" stopped showing on OnPlan's event page. Promoting the previous deployment (`dbcf95a`) brought it back (checked 22 Dec 2026).
+- **Decision:** a shared key changes only when both sides update it together: the new key is sent in private, then Spindle is redeployed.
+- **Why:** each deployment keeps the key it was built with, so the next deploy picks up whatever is in Vercel's settings.
+- **Pending:** Vercel's settings still hold the new key. A new deploy breaks "The record" again until OnPlan has it.
+
 ## 2026-12-22 — The "no answer" message no longer says nothing changed
 - **Decision:** the message is "OnPlan did not answer, so we cannot confirm the change. Try again." It replaces the "No answer" text of story 55; the story file is not changed.
 - **Why:** joint cases T14 and T15. After a timeout OnPlan may have made the change (an event created), and a disconnect that fails on the second event has already cancelled the first one there.
